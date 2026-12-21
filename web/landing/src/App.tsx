@@ -2,7 +2,7 @@ import day from './assets/tv/window-seat-1920.webp';
 
 
 const repo = 'https://github.com/thomaslittle/remotif';
-const release = repo + '/releases/download/v0.1.0-preview.20261220.1/Remotif-0.1.0-preview.20261220.1-windows-x64.zip';
+const release = repo + '/releases/download/v0.1.0-preview.20261220.2/Remotif-0.1.0-preview.20261220.2-windows-x64.zip';
 export function App() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@ export function App() {
       <section className="guide" id="setup">
         <h2>Connect your TV</h2>
         <ol>
-          <li><h3>Open Remotif on your PC</h3><p>Extract the entire ZIP and open <strong>Remotif.exe</strong>. Windows may show an unknown publisher warning. You can check the download against the <a href={release+'.sha256'}>published checksum</a>.</p></li>
+          <li><h3>Open Remotif on your PC</h3><p>Check the ZIP against the <a href={release+'.sha256'}>published checksum</a>. Extract the whole folder, then open <strong>Remotif.exe</strong>. Windows may warn that the publisher is unknown.</p></li>
           <li><h3>Pick up your TV remote</h3><p>On Google TV, go to Settings → System → About. Press Android TV OS build seven times. Under Developer options, turn on Wireless debugging if available.</p></li>
           <li><h3>Choose your TV in Remotif</h3><p>Keep both devices on the same home network. If the TV shows a pairing code, choose <strong>My TV shows a pairing code</strong> in Remotif. Approve your computer on the TV, then save your first backup. <a href="#help">TV missing?</a></p></li>
           <li><h3>Try a layout</h3><p>Open Designs and choose Window Seat. Move the app you use most to the front. Preview your layout before you apply it.</p><p>Changing Home requires the included development-signed launcher. Keep the original launcher installed. You can use the remote without changing Home.</p></li>

@@ -9,7 +9,7 @@
 
 Press Home on your TV remote. What do you reach for? Put those apps in the front row with Remotif for Windows. You can also turn off unused apps or use your phone as a remote.
 
-[**Download for Windows x64**](https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220.1/Remotif-0.1.0-preview.20261220.1-windows-x64.zip) · [See the setup guide](https://thomaslittle.github.io/remotif/) · [Release notes and SHA-256](https://github.com/thomaslittle/remotif/releases/tag/v0.1.0-preview.20261220.1)
+[**Download for Windows x64**](https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220.2/Remotif-0.1.0-preview.20261220.2-windows-x64.zip) · [See the setup guide](https://thomaslittle.github.io/remotif/) · [Release notes and SHA-256](https://github.com/thomaslittle/remotif/releases/tag/v0.1.0-preview.20261220.2)
 
 ![Window Seat on a Sony BRAVIA, with Spotify selected next to Netflix, Twitch and Plex](web/landing/src/assets/tv/window-seat-1920.webp)
 
