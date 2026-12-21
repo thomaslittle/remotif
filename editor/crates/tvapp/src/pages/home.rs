@@ -48,7 +48,7 @@ impl TvApp {
                         self.studio.value("home.wallpaper")
                     )
                 } else {
-                    "Move your favorite apps to the front".into()
+                    "Choose or edit a Home screen layout".into()
                 },
                 Page::Designer,
             ),
@@ -199,7 +199,6 @@ impl TvApp {
                             .flex()
                             .flex_col()
                             .gap(px(8.))
-                            .child(ui::label("On screen now"))
                             .child(on_screen)
                             .child(
                                 div()

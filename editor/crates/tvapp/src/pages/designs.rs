@@ -572,16 +572,16 @@ impl TvApp {
             modified: self.designs.modified(k),
         }));
         let yours = group_versions(versions);
-        let mut templates: Vec<LibraryCard> = crate::designer_canvas::built_in_documents()
-            .iter()
-            .filter(|(id, _)| !matches!(id.as_str(), "broadsheet" | "departures" | "night-drive"))
+        let documents = crate::designer_canvas::built_in_documents();
+        let templates: Vec<LibraryCard> = include_str!("../../../../../web/src/home-templates.txt")
+            .lines()
+            .filter_map(|name| documents.iter().find(|(id, _)| id == name))
             .map(|(id, doc)| LibraryCard {
                 name: design_display_name(doc),
                 template: true,
                 versions: vec![Version { identity: id.clone(), doc: doc.clone(), source: Source::Template, modified: None }],
             })
             .collect();
-        templates.sort_by_key(|card| card.versions[0].identity != "window-seat");
         let grid = |cards: &[LibraryCard], offset: usize, cx: &mut Context<Self>| {
             div().grid().grid_cols(columns as u16).gap(px(12.)).children(
                 cards
@@ -735,34 +735,8 @@ fn version_label(version: &Version) -> String {
 
 /// "24 Oct 19:40" in the computer's local time.
 fn format_local(epoch: u64) -> String {
-    static OFFSET: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    let offset = *OFFSET.get_or_init(|| {
-        let (_, hour, minute) = crate::tv_controls::local_day_hour_minute();
-        let local = hour as i64 * 60 + minute as i64;
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs() as i64)
-            .unwrap_or(0);
-        let utc = (now / 60).rem_euclid(1440);
-        let mut delta = (local - utc).rem_euclid(1440);
-        if delta > 14 * 60 + 30 {
-            delta -= 1440;
-        }
-        (delta + 7) / 15 * 15 * 60
-    });
-    let t = epoch as i64 + offset;
-    let days = t.div_euclid(86_400);
-    let secs = t.rem_euclid(86_400);
-    // Civil date from days since 1970-01-01 (Hinnant).
-    let z = days + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z.rem_euclid(146_097);
-    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let day = doy - (153 * mp + 2) / 5 + 1;
-    let month = if mp < 10 { mp + 3 } else { mp - 9 };
-    let _ = era;
-    const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    format!("{day} {} {:02}:{:02}", MONTHS[(month - 1) as usize], secs / 3600, secs % 3600 / 60)
+    i64::try_from(epoch).ok()
+        .and_then(|seconds| chrono::DateTime::from_timestamp(seconds, 0))
+        .map(|time| time.with_timezone(&chrono::Local).format("%-d %b %H:%M").to_string())
+        .unwrap_or_default()
 }

@@ -41,33 +41,6 @@ fn saved_when(session: &str) -> String {
     }
 }
 
-/// "24 Oct 2026" (UTC) from a millisecond backup session id.
-fn date_label(ms: u64) -> String {
-    let days = (ms / 86_400_000) as i64;
-    // Civil-from-days (Howard Hinnant).
-    let z = days + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z.rem_euclid(146_097);
-    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let day = doy - (153 * mp + 2) / 5 + 1;
-    let month = if mp < 10 { mp + 3 } else { mp - 9 };
-    let year = yoe + era * 400 + i64::from(month <= 2);
-    const NAMES: [&str; 12] = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ];
-    format!("{day} {} {year}", NAMES[(month - 1) as usize])
-}
-
-/// "Saved 24 Oct 2026", or just "Saved" when the session id is not a time.
-fn saved_on(session: &str) -> String {
-    session
-        .parse::<u64>()
-        .map(|ms| format!("Saved {}", date_label(ms)))
-        .unwrap_or_else(|_| "Saved".into())
-}
-
 /// The single answer to "what backup does this TV have?", used by Overview's
 /// Library card and by the Backups page, so the two can never disagree.
 pub(super) struct BackupSummary {
@@ -134,7 +107,7 @@ impl TvApp {
                 title: "Original setup".into(),
                 detail: format!(
                     "{} · before Remotif's first change",
-                    saved_on(&backup.session)
+                    crate::shell::saved_on("Saved", &backup.session)
                 ),
                 backup: Some(backup),
             });
@@ -404,7 +377,7 @@ impl TvApp {
             .child(match (&saved, &owner) {
                 (Some(backup), Some(owner)) if is_first => ui::body(format!(
                     "Belongs to {owner}. {} · before Remotif's first change.",
-                    saved_on(&backup.session)
+                    crate::shell::saved_on("Saved", &backup.session)
                 )),
                 (Some(backup), Some(owner)) => ui::body(format!(
                     "Belongs to {owner}. {}.",

@@ -1,9 +1,10 @@
+import homeTemplates from '../home-templates.txt?raw';
 import { useCallback, useEffect, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Sheet } from '../components/Sheet';
 import { EmptyState, ErrorPanel, JobProgress, Spinner } from '../components/AsyncState';
 import { StateChip } from '../components/StateChip';
-import { DesignThumb, LayoutPreview, TemplateRender, templateRender } from '../components/DesignPreview';
+import { DesignThumb, LayoutPreview, TemplateRender } from '../components/DesignPreview';
 import { LiveTvThumb } from '../components/Preview';
 import { Button } from '../components/ui/button';
 import { useTv } from '../lib/store';
@@ -253,9 +254,9 @@ export function DesignsScreen({ onNavigate }: { onNavigate: (screen: Screen) => 
   })();
 
   const selectedLocal = selected ? custom.find((item) => item.id === selected.id) ?? null : null;
-  const templates = (data?.catalog ?? [])
-    .filter(({ id }) => !['broadsheet', 'departures', 'night-drive'].includes(id))
-    .sort((a, b) => Number(b.id === 'window-seat') - Number(a.id === 'window-seat'));
+  const templates = homeTemplates.trim().split(/\r?\n/).flatMap((id) =>
+    data?.catalog.filter((item) => item.id === id) ?? [],
+  );
   const selectedIsTemplate = Boolean(selected && data?.catalog.some((item) => item.id === selected.id));
 
   return (

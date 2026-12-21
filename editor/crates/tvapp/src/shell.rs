@@ -1348,10 +1348,7 @@ impl TvApp {
                     .first
                     .as_ref()
                     .filter(|backup| backup.device == tv.id)
-                    .map(|backup| match backup.session.parse::<u64>() {
-                        Ok(ms) => format!("Backup saved {}", short_date(ms)),
-                        Err(_) => "Backup saved".to_owned(),
-                    })
+                    .map(|backup| saved_on("Backup saved", &backup.session))
             })
         };
         let (status, color) = if state.demo {
@@ -1729,21 +1726,10 @@ fn switcher_item(
         })
 }
 
-/// "24 Oct 2026" (UTC) from a millisecond backup session id.
-fn short_date(ms: u64) -> String {
-    let days = (ms / 86_400_000) as i64;
-    // Civil-from-days (Howard Hinnant).
-    let z = days + 719_468;
-    let era = z.div_euclid(146_097);
-    let doe = z.rem_euclid(146_097);
-    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let day = doy - (153 * mp + 2) / 5 + 1;
-    let month = if mp < 10 { mp + 3 } else { mp - 9 };
-    let year = yoe + era * 400 + i64::from(month <= 2);
-    const NAMES: [&str; 12] = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ];
-    format!("{day} {} {year}", NAMES[(month - 1) as usize])
+/// Backup session IDs are Unix milliseconds. Display the date at the user's location.
+pub(crate) fn saved_on(label: &str, session: &str) -> String {
+    session.parse::<i64>().ok()
+        .and_then(chrono::DateTime::from_timestamp_millis)
+        .map(|time| format!("{label} {}", time.with_timezone(&chrono::Local).format("%-d %b %Y")))
+        .unwrap_or_else(|| label.into())
 }
