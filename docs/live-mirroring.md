@@ -32,7 +32,7 @@ Packets are capped at 4 MiB. Decoded dimensions are positive and at most 1920 pe
 
 Adaptation measures relative PTS versus local packet arrival/write progress. Fifteen packets with over 250ms relative backlog request a lower profile; 30 stable seconds allow a step up. Desktop profiles: 1920px/8Mb/s/60fps, 1280px/4Mb/s/30fps, 960px/2Mb/s/30fps. The bridge uses the same code with a LAN ladder: 1280px/6Mb/s/60fps, 960px/4Mb/s/60fps (default), 720px/2Mb/s/30fps. At most four restarts occur per confirmation; the bridge holds the calmer level after four changes a minute.
 
-Measured on the Sony BRAVIA 4K VH2 (Android 12): the MediaTek H.264 encoder sustains about 20 megapixels/s — 10 fps at 1920×1080, 22 fps at 1280×720, 36 fps at 960×544 and 38 fps at 720×408 for the same moving content. Resolution, not the network, is the limit. These are configured limits plus these measurements, not a promise for other TVs.
+Measured on the Sony BRAVIA 4K VH2 (Android 12): the MediaTek H.264 encoder sustains about 20 megapixels/s, 10 fps at 1920×1080, 22 fps at 1280×720, 36 fps at 960×544 and 38 fps at 720×408 for the same moving content. Resolution, not the network, is the limit. These are configured limits plus these measurements, not a promise for other TVs.
 
 Protected apps such as Netflix may show black. A mostly-black heuristic cannot distinguish DRM from a dark scene; screenshots cannot bypass protection either. **30–60fps and 50–100ms latency remain unmeasured hardware targets for the desktop's in-process path.** Measured for the phone bridge: 30.6 fps at 960×544 with 1.4 Mb/s and a 24 ms p50 frame gap; client decode in Chrome added 220–340 ms p50 on the development PC (software decoder). Queued hardware checks: first frame/encoder support, actual fps and latency on a phone with hardware decode, Wi-Fi adaptation, DRM/dark scenes, reconnect, Stop, disconnect and cleanup.
 
@@ -40,4 +40,4 @@ Repeated start/stop cycles can leave this TV's MediaTek encoder refusing to star
 
 scrcpy is by Genymobile and contributors under [Apache-2.0](https://github.com/Genymobile/scrcpy/blob/v3.3.4/LICENSE); its license text is retained in `docs/third-party/scrcpy-LICENSE.txt`. Remotif implements the documented protocol; no scrcpy client source was copied. FFmpeg is externally supplied; its license depends on the build. Existing staging scripts record its version/license when copying an exporter.
 
-The synthetic H.264 fixture is FFmpeg testsrc2, 160x90, eight frames, libx264 constrained baseline. It contains no TV footage or personal data and is used only by the existing fake/headless journey.
+The synthetic H.264 fixture is FFmpeg testsrc2, 160x90, eight frames, libx264 constrained baseline. It contains no TV footage or personal data and is used only by the existing headless test.

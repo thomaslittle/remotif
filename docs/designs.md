@@ -1,12 +1,3 @@
-
-## AFTERLIGHT / Scene Home retired (2026-10-25)
-
-AFTERLIGHT (native `native_home_v1` scene documents and the **Scene Home** page)
-was retired on 2026-10-25 and removed from the TV launcher and the desktop app.
-Designs are the design v1 documents described below; the Designs page lists only
-those. Native scene drafts already in the local draft file are left untouched but
-are not shown.
-
 # Remotif launcher designs (Home 5)
 
 A **design** is a complete launcher look: its own layout, typefaces, widget styling, backgrounds,
@@ -14,9 +5,10 @@ data widgets and motion. Designs are theme documents (`schema/theme.schema.json`
 rendered natively by Remotif Home **version 5+**. The v4 static Home contract (`remotif_home`,
 `docs/widgets.md`) still exists underneath: clearing the design returns to it unchanged.
 
-Built-in designs live in `schema/designs/*.json`. The desktop **Designer** edits any of them —
-move/resize widgets on a 1920×1080 canvas, change fonts, colors, backgrounds, sources and motion —
-and applies the result to the selected TV with an exact backup.
+Windows, phone and TV show the same [six starting layouts](../web/src/home-templates.txt).
+The [full design library](../schema/designs) also includes examples for developers.
+Open a layout in **Designs** to move apps, resize widgets or change the background.
+The editor uses a 1920 x 1080 canvas. Applying a layout saves a backup of the previous design.
 Each open design keeps up to 256 undo/redo snapshots within an estimated 16 MiB; older history is
 discarded first, while typing and each pointer gesture remain grouped as one step.
 
@@ -85,24 +77,24 @@ chose. The Designer shows the resolved source and can copy it into a single widg
 | `family` | File(s) | Axes |
 | --- | --- | --- |
 | `Outfit` | `launcher/app/src/main/res/font/outfit.ttf` | wght |
-| `Anton` | `anton/anton_regular.ttf` | — (400) |
-| `Archivo Black` | `archivoblack/archivoblack_regular.ttf` | — (400) |
+| `Anton` | `anton/anton_regular.ttf` | None (400) |
+| `Archivo Black` | `archivoblack/archivoblack_regular.ttf` | None (400) |
 | `Montserrat` | `montserrat/montserrat.ttf` | wght (100–900) |
 | `Oswald` | `oswald/oswald.ttf` | wght (200–700) |
 | `League Spartan` | `leaguespartan/leaguespartan.ttf` | wght (100–900) |
-| `Lilita One` | `lilitaone/lilitaone_regular.ttf` | — (400) |
+| `Lilita One` | `lilitaone/lilitaone_regular.ttf` | None (400) |
 | `Jaro` | `jaro/jaro.ttf` | opsz; weight 400 |
 | `Geist` | `editor/vendor/bezel-ui/assets/fonts/Geist.ttf` (shared, existing OFL notice) | wght (100–900) |
-| `Instrument Serif` | `instrument_serif.ttf`, `instrument_serif_italic.ttf` (`italic:true`) | — |
+| `Instrument Serif` | `instrument_serif.ttf`, `instrument_serif_italic.ttf` (`italic:true`) | None |
 | `Rethink Sans` | `rethinksans/rethinksans.ttf` | wght (400–900) |
 | `Inter` | `inter/inter.ttf` | opsz, wght (100–900) |
-| `Poppins` | `poppins/poppins_{thin,extralight,light,regular,medium,semibold,bold,extrabold,black}.ttf` | — (100–900 static weights) |
+| `Poppins` | `poppins/poppins_{thin,extralight,light,regular,medium,semibold,bold,extrabold,black}.ttf` | None (100–900 static weights) |
 | `Fraunces` | `fraunces.ttf` | wght, opsz, SOFT, WONK |
-| `IBM Plex Mono` | `plex_mono.ttf` (weight < 500), `plex_mono_medium.ttf` (≥ 500) | — |
+| `IBM Plex Mono` | `plex_mono.ttf` (weight < 500), `plex_mono_medium.ttf` (≥ 500) | None |
 | `Space Grotesk` | `space_grotesk.ttf` | wght |
 | `JetBrains Mono` | `jetbrains_mono.ttf` | wght |
-| `Bebas Neue` | `bebas_neue.ttf` | — |
-| `Barlow Condensed` | `barlow_condensed_medium.ttf` (500), `barlow_condensed_semibold.ttf` (600) | — |
+| `Bebas Neue` | `bebas_neue.ttf` | None |
+| `Barlow Condensed` | `barlow_condensed_medium.ttf` (500), `barlow_condensed_semibold.ttf` (600) | None |
 | `Bricolage Grotesque` | `bricolage.ttf` | wght, wdth, opsz |
 | `Syne` | `syne.ttf` | wght |
 | `Cormorant Garamond` | `cormorant.ttf` | wght |
@@ -132,16 +124,16 @@ literal `#RRGGBBAA`. Unknown tokens resolve to `#FFFFFFFF`.
 | `color` | primary text/ink color | `text` |
 | `muted` | secondary text color | `muted` |
 | `accent` | accent color (highlights, today, progress, focus tint) | `accent` |
-| `background` | panel fill; omit for transparent | — |
-| `border` / `borderWidth` | panel stroke color and width | — / 0 |
+| `background` | panel fill; omit for transparent | None |
+| `border` / `borderWidth` | panel stroke color and width | None / 0 |
 | `radius` | corner radius, or a `theme.radii` token | 0 |
 | `padding` | inner padding | 0 |
 | `align` | `start` \| `center` \| `end` horizontal alignment | `start` |
 | `valign` | `top` \| `center` \| `bottom` | `top` |
 | `size` | overrides the primary font size | font size |
 | `opacity` | 0–1 | 1 |
-| `shadow` | color of a soft drop shadow/glow; omit for none | — |
-| `case` | overrides the font's case | — |
+| `shadow` | color of a soft drop shadow/glow; omit for none | None |
+| `case` | overrides the font's case | None |
 
 ## Motion
 
@@ -164,11 +156,11 @@ A widget may override with `"motion": { "entrance": "flap", "delayMs": 300, "loo
   `typewriter` (text widgets reveal per character), `flap` (split-flap: each character cycles
   through glyphs before settling). Entrances play when Home resumes, staggered in reading order
   (by `y`, then `x`) after `delayMs`.
-* **focus** (`type`): `lift` (scale + shadow), `glow` (a crisp ring in `color` that follows the tile's real shape — rounded banner, circle or pill — over a soft Gaussian bloom outside the tile, settling with a slight overshoot; drawn in the design surface overlay so no widget edge clips it; `glowSize` 0.25–3 scales the bloom's reach (default 1) and `glowStrength` 0–1 its opacity (default 0.62)), `underline` (animated
+* **focus** (`type`): `lift` (scale + shadow), `glow` (a crisp ring in `color` that follows the tile's real shape, rounded banner, circle or pill, over a soft Gaussian bloom outside the tile, settling with a slight overshoot; drawn in the design surface overlay so no widget edge clips it; `glowSize` 0.25–3 scales the bloom's reach (default 1) and `glowStrength` 0–1 its opacity (default 0.62)), `underline` (animated
   bar under the item), `invert` (swap fill and ink), `outline` (ring in `color`), `fill` (accent
   bar sweeps behind the label), `tilt` (slight 3-D tilt + lift), `spotlight` (non-focused items in
   the same widget dim to 40%), `console` (a game-console home selection in the style of PS5/Xbox:
-  a crisp anti-aliased border that hugs the tile's real shape — slanted `shard` cards included —
+  a crisp anti-aliased border that hugs the tile's real shape, slanted `shard` cards included,
   built as one filled ring with no clip edges, a subtle lift and `scale`, a tight drop shadow instead
   of a halo, and a slow soft light sweep across the tile). `console` fields: `lift` 0–40 canvas units
   (default 6), `borderWidth` 0.5–16 (3), `borderGap` 0–24 (0), `borderRadius` 0–60 (0 keeps the
@@ -188,9 +180,9 @@ A widget may override with `"motion": { "entrance": "flap", "delayMs": 300, "loo
   flowing color blobs from `colors`), `sky` (time-of-day sky gradient from `location`),
   `fireflies` (soft bokeh particles), `shapes` (all `shape` widgets drift gently).
 * **ambient.overlay**: an optional second effect drawn above the background and scrim but below
-  widgets — one of `grain`, `scanlines`, `starfield`, `fireflies`, `aurora` — with
+  widgets, one of `grain`, `scanlines`, `starfield`, `fireflies`, `aurora`, with
   `overlayIntensity` 0–1.
-* A surface may set its own `"motion"` object (same shape) to override `theme.motion` — e.g. a calmer
+* A surface may set its own `"motion"` object (same shape) to override `theme.motion`, e.g. a calmer
   screensaver.
 * **widget transform** (widget member `transform`): `{rotateX, rotateY (degrees, ±80), rotate, pivotX, pivotY
   (fractions of the rect), perspective (canvas units, default 1600)}` poses the whole widget in 3-D. A tilted
@@ -218,9 +210,9 @@ Motion respects Android's animator duration scale (0 disables continuous ambient
 | `fit` | `cover` \| `contain` \| `tile` |
 | `scrim` | 0–1 opacity of `scrimColor` over the image |
 | `scrimColor` | token/literal, default black |
-| `gradient` | `"bottom"` \| `"top"` \| `"left"` \| `"radial"` — scrim as a gradient instead of flat |
+| `gradient` | `"bottom"` \| `"top"` \| `"left"` \| `"radial"`, scrim as a gradient instead of flat |
 | `tint` | color multiplied over the image |
-| `duotone` | `[darkColor, lightColor]` — maps image luminance between two colors |
+| `duotone` | `[darkColor, lightColor]`, maps image luminance between two colors |
 | `grayscale` | bool |
 | `blur` | blur radius in canvas units (API 31+, ignored before) |
 | `vignette` | 0–1 |
@@ -236,7 +228,7 @@ Motion respects Android's animator duration scale (0 disables continuous ambient
 | `image` | `url` | single image |
 | `solid` | `color` | flat color |
 | `gradient` | `colors[]` (2–4), `angle` (degrees) | linear gradient |
-| `sky` | — | time-of-day sky gradient computed from sun elevation at `location` |
+| `sky` | None | time-of-day sky gradient computed from sun elevation at `location` |
 
 Image sources expose the current item's **title** and **credit** to `caption` widgets.
 
@@ -282,7 +274,7 @@ glitches, and turns with D-pad focus where a camera applies. Colors are listed i
 | `name` | scene | colors | `softness` / `deformation` |
 | --- | --- | --- | --- |
 | `wormhole` | flight down an endless hexagonal tunnel: six faces ray-cast with depth `1/hex-norm`, a winding bore with parallax, a rolling camera, panel seams, light packets, gates, per-channel refraction | seam light, lit panel, core glow, deepest shadow, gate/packet | fog / how hard the bore winds |
-| `outrun` | a height-field landscape ray-marched under a moving camera: ridged wireframe mountains, a winding road with lane dashes, a slatted sun, stars | grid, land, sun/haze, dark, sun top and lane paint | haze / ridge height |
+| `outrun` | height-field terrain ray-marched under a moving camera: ridged wireframe mountains, a winding road with lane dashes, a slatted sun, stars | grid, land, sun/haze, dark, sun top and lane paint | haze / ridge height |
 | `liquid` | seven chrome spheres smooth-unioned as an SDF cluster on the right, reflecting an analytic studio with a fresnel film and dispersion | left rim, studio fill, right rim, deepest studio, soft-box white | how far the drops fuse / orbit energy |
 | `orrery` | a brass armillary sphere on the right: four gimballed torus rings engraved with ticks, orbiting beads, a burning core | bright brass, dark brass, core/bead glow, deep studio, bead white-hot | glow bloom / gimbal speed |
 | `planet` | a world from orbit on the right: continents under their own clouds with shadows, a sun that sweeps the terminator into night-side city lights, atmosphere scattering, a moon passing in front | land, ocean, atmosphere, night, cloud and city light | atmosphere depth / cloud cover |
@@ -399,7 +391,7 @@ size: it refracts the detail through the **droplet video** and draws the real mo
 The droplets are not computed live. `tools/atmos-droplets` simulates rain on a window pane offline
 (impacts, coalescence with volume conserved, per-drop pinning, runners with stick-slip speed and
 meander that sweep up beads and shed trail droplets and a fading wet track, evaporation) and writes a
-24-second seamless loop of the water height as 1080p grayscale H.264
+24-second loop of the water height as 1080p grayscale H.264
 (`assets/atmos/droplets.mp4`, 5.6 MB). The launcher decodes it on the hardware video decoder into an
 OES texture only while it is wet, and the final pass shades it: refraction by the height gradient, a
 dark edge away from the light, a faint caustic and a sharp glint. This is the normal-map refraction
@@ -446,11 +438,11 @@ windy | hurricane, and `remotif_shader_daylight` = day | dusk | night. Delete th
 
 ### Glitch filter
 
-The glitch pass draws the blob scene into a 640×360 offscreen texture, then samples that texture through the ported component: multi-scale horizontal band displacement, a 4-column block shift, mirrored bands, a red/blue channel split around the g-band, neon or SMPTE block fills and scanlines confined to the distorted bands. It sits **behind** every native widget view, so text, icons and panels are never displaced — only the background tears.
+The glitch pass draws the blob scene into a 640×360 offscreen texture, then samples that texture through the ported component: multi-scale horizontal band displacement, a 4-column block shift, mirrored bands, a red/blue channel split around the g-band, neon or SMPTE block fills and scanlines confined to the distorted bands. It sits **behind** every native widget view, so text, icons and panels are never displaced, only the background tears.
 
 The port keeps the component's geometry and hashes verbatim. Three things are adapted, and each is marked in `glitch.frag`: the burst schedule is the launcher's envelope instead of the component's hash clock; the child-texture gather becomes three taps into the offscreen scene; and active bands get a small exposure step (plus a whole-frame lift across the burst) because a displaced soft aurora is otherwise almost invisible, where the component expects detailed child content. `hash11` uses the component's integer bitcast hash under ES 3 and a sin-fract hash under the ES 2 fallback.
 
-Timing is deliberately not the component's own hash clock. The launcher schedules one short burst every `intervalMs` (±15% jitter, never closer than 3 s) with a ~20 ms attack and an exponential decay across `burstMs`, so the TV shows an occasional tear rather than continuous strobing. Each burst picks a new seed, so two bursts never tear the same way. `reducedMotion: true`, `Settings.Global remotif_shader_motion=reduce` or an animator duration scale of 0 disables bursts entirely — the glitch program and framebuffer are never created, and the blob keeps its slow drift; there is no slowed-down glitch mode.
+Timing is deliberately not the component's own hash clock. The launcher schedules one short burst every `intervalMs` (±15% jitter, never closer than 3 s) with a ~20 ms attack and an exponential decay across `burstMs`, so the TV shows an occasional tear rather than continuous strobing. Each burst picks a new seed, so two bursts never tear the same way. `reducedMotion: true`, `Settings.Global remotif_shader_motion=reduce` or an animator duration scale of 0 disables bursts entirely, the glitch program and framebuffer are never created, and the blob keeps its slow drift; there is no slowed-down glitch mode.
 
 ### Rendering, fallback and settings
 
@@ -463,7 +455,7 @@ design "shader" object
                   └─ blob pass  → 640×360 FBO texture → glitch pass → window surface
 ```
 
-The launcher renders the scene at 640×360 and upscales once; native widget text stays at panel resolution. Glitch costs one extra 640×360 pass and one RGBA texture. Every pass owns its own framebuffer, viewport and scissor state, and the final composite covers the real EGL destination size instead of assuming 640×360: TextureView can re-create its layer at the view size (as observed on screen off/on, without an `onSurfaceTextureSizeChanged` callback), so the EGL thread reads `eglQuerySurface` every frame and the layer re-asserts its 640×360 producer buffer on attach, resize, resume and after a detected destination change. If GLES 2 is missing, the program or the glitch framebuffer fails to build, or the view is detached, the layer removes itself and the design's declared gradient remains — that gradient is the required fallback for every shader design, not an optional nicety. A glitch failure alone only drops back to the direct blob draw. Two live settings apply without rebuilding: `Settings.Global remotif_shader_motion` = `full` or `reduce` overrides `reducedMotion`, and Android's animator duration scale of 0 also reduces motion. Reduced motion slows the shader clock to 16% and disables the focus parallax nudge. The layer pauses when Home or the screensaver stops and releases its EGL context, programs, buffer and framebuffer on detach, and only the GL thread that owns the context tears EGL down.
+The launcher renders the scene at 640×360 and upscales once; native widget text stays at panel resolution. Glitch costs one extra 640×360 pass and one RGBA texture. Every pass owns its own framebuffer, viewport and scissor state, and the final composite covers the real EGL destination size instead of assuming 640×360: TextureView can re-create its layer at the view size (as observed on screen off/on, without an `onSurfaceTextureSizeChanged` callback), so the EGL thread reads `eglQuerySurface` every frame and the layer re-asserts its 640×360 producer buffer on attach, resize, resume and after a detected destination change. If GLES 2 is missing, the program or the glitch framebuffer fails to build, or the view is detached, the layer removes itself and the design's declared gradient remains, that gradient is the required fallback for every shader design, not an optional nicety. A glitch failure alone only drops back to the direct blob draw. Two live settings apply without rebuilding: `Settings.Global remotif_shader_motion` = `full` or `reduce` overrides `reducedMotion`, and Android's animator duration scale of 0 also reduces motion. Reduced motion slows the shader clock to 16% and disables the focus parallax nudge. The layer pauses when Home or the screensaver stops and releases its EGL context, programs, buffer and framebuffer on detach, and only the GL thread that owns the context tears EGL down.
 
 
 ### Porting a shaders.com component
@@ -507,7 +499,7 @@ Each type has a spec in `schema/widgets/<type>.json`. Props marked † exist on 
 | `shape` | `kind` `circle` \| `square` \| `semicircle` \| `quarter` \| `triangle` \| `ring` \| `line` \| `arc`, `rotation`, `fill` (color) | decorative geometry |
 | `canvas` | `fps`, `vars`, `data`, `draw` | a widget defined entirely in the document: see [Canvas widgets](#canvas-widgets). Draws on the TV; the desktop Designer shows a placeholder |
 
-`bodyOpacity` and `backdropBlur` are app-card glass controls for `dock` and `applist`. The launcher captures one shared, low-resolution snapshot of the background layer (the shader SurfaceView or backdrop view, plus any canvas marked `props.backdrop: true`, never the cards or foreground UI) and reuses it for every card; it never captures per card or blurs the cards into themselves. Mark a background decoration canvas—such as an animated globe—with `backdrop: true` so its moving grid is included. API 31+ uses a cached GPU `RenderEffect` blur; older devices keep the authored body opacity without claiming a blur. Labels, icons and key art remain fully opaque, and the blur is clipped to the card's own rounded or slanted path. Defaults preserve the existing opaque appearance.
+`bodyOpacity` and `backdropBlur` are app-card glass controls for `dock` and `applist`. The launcher captures one shared, low-resolution snapshot of the background layer (the shader SurfaceView or backdrop view, plus any canvas marked `props.backdrop: true`, never the cards or foreground UI) and reuses it for every card; it never captures per card or blurs the cards into themselves. Mark a background decoration canvas (such as an animated globe) with `backdrop: true` so its moving grid is included. API 31+ uses a cached GPU `RenderEffect` blur; older devices keep the authored body opacity without claiming a blur. Labels, icons and key art remain fully opaque, and the blur is clipped to the card's own rounded or slanted path. Defaults preserve the existing opaque appearance.
 
 `dock.apps: []` means "this TV's dock": the launcher uses `remotif_home.dock` when set, otherwise
 the compiled `dock_apps`. Built-in designs ship with an empty list so they keep each person's apps;
@@ -662,7 +654,7 @@ Meridian-specific. `read_design` `reference.detail` is the authoritative field l
   data and icons are prefetched when the card gains focus. `detail.sections` picks and orders `now`,
   `details`, `hourly`, `daily` (forecast defaults to `daily, hourly, details`).
   A `moon` widget opens the Dial-A-Moon window (`detail.kind: moon`): the NASA SVS hourly image and
-  that frame's own validated model values — phase name and illumination; Earth distance, lunar age
+  that frame's own validated model values, phase name and illumination; Earth distance, lunar age
   and angular diameter; libration and orientation (sub-Earth and subsolar lon/lat, bright-limb angle,
   J2000 RA/Dec); source, frame UTC and local time, and a quiet fresh/cached/stale/fallback state.
   `detail.sections` picks and orders `overview`, `orbit`, `orientation`, `source` (default all four).
@@ -992,3 +984,7 @@ A canvas may set `props.backdrop: true` to join the shared glass backdrop snapsh
 Home opens a native detail view: Up/Down changes product, Left/Right scrubs observed frames from the past two hours, and OK plays or pauses the cached loop at the configured timeline speed. Every timestamp under the map is the source observation time, never the fetch time; a latest observation older than 20 minutes, or timestamped in the future, is labelled `STALE`, and a failed refresh keeps the last good frames marked stale. Unavailable and stale data are labeled.
 
 Attribution is required and shown on the card and in detail. Radar: LibreWXR, whose public tiles are CC BY 4.0. The Italy DPC composite is the exception: CC BY-SA 4.0, attribution-share-alike. Map: OpenFreeMap © OpenMapTiles, data from OpenStreetMap. Lightning: NOAA GOES-R Geostationary Lightning Mapper (GLM). Sources: https://github.com/JoshuaKimsey/LibreWXR, https://maplibre.org/, https://openfreemap.org/, https://www.openstreetmap.org/copyright, https://mesonet.agron.iastate.edu/GIS/ridge.phtml and NOAA's public GOES GLM-L2-LCFA archive (https://registry.opendata.aws/noaa-goes/). IEM requests are limited and cached; its service is not intended for thousands of concurrent users.
+
+## Retired formats
+
+Scene Home was removed on 25 October 2026. Remotif leaves old native scene drafts on disk and only opens design v1 documents.

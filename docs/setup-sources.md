@@ -2,24 +2,18 @@
 
 Checked **2026-10-18**. This records what the primary sources actually cover, rather than treating a general Android guide as proof of a manufacturer's current firmware menu. All six brands currently have **unverified network setup** in `tvapp/src/setup.rs`. That status does not mean a device cannot connect. It means the complete, current brand-specific sequence is not established.
 
-This is TV-side setup evidence, independent of the computer's operating system. The desktop app builds and passes tests locally on Windows. CI is set up to build and test it on Windows, macOS and Linux; those runs are pending. macOS and Linux have **not yet been tested with a real TV**. The Sony connection check below does not verify a macOS or Linux setup journey. See [device coverage](../README.md#what-the-preview-supports) for the hardware boundary and the [README](../README.md#build-from-source) for host setup and ADB discovery.
+This is TV-side setup evidence, independent of the computer's operating system. The desktop app builds and passes tests locally on Windows. CI is set up to build and test it on Windows, macOS and Linux; those runs are pending. macOS and Linux have **not yet been tested with a real TV**. The Sony connection check below does not verify setup on macOS or Linux. See [device coverage](../README.md#what-the-preview-supports) for the hardware boundary and the [README](../README.md#build-from-source) for host setup and ADB discovery.
 
-The app displays a numbered checklist, a visible verification note, a source URL and check date. General Google instructions are labelled as general. A `USB debugging` toggle by itself is **not** evidence that the TV listens over the network. `Wireless debugging` is conditional on the menu actually existing.
+Choose your TV brand to see the steps and a link to the setup guide. USB debugging alone may not allow network connections. Look for **Wireless debugging** in Developer options.
 
-## Desktop app setup and connection tools (2026-10-25)
+## Connect your TV
 
-Normal setup starts with discovery, not manual address entry:
+1. Turn on the TV and connect it to the same network as your PC. Open Remotif. It starts looking for your TV right away.
+2. If you need help finding Developer options, pick your TV brand and choose **Show setup steps**. If your TV shows a code, follow the [pairing instructions](#advanced-connection-troubleshooting).
+3. Choose your TV. Approve the connection on the TV only if you recognize the computer.
+4. Select **Save backup**. Once Remotif saves your setup, it opens **Overview**.
 
-1. Keep the TV awake and on the same network as the computer. Open Remotif; its
-   startup search reconnects remembered TVs and checks device/network discovery.
-2. Choose the detected TV. The app says **Looking for your TV**, then
-   **Choose your TV to continue**. Approve the TV’s prompt if one appears.
-3. Follow the TV developer/debugging guide where needed, **Save first backup**,
-   then **Go to Home**. Discovery depends on the TV and network; it is not a
-   promise that every supported TV advertises itself automatically.
-
-Manual address entry and wireless pairing are fallbacks when discovery cannot
-find/connect the TV, as described under troubleshooting below.
+If your TV never appears, choose **Enter TV address**.
 
 ### Packaged tools and source-build support
 
