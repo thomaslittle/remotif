@@ -5,23 +5,27 @@
   </picture>
 </p>
 
-**Design a Home screen for your Android TV or Google TV.** Put your favorite apps up front, turn off optional apps you never use and keep a backup for Undo. Control the TV from Windows or pair your phone as a remote.
+## Put your favorite apps first
 
-[**Download for Windows x64**](https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220.1/Remotif-0.1.0-preview.20261220.1-windows-x64.zip) · [See the designs](https://thomaslittle.github.io/remotif/) · [Release notes and SHA-256](https://github.com/thomaslittle/remotif/releases/tag/v0.1.0-preview.20261220.1)
+Press Home on your TV remote. What do you reach for? Put those apps in the front row with Remotif for Windows. You can also turn off unused apps or use your phone as a remote.
 
-![Remotif Signature at dusk with a large clock, weather and a row of favorite apps](web/landing/src/assets/tv/signature-dusk-1920.webp)
+[**Download for Windows x64**](https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220.1/Remotif-0.1.0-preview.20261220.1-windows-x64.zip) · [See the setup guide](https://thomaslittle.github.io/remotif/) · [Release notes and SHA-256](https://github.com/thomaslittle/remotif/releases/tag/v0.1.0-preview.20261220.1)
 
-## Your first five minutes
+![Window Seat on a Sony BRAVIA, with Spotify selected next to Netflix, Twitch and Plex](web/landing/src/assets/tv/window-seat-1920.webp)
 
-1. **Extract the entire ZIP** to a folder on your PC. Open **Remotif.exe**. This is an unsigned preview, so Windows may show an unknown publisher warning. Check the ZIP against the published SHA-256 before opening it.
-2. **Connect on your home network.** Keep the TV awake. On Google TV, open Settings → System → About and press **Android TV OS build** seven times. In Developer options enable debugging. Names vary by TV. Use [the setup guide](https://thomaslittle.github.io/remotif/#setup) for pairing and [connection troubleshooting](docs/setup-sources.md#advanced-connection-troubleshooting) if discovery fails.
-3. **Choose your TV** and approve your own computer on its screen. Select **Save first backup**. Try the arrow buttons in **Live view** before changing anything.
+*Window Seat on a Sony BRAVIA.*
+
+## Connect an Android TV or Google TV
+
+1. Check the ZIP against the published SHA-256 before opening it. **Extract the entire ZIP** to a folder on your PC. Open **Remotif.exe**. This is an unsigned preview, so Windows may show an unknown publisher warning.
+2. **Connect on your home network.** Keep the TV awake. On Google TV, open Settings → System → About and press **Android TV OS build** seven times. In Developer options, turn on **Wireless debugging** if available. Names vary by TV. If the TV shows a pairing code, choose **My TV shows a pairing code** in Remotif. Enter the pairing address and code, then choose **Pair**. Connect using the address on the main Wireless debugging screen. [Troubleshoot a missing TV](docs/setup-sources.md#advanced-connection-troubleshooting).
+3. **Choose your TV** and approve your own computer on its screen. Save your first backup on this PC. Try the arrow buttons in **Live view** before changing anything.
 4. **Make one change.** Open Designs, preview a layout and review the changes. Installing the included development-signed launcher is optional for remote control. Keep the original Home installed. If you already use a different build of Remotif Home, check signing compatibility before replacing it.
-5. **Try Undo.** Restore the previous layout or re-enable a disabled app from its backup. Keep the records under `%APPDATA%\Remotif`. Setup recovery can restore a default app as explicitly enabled. Disable debugging when you finish using the connection.
+5. **Try Undo.** Restore the previous layout or re-enable a disabled app from its backup. Keep the records under `%APPDATA%\Remotif`. Disable debugging when you finish using the connection.
 
 ## Make your TV easier to use
 
-Put the apps you open most often in the first row. Pick a clock you can read from the couch. If you share the TV, check that everyone can still find their favorites before you disable an app.
+Put the apps you open most often in the first row. Open **Designs** and choose **Window Seat** to start. If you share the TV, check that everyone can still find their favorites before you disable an app.
 
 **Check your model first.** Under **TVs → Community device notes**, search 552 reports by model, OS or firmware. [Gathin](https://github.com/Gathin23) created [CleanYourTV](https://cleanyour.tv/), the source of the launcher foundation and these [community reports](https://github.com/Gathin23/cleanyourtv/tree/2dddc26058c59f5b308a4064d20b17be1346b105/examples). Reports are read-only and never select apps to disable. [Contribute your own report upstream](https://github.com/Gathin23/cleanyourtv/blob/main/CONTRIBUTING.md#1-add-your-tv-model).
 
