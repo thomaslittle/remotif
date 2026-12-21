@@ -1,0 +1,27 @@
+{
+  "type": "iss",
+  "title": "Space station",
+  "minSize": {
+    "w": 320,
+    "h": 120
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "map",
+        "readout"
+      ],
+      "default": "map"
+    },
+    {
+      "name": "trail",
+      "kind": "int",
+      "default": 45
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "none",
+  "device": {
+    "width": 1920,
+    "height": 1080
+  },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": {
+      "home": {
+        "widgets": [
+          {
+            "id": "a",
+            "type": "text",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "b",
+            "type": "text",
+            "rect": {
+              "x": 660,
+              "y": 0,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true,
+            "visible": false
+          }
+        ]
+      }
+    }
+  },
+  "expected": [
+    {
+      "from": "a",
+      "dir": "right",
+      "to": null
+    },
+    {
+      "from": "a",
+      "dir": "down",
+      "to": null
+    },
+    {
+      "from": "a",
+      "dir": "left",
+      "to": null
+    }
+  ]
+}

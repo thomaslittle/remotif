@@ -1,0 +1,557 @@
+[
+  {
+    "name": "accesskit",
+    "version": "0.24.1",
+    "revision": "a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969",
+    "repository": "https://github.com/AccessKit/accesskit",
+    "files": [
+      {
+        "path": "accesskit-0.24.1/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "path": "accesskit-0.24.1/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      },
+      {
+        "path": "accesskit-0.24.1/LICENSE.chromium",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/a55d3e1a18bb9ef0e4bccc9083fb13c3e0ad8969/LICENSE.chromium",
+        "sha256": "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308"
+      }
+    ]
+  },
+  {
+    "name": "accesskit_consumer",
+    "version": "0.38.0",
+    "revision": "c88605b96d04431f9c3c792464a0f2f253480e94",
+    "repository": "https://github.com/AccessKit/accesskit",
+    "files": [
+      {
+        "path": "accesskit_consumer-0.38.0/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "path": "accesskit_consumer-0.38.0/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      },
+      {
+        "path": "accesskit_consumer-0.38.0/LICENSE.chromium",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE.chromium",
+        "sha256": "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308"
+      }
+    ]
+  },
+  {
+    "name": "accesskit_windows",
+    "version": "0.34.0",
+    "revision": "c88605b96d04431f9c3c792464a0f2f253480e94",
+    "repository": "https://github.com/AccessKit/accesskit",
+    "files": [
+      {
+        "path": "accesskit_windows-0.34.0/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-APACHE",
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      {
+        "path": "accesskit_windows-0.34.0/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE-MIT",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      },
+      {
+        "path": "accesskit_windows-0.34.0/LICENSE.chromium",
+        "url": "https://raw.githubusercontent.com/AccessKit/accesskit/c88605b96d04431f9c3c792464a0f2f253480e94/LICENSE.chromium",
+        "sha256": "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308"
+      }
+    ]
+  },
+  {
+    "name": "jsonschema-regex",
+    "version": "0.59.0",
+    "revision": "d59ab79cb6eab73bb2d3caa6d1b4e538ca81567f",
+    "repository": "https://github.com/Stranger6667/jsonschema",
+    "files": [
+      {
+        "path": "jsonschema-regex-0.59.0/LICENSE",
+        "url": "https://raw.githubusercontent.com/Stranger6667/jsonschema/d59ab79cb6eab73bb2d3caa6d1b4e538ca81567f/LICENSE",
+        "sha256": "117829c3ca21efb132d81a44b55363d395ab8eea18526873bc828da4c0e5f038"
+      }
+    ]
+  },
+  {
+    "name": "jsonschema-value",
+    "version": "0.59.0",
+    "revision": "d59ab79cb6eab73bb2d3caa6d1b4e538ca81567f",
+    "repository": "https://github.com/Stranger6667/jsonschema",
+    "files": [
+      {
+        "path": "jsonschema-value-0.59.0/LICENSE",
+        "url": "https://raw.githubusercontent.com/Stranger6667/jsonschema/d59ab79cb6eab73bb2d3caa6d1b4e538ca81567f/LICENSE",
+        "sha256": "117829c3ca21efb132d81a44b55363d395ab8eea18526873bc828da4c0e5f038"
+      }
+    ]
+  },
+  {
+    "name": "lyon",
+    "version": "1.0.19",
+    "revision": "56219c95c658d4f39de7b190d98e57d5773ba241",
+    "repository": "https://github.com/nical/lyon",
+    "files": [
+      {
+        "path": "lyon-1.0.19/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+      },
+      {
+        "path": "lyon-1.0.19/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+      }
+    ]
+  },
+  {
+    "name": "lyon_algorithms",
+    "version": "1.0.21",
+    "revision": "994526f2766c7e9bc5bb16687232fd7e8999dbdf",
+    "repository": "https://github.com/nical/lyon",
+    "files": [
+      {
+        "path": "lyon_algorithms-1.0.21/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/nical/lyon/994526f2766c7e9bc5bb16687232fd7e8999dbdf/LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+      },
+      {
+        "path": "lyon_algorithms-1.0.21/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/nical/lyon/994526f2766c7e9bc5bb16687232fd7e8999dbdf/LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+      }
+    ]
+  },
+  {
+    "name": "lyon_geom",
+    "version": "1.0.19",
+    "revision": "56219c95c658d4f39de7b190d98e57d5773ba241",
+    "repository": "https://github.com/nical/lyon",
+    "files": [
+      {
+        "path": "lyon_geom-1.0.19/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+      },
+      {
+        "path": "lyon_geom-1.0.19/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+      }
+    ]
+  },
+  {
+    "name": "lyon_path",
+    "version": "1.0.19",
+    "revision": "56219c95c658d4f39de7b190d98e57d5773ba241",
+    "repository": "https://github.com/nical/lyon",
+    "files": [
+      {
+        "path": "lyon_path-1.0.19/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+      },
+      {
+        "path": "lyon_path-1.0.19/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+      }
+    ]
+  },
+  {
+    "name": "lyon_tessellation",
+    "version": "1.0.22",
+    "revision": "b456b143215a1942a617c4672776b68b9a30feee",
+    "repository": "https://github.com/nical/lyon",
+    "files": [
+      {
+        "path": "lyon_tessellation-1.0.22/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/nical/lyon/b456b143215a1942a617c4672776b68b9a30feee/LICENSE-APACHE",
+        "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+      },
+      {
+        "path": "lyon_tessellation-1.0.22/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/nical/lyon/b456b143215a1942a617c4672776b68b9a30feee/LICENSE-MIT",
+        "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+      }
+    ]
+  },
+  {
+    "name": "profiling",
+    "version": "1.0.18",
+    "revision": "8271551172eb6fa4cba47369aedd93790c623df9",
+    "repository": "https://github.com/aclysma/profiling",
+    "files": [
+      {
+        "path": "profiling-1.0.18/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE",
+        "sha256": "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551"
+      },
+      {
+        "path": "profiling-1.0.18/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT",
+        "sha256": "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333"
+      }
+    ]
+  },
+  {
+    "name": "profiling-procmacros",
+    "version": "1.0.18",
+    "revision": "8271551172eb6fa4cba47369aedd93790c623df9",
+    "repository": "https://github.com/aclysma/profiling",
+    "files": [
+      {
+        "path": "profiling-procmacros-1.0.18/LICENSE-APACHE",
+        "url": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE",
+        "sha256": "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551"
+      },
+      {
+        "path": "profiling-procmacros-1.0.18/LICENSE-MIT",
+        "url": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT",
+        "sha256": "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333"
+      }
+    ]
+  },
+  {
+    "name": "pulp-wasm-simd-flag",
+    "version": "0.1.1",
+    "revision": "5eb07fd7b68edf0a5e19f71737d315f72a510295",
+    "repository": "https://github.com/sarah-quinones/pulp",
+    "files": [
+      {
+        "path": "pulp-wasm-simd-flag-0.1.1/LICENSE",
+        "url": "https://raw.githubusercontent.com/sarah-quinones/pulp/5eb07fd7b68edf0a5e19f71737d315f72a510295/LICENSE",
+        "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+      }
+    ]
+  },
+  {
+    "name": "seahash",
+    "version": "4.1.0",
+    "revision": "94b632aeac099031c373599313d5b5f0acbbaec0",
+    "repository": "https://gitlab.redox-os.org/redox-os/seahash",
+    "noticeRevision": "3088c5c912b70b586d27bf553fbe964e025a2c89",
+    "note": "The release declares MIT in its Cargo manifest but omits the license text. This is the official project license added after the packaged revision, preserved verbatim; no copyright owner or year has been invented.",
+    "files": [
+      {
+        "path": "seahash-4.1.0/LICENSE",
+        "url": "https://gitlab.redox-os.org/redox-os/seahash/-/raw/3088c5c912b70b586d27bf553fbe964e025a2c89/LICENSE",
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      }
+    ]
+  },
+  {
+    "name": "simd_helpers",
+    "version": "0.1.0",
+    "revision": "ca1a2f84aa386d758e98f8a609d990263932fb85",
+    "repository": "https://github.com/lu-zero/simd_helpers",
+    "noticeRevision": "82040194cd05affb060bf94d6f19f82a771d07fb",
+    "note": "The release declares MIT in its Cargo manifest but omits the license text. This is the official project license added after the packaged revision, preserved verbatim; no copyright owner or year has been invented.",
+    "files": [
+      {
+        "path": "simd_helpers-0.1.0/LICENSE",
+        "url": "https://raw.githubusercontent.com/lu-zero/simd_helpers/82040194cd05affb060bf94d6f19f82a771d07fb/LICENSE",
+        "sha256": "d69f24ad84ec2ade64c0b68bdb31b41170e997b158370342056918329cc9af1e"
+      }
+    ]
+  },
+  {
+    "name": "svg_fmt",
+    "version": "0.4.5",
+    "revision": "93f414cd572b5c2781df93dbdc068ed13443d05a",
+    "repository": "https://github.com/nical/rust_debug",
+    "files": [
+      {
+        "path": "svg_fmt-0.4.5/LICENSE",
+        "url": "https://raw.githubusercontent.com/nical/rust_debug/93f414cd572b5c2781df93dbdc068ed13443d05a/LICENSE",
+        "sha256": "7e98bed7f100747aaae7d82ab94fbe6b76fd6b84b09a3aaa413bff8196d0fbb1"
+      }
+    ]
+  },
+  {
+    "name": "taffy",
+    "version": "0.13.0",
+    "revision": "45a56299d366ddb383e593a1f0372158d00e8530",
+    "repository": "https://github.com/DioxusLabs/taffy",
+    "files": [
+      {
+        "path": "taffy-0.13.0/LICENSE",
+        "url": "https://raw.githubusercontent.com/DioxusLabs/taffy/45a56299d366ddb383e593a1f0372158d00e8530/LICENSE",
+        "sha256": "f97daf1a0124413dccf399a4e6626b4b74acd05282f80b6d64ac82225650b77a"
+      }
+    ]
+  },
+  {
+    "name": "uuid-simd",
+    "version": "0.8.0",
+    "revision": "d74c030d9dc4f3cae02146d1f497ff62726ef09a",
+    "repository": "https://github.com/Nugine/simd",
+    "files": [
+      {
+        "path": "uuid-simd-0.8.0/LICENSE",
+        "url": "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE",
+        "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d"
+      }
+    ]
+  },
+  {
+    "name": "vsimd",
+    "version": "0.8.0",
+    "revision": "d74c030d9dc4f3cae02146d1f497ff62726ef09a",
+    "repository": "https://github.com/Nugine/simd",
+    "files": [
+      {
+        "path": "vsimd-0.8.0/LICENSE",
+        "url": "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE",
+        "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d"
+      }
+    ]
+  },
+  {
+    "name": "zune-inflate",
+    "version": "0.2.54",
+    "revision": "69502ce83fdfecdd0beefd677e2abb3781b29d98",
+    "repository": "https://github.com/etemesi254/zune-image",
+    "files": [
+      {
+        "path": "zune-inflate-0.2.54/LICENSE-ZLIB",
+        "url": "https://raw.githubusercontent.com/etemesi254/zune-image/69502ce83fdfecdd0beefd677e2abb3781b29d98/LICENSE-ZLIB",
+        "sha256": "7fa429541e55b1509909e058f2d21a37467e4958ec713b357f6e0cf9dc4ee352"
+      },
+      {
+        "path": "zune-inflate-0.2.54/LICENSE.md",
+        "url": "https://raw.githubusercontent.com/etemesi254/zune-image/69502ce83fdfecdd0beefd677e2abb3781b29d98/LICENSE.md",
+        "sha256": "e870d7fd7819a9f0453c62798cb52ae95d148a8c91dc2de1d983f997143c72de"
+      }
+    ]
+  },
+  {
+    "name": "blake2b_simd",
+    "version": "1.0.5",
+    "repository": "https://github.com/oconnor663/blake2_simd",
+    "revision": "47714dc3c424e82213d7f2eb4a833e3843017be5",
+    "files": [
+      {
+        "path": "blake2b_simd-1.0.5/LICENSE",
+        "url": "https://raw.githubusercontent.com/oconnor663/blake2_simd/47714dc3c424e82213d7f2eb4a833e3843017be5/LICENSE",
+        "sha256": "27e0387973d6b8507cb15f825f6f26e0278d4d5857082c1f56b49a7b39a90183"
+      }
+    ]
+  },
+  {
+    "name": "originlm",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-adapters",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-chatgpt-auth",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-contracts",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-control",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-core",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-discovery",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-kit",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-platform",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-runtime",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-service",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-store",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "originlm-transports",
+    "version": "0.1.0-alpha.26",
+    "repository": "https://github.com/thomaslittle/originlm",
+    "revision": "121c28f670a9c567e258ee104bf66d4b29c856ab",
+    "files": [
+      {
+        "path": "originlm-0.1.0-alpha.26/LICENSE",
+        "url": "https://raw.githubusercontent.com/thomaslittle/originlm/121c28f670a9c567e258ee104bf66d4b29c856ab/LICENSE",
+        "sha256": "d2035e1496ee6cb023ee09f81a215d216fa54ab89e35f1e1f3f713e713c87ee0"
+      }
+    ]
+  },
+  {
+    "name": "rust-i18n-macro",
+    "version": "4.2.1",
+    "repository": "https://github.com/longbridge/rust-i18n",
+    "revision": "933fb3f7d6002bcd8961c33ad64253fb17d3cf34",
+    "files": [
+      {
+        "path": "rust-i18n-macro-4.2.1/LICENSE",
+        "url": "https://raw.githubusercontent.com/longbridge/rust-i18n/933fb3f7d6002bcd8961c33ad64253fb17d3cf34/LICENSE",
+        "sha256": "d6fde6c28ecbccfc7f6d97c0badbb14bbea2cc8f5e81a8c1537204bdfed9a6d5"
+      }
+    ]
+  },
+  {
+    "name": "rust-i18n-support",
+    "version": "4.2.1",
+    "repository": "https://github.com/longbridge/rust-i18n",
+    "revision": "933fb3f7d6002bcd8961c33ad64253fb17d3cf34",
+    "files": [
+      {
+        "path": "rust-i18n-macro-4.2.1/LICENSE",
+        "url": "https://raw.githubusercontent.com/longbridge/rust-i18n/933fb3f7d6002bcd8961c33ad64253fb17d3cf34/LICENSE",
+        "sha256": "d6fde6c28ecbccfc7f6d97c0badbb14bbea2cc8f5e81a8c1537204bdfed9a6d5"
+      }
+    ]
+  },
+  {
+    "name": "taffy",
+    "version": "0.15.0",
+    "repository": "https://github.com/DioxusLabs/taffy",
+    "revision": "eb6450694f33e2b7413e40677f230ff63f0fc194",
+    "files": [
+      {
+        "path": "taffy-0.15.0/LICENSE",
+        "url": "https://raw.githubusercontent.com/DioxusLabs/taffy/eb6450694f33e2b7413e40677f230ff63f0fc194/LICENSE",
+        "sha256": "f97daf1a0124413dccf399a4e6626b4b74acd05282f80b6d64ac82225650b77a"
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[package]
+name = "remotif-screen"
+version = "0.1.0"
+edition = "2024"
+description = "Low-latency PC monitor mirroring for Remotif TVs"
+publish = false
+
+[lib]
+name = "remotif_screen"
+path = "src/lib.rs"
+
+[[bin]]
+name = "remotif-screen-cli"
+path = "src/bin/remotif-screen-cli.rs"
+
+[dependencies]
+# The CLI applies the TV picture profile around a session; the library itself
+# never touches the TV.
+tvadb = { path = "../tvadb" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.61", features = [
+    "Foundation",
+    "Graphics",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Win32_Devices_Display",
+    "Win32_UI_HiDpi",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Media",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+] }

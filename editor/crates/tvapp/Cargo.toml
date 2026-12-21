@@ -1,0 +1,62 @@
+[package]
+name = "tvapp"
+version = "0.1.0"
+edition = "2024"
+description = "Remotif desktop app"
+
+[features]
+headless = ["gpui/test-support", "gpui_platform/test-support"]
+perf = ["gpui/profiler"]
+
+[dependencies]
+# Published Kit 0.9.0. The gpui-fast feature selects crates.io gpui-fast 0.1.13
+# (one type graph with Bezel and this crate). Kit still links gpui-pre 0.3.11,
+# which that Fast release is built against.
+gpui-base = { version = "=0.9.0", features = ["gpui-fast"] }
+gpui-component = { version = "=0.9.0", features = ["gpui-fast"] }
+gpui-kit-assets = { version = "=0.9.0", features = ["gpui-fast"] }
+tvadb = { path = "../tvadb" }
+remotif-live = { path = "../remotif-live" }
+remotif-screen = { path = "../remotif-screen" }
+remotif-kit = { path = "../remotif-kit" }
+tvcore = { path = "../tvcore" }
+bezel = { path = "../../vendor/bezel", features = ["geist-sans", "geist-weights"] }
+gpui = { package = "gpui-fast", version = "=0.1.13" }
+gpui_platform = { package = "gpui-fast-platform", version = "=0.1.13", features = ["font-kit"] }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+fontdue = "0.9"
+sha2 = "0.10.9"
+flate2 = "1.1.10"
+base64 = "0.22"
+chrono = "0.4"
+getrandom = "0.3"
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "json", "rustls"] }
+url = "2"
+
+[dev-dependencies]
+gpui = { package = "gpui-fast", version = "=0.1.13", features = ["test-support"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = {version="0.61",features=["Win32_Foundation","Win32_System_DataExchange","Win32_System_Memory"]}
+
+[target.'cfg(target_os = "macos")'.dependencies]
+clipboard-rs = "0.3.5"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+clipboard-rs = { version = "0.3.5", features = ["wayland"] }
+# Read-only X11 compositor/alpha-visual capability check for window transparency.
+x11rb = "0.13"
+# Read-only Wayland registry query for the KWin blur protocol that this GPUI pin binds.
+wayland-client = "0.31"
+# Desktop accent/contrast from the XDG Settings portal: the client GPUI already
+# uses (same version and features), so no new crates enter the lock.
+ashpd = { version = "0.13", default-features = false, features = ["async-io", "settings"] }
+futures = "0.3"
+# inotify for COSMIC theme/font config changes (already in the lock via GPUI).
+libc = "0.2"
+gpui_platform = { package = "gpui-fast-platform", version = "=0.1.13", features = ["font-kit", "x11", "wayland"] }

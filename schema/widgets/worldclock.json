@@ -1,0 +1,40 @@
+{
+  "type": "worldclock",
+  "title": "World clocks",
+  "minSize": {
+    "w": 320,
+    "h": 60
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "zones",
+      "kind": "strList",
+      "default": [
+        "London=Europe/London",
+        "Tokyo=Asia/Tokyo"
+      ]
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "row",
+        "stack",
+        "board"
+      ],
+      "default": "row"
+    },
+    {
+      "name": "format",
+      "kind": "enum",
+      "values": [
+        "12h",
+        "24h"
+      ],
+      "default": "24h"
+    }
+  ]
+}

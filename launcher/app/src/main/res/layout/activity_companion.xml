@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF14110D"
+    android:orientation="vertical"
+    android:paddingStart="60dp"
+    android:paddingEnd="60dp"
+    android:paddingTop="36dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <ImageView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/brand_mark" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="10dp"
+            android:text="Remotif"
+            android:textColor="@color/theme_color_text"
+            android:textSize="22sp"
+            android:fontFamily="@font/outfit_semibold" />
+    </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PHONE COMPANION"
+            android:textColor="@color/theme_color_focus"
+            android:textSize="15sp"
+            android:fontFamily="@font/outfit_semibold"
+            android:letterSpacing="0.14" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="The TV, without the computer."
+            android:textColor="@color/theme_color_text"
+            android:textSize="32sp"
+            android:fontFamily="@font/outfit_semibold" />
+
+        <TextView
+            android:id="@+id/companionState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/theme_type_label"
+            android:textSize="17sp"
+            android:fontFamily="@font/outfit_regular" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/companionToggle"
+                style="@style/TopButton"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:paddingStart="26dp"
+                android:paddingEnd="26dp"
+                android:textSize="17sp"
+                android:text="Turn on" />
+
+            <TextView
+                android:id="@+id/companionCodeAction"
+                style="@style/TopButton"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:paddingStart="26dp"
+                android:paddingEnd="26dp"
+                android:textSize="17sp"
+                android:text="New code" />
+
+            <TextView
+                android:id="@+id/companionRevoke"
+                style="@style/TopButton"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:paddingStart="26dp"
+                android:paddingEnd="26dp"
+                android:textSize="17sp"
+                android:text="Revoke phones" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/companionUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:textColor="@color/theme_color_focus"
+            android:textSize="24sp"
+            android:fontFamily="monospace"
+            android:textIsSelectable="false" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="PAIRING CODE"
+            android:textColor="@color/theme_type_label"
+            android:textSize="12sp"
+            android:letterSpacing="0.14"
+            android:fontFamily="@font/outfit_regular" />
+
+        <TextView
+            android:id="@+id/companionCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/theme_color_focus"
+            android:textSize="44sp"
+            android:letterSpacing="0.08"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:id="@+id/companionCodeExpiry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/theme_type_label"
+            android:textSize="15sp"
+            android:fontFamily="@font/outfit_regular" />
+
+        <TextView
+            android:id="@+id/companionHelp"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/theme_type_label"
+            android:textSize="15sp"
+            android:lineSpacingExtra="2dp"
+            android:fontFamily="@font/outfit_regular" />
+
+        <TextView
+            android:id="@+id/companionPermissions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/theme_type_label"
+            android:textSize="15sp"
+            android:lineSpacingExtra="3dp"
+            android:fontFamily="@font/outfit_regular" />
+
+        <TextView
+            android:id="@+id/companionAccessibility"
+            android:visibility="gone"
+            style="@style/TopButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="0dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:textSize="16sp"
+            android:text="Open accessibility settings" />
+
+        <TextView
+            android:id="@+id/companionDevices"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/theme_type_label"
+            android:textSize="15sp"
+            android:fontFamily="@font/outfit_regular" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Back returns to Home."
+            android:textColor="@color/theme_type_label"
+            android:textSize="13sp"
+            android:fontFamily="@font/outfit_regular" />
+    </LinearLayout>

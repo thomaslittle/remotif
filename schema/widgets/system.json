@@ -1,0 +1,41 @@
+{
+  "type": "system",
+  "title": "System",
+  "minSize": {
+    "w": 320,
+    "h": 140
+  },
+  "focusable": true,
+  "focusScope": true,
+  "axis": "horizontal",
+  "properties": [
+    {
+      "name": "facts",
+      "kind": "strList",
+      "default": [
+        "ssid",
+        "ip",
+        "volume"
+      ]
+    },
+    {
+      "name": "items",
+      "kind": "strList",
+      "default": [
+        "inputs",
+        "network",
+        "settings"
+      ]
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "pill",
+        "text",
+        "icon"
+      ],
+      "default": "pill"
+    }
+  ]
+}

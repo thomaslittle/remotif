@@ -1,0 +1,59 @@
+# Vendored from bezel 0.2.17 (MIT). The agent layer is not included.
+[package]
+name = "bezel"
+version = "0.2.17+vendored"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "The bezel layers Remotif paints with"
+publish = false
+
+[features]
+default = []
+geist-sans = ["ui/geist-sans"]
+geist-mono = ["ui/geist-mono"]
+geist-weights = ["ui/geist-weights"]
+
+[dependencies]
+gpui = { package = "gpui-fast", version = "=0.1.13" }
+icons = { package = "bezel-icons", path = "../bezel-icons", features = [
+    "accessibility",
+    "account",
+    "animals",
+    "arrows",
+    "buildings",
+    "communication",
+    "connectivity",
+    "cursors",
+    "design",
+    "development",
+    "devices",
+    "files",
+    "finance",
+    "food-beverage",
+    "gaming",
+    "home",
+    "layout",
+    "mail",
+    "math",
+    "medical",
+    "multimedia",
+    "nature",
+    "navigation",
+    "notifications",
+    "photography",
+    "science",
+    "security",
+    "shapes",
+    "shopping",
+    "social",
+    "sports",
+    "text",
+    "time",
+    "tools",
+    "transportation",
+    "travel",
+] }
+motion = { package = "bezel-motion", path = "../bezel-motion" }
+theme = { package = "bezel-theme", path = "../bezel-theme" }
+ui = { package = "bezel-ui", path = "../bezel-ui" }

@@ -1,0 +1,562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://remotif.dev/schema/integrations/v1.json",
+  "title": "Sanitized integration v1 snapshot",
+  "$comment": "Wire limit: 32768 UTF-8 bytes, checked by loaders. Times are nonnegative Unix epoch milliseconds. Integers are <= 2^53-1 for Java/Rust/JS parity. Display text is plain inert text, never markup; loaders reject all Unicode Cc/Cf/Cs. Grants are trusted TV store metadata, not caller authority. Missing/null count means unknown, never zero. Each list is bounded at 50 entries. Consent is available on TV or phone, never desktop-only.",
+  "$ref": "#/$defs/SourceSnapshot",
+  "$defs": {
+    "Audience": {
+      "type": "string",
+      "enum": [
+        "local_widget",
+        "mcp"
+      ]
+    },
+    "SourceId": {
+      "type": "string",
+      "enum": [
+        "follower_count",
+        "recent_followers",
+        "creator_goals",
+        "follow_alerts"
+      ]
+    },
+    "Status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "ready",
+        "stale",
+        "unavailable",
+        "reconnect_required"
+      ]
+    },
+    "RuntimeOwner": {
+      "type": "string",
+      "enum": [
+        "tv",
+        "desktop"
+      ]
+    },
+    "AuthMethod": {
+      "type": "string",
+      "enum": [
+        "device_code"
+      ]
+    },
+    "IntegrationError": {
+      "type": "string",
+      "enum": [
+        "setup_required",
+        "not_authorized",
+        "stale_revision",
+        "wrong_target",
+        "expired",
+        "cancelled",
+        "reconnect_required",
+        "unavailable",
+        "invalid_data"
+      ]
+    },
+    "Follower": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "display_name": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\u00ad\u0600-\u0605\u061c\u06dd\u070f\u0890-\u0891\u08e2\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb\ud804\udcbd\ud804\udccd\ud80d\udc30-\ud80d\udc3f\ud82f\udca0-\ud82f\udca3\ud834\udd73-\ud834\udd7a\udb40\udc01\udb40\udc20-\udb40\udc7f]*$"
+        },
+        "followed_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "user_id",
+        "display_name",
+        "followed_at"
+      ],
+      "additionalProperties": false
+    },
+    "Goal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\u00ad\u0600-\u0605\u061c\u06dd\u070f\u0890-\u0891\u08e2\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb\ud804\udcbd\ud804\udccd\ud80d\udc30-\ud80d\udc3f\ud82f\udca0-\ud82f\udca3\ud834\udd73-\ud834\udd7a\udb40\udc01\udb40\udc20-\udb40\udc7f]*$"
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "current": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "type",
+        "current",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "FollowEvent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "user_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "display_name": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\u00ad\u0600-\u0605\u061c\u06dd\u070f\u0890-\u0891\u08e2\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb\ud804\udcbd\ud804\udccd\ud80d\udc30-\ud80d\udc3f\ud82f\udca0-\ud82f\udca3\ud834\udd73-\ud834\udd7a\udb40\udc01\udb40\udc20-\udb40\udc7f]*$"
+        },
+        "followed_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "user_id",
+        "display_name",
+        "followed_at"
+      ],
+      "additionalProperties": false
+    },
+    "SourceData": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "followers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Follower"
+          },
+          "maxItems": 50
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Goal"
+          },
+          "maxItems": 50
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FollowEvent"
+          },
+          "maxItems": 50
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "SourceSnapshot": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "provider": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "source_id": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "observed_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fetched_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "stale_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "data": {
+          "$ref": "#/$defs/SourceData"
+        }
+      },
+      "required": [
+        "schema_version",
+        "provider",
+        "account_id",
+        "source_id",
+        "revision",
+        "observed_at",
+        "fetched_at",
+        "stale_after",
+        "status",
+        "data"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "source_id": {
+              "const": "follower_count"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "source_id": {
+              "const": "recent_followers"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "followers": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Follower"
+                  },
+                  "maxItems": 50
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "source_id": {
+              "const": "creator_goals"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "goals": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Goal"
+                  },
+                  "maxItems": 50
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "source_id": {
+              "const": "follow_alerts"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/FollowEvent"
+                  },
+                  "maxItems": 50
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "SourceBinding": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "provider": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "source_id": {
+          "$ref": "#/$defs/SourceId"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "count",
+              "followers",
+              "goals",
+              "events"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "provider",
+        "account_id",
+        "source_id",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "SourceGrants": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "authorized_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceId"
+          },
+          "maxItems": 50,
+          "uniqueItems": true
+        },
+        "local_sources": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/SourceId"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "count",
+                "followers",
+                "goals",
+                "events"
+              ]
+            }
+          }
+        },
+        "mcp_sources": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/SourceId"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "count",
+                "followers",
+                "goals",
+                "events"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "provider",
+        "account_id",
+        "revision",
+        "authorized_sources",
+        "local_sources",
+        "mcp_sources"
+      ],
+      "additionalProperties": false
+    },
+    "AccountConnection": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "display_identity": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\u00ad\u0600-\u0605\u061c\u06dd\u070f\u0890-\u0891\u08e2\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb\ud804\udcbd\ud804\udccd\ud80d\udc30-\ud80d\udc3f\ud82f\udca0-\ud82f\udca3\ud834\udd73-\ud834\udd7a\udb40\udc01\udb40\udc20-\udb40\udc7f]*$"
+        },
+        "granted_capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceId"
+          },
+          "maxItems": 50,
+          "uniqueItems": true
+        },
+        "health": {
+          "$ref": "#/$defs/Status"
+        },
+        "connected_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "updated_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "provider",
+        "account_id",
+        "display_identity",
+        "granted_capabilities",
+        "health",
+        "connected_at",
+        "updated_at"
+      ],
+      "additionalProperties": false
+    },
+    "ProviderDescriptor": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "display_name": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\u00ad\u0600-\u0605\u061c\u06dd\u070f\u0890-\u0891\u08e2\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb\ud804\udcbd\ud804\udccd\ud80d\udc30-\ud80d\udc3f\ud82f\udca0-\ud82f\udca3\ud834\udd73-\ud834\udd7a\udb40\udc01\udb40\udc20-\udb40\udc7f]*$"
+        },
+        "runtime_owner": {
+          "$ref": "#/$defs/RuntimeOwner"
+        },
+        "auth_method": {
+          "$ref": "#/$defs/AuthMethod"
+        },
+        "capability_scopes": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/SourceId"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "moderator:read:followers",
+                "channel:read:goals"
+              ]
+            }
+          }
+        },
+        "source_schemas": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/SourceId"
+          },
+          "additionalProperties": {
+            "const": 1
+          }
+        }
+      },
+      "required": [
+        "provider",
+        "display_name",
+        "runtime_owner",
+        "auth_method",
+        "capability_scopes",
+        "source_schemas"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

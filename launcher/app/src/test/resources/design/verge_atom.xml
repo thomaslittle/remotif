@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><feed
+	xmlns="http://www.w3.org/2005/Atom"
+	xmlns:thr="http://purl.org/syndication/thread/1.0"
+	xml:lang="en-US"
+	>
+	<title type="text">The Verge</title>
+	<subtitle type="text">The Verge is about technology and how it makes us feel. Founded in 2011, we offer our audience everything from breaking news to reviews to award-winning features and investigations, on our site, in video, and in podcasts.</subtitle>
+
+	<updated>2026-10-20T17:53:31+00:00</updated>
+
+	<link rel="alternate" type="text/html" href="https://www.theverge.com" />
+	<id>https://www.theverge.com/rss/index.xml</id>
+	<link rel="self" type="application/atom+xml" href="https://www.theverge.com/rss/index.xml" />
+
+	<icon>https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/verge-rss-large_80b47e.png?w=150&amp;h=150&amp;crop=1</icon>
+		<entry>
+			
+			<author>
+				<name>Andrew Liszewski</name>
+			</author>
+			
+			<title type="html"><![CDATA[The $20,000 Voxel bot will help you find misplaced things around your home]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/tech/1014533/tuesday-labs-voxel-series-1-home-robot-reservation" />
+			<id>https://www.theverge.com/?p=1014533</id>
+			<updated>2026-10-20T13:49:55-04:00</updated>
+			<published>2026-10-20T13:49:55-04:00</published>
+			<category scheme="https://www.theverge.com" term="Gadgets" /><category scheme="https://www.theverge.com" term="News" /><category scheme="https://www.theverge.com" term="Robot" /><category scheme="https://www.theverge.com" term="Smart Home" /><category scheme="https://www.theverge.com" term="Tech" />
+							<summary type="html"><![CDATA[Tuesday Labs, a New York City-based robotics lab and design studio, has opened reservations for Voxel, its new bi-pedal robot designed to learn and take over routine tasks throughout your home. Similar to other robots like Weave Robotics' Issac 1 that are designed for household chores beyond mopping or vacuuming floors, Voxel features a pair [&#8230;]]]></summary>
+			
+							<content type="html">
+											<![CDATA[
+
+						
+<figure>
+
+<img alt="" data-caption="" data-portal-copyright="Image: Tuesday Labs" data-has-syndication-rights="1" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/voxel1.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100" />
+	<figcaption>
+		</figcaption>
+</figure>
+<p class="wp-block-paragraph"><a href="https://tuesdaylabs.com/" data-type="link" data-id="https://tuesdaylabs.com/">Tuesday Labs</a>, a New York City-based robotics lab and design studio, has opened reservations for <a href="https://tuesdaylabs.com/robot" data-type="link" data-id="https://tuesdaylabs.com/robot">Voxel, its new bi-pedal robot</a> designed to learn and take over routine tasks throughout your home. Similar to other robots like <a href="https://www.theverge.com/tech/960615/you-can-now-pre-order-this-8000-laundry-folding-robot">Weave Robotics' Issac 1</a> that are designed for household chores beyond mopping or vacuuming floors, Voxel features a pair of highly-articulated arms and an advanced vision system. If you're interested in bringing home what Tuesday Labs describes as a "droid butler" you can <a href="https://tuesdaylabs.com/reserve">reserve one now for $200</a> while full pricing is expected to be around $20,000 when Voxel ships sometime in 2028.</p>
+<p class="wp-block-paragraph">The model available for preorder is know …</p>
+<p><a href="https://www.theverge.com/tech/1014533/tuesday-labs-voxel-series-1-home-robot-reservation">Read the full story at The Verge.</a></p>
+						]]>
+									</content>
+			
+					</entry>
+			<entry>
+			
+			<author>
+				<name>Jess Weatherbed</name>
+			</author>
+			
+			<title type="html"><![CDATA[Chrome will now show a warning before you visit ‘suspicious’ sites]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/tech/1014446/google-chrome-suspicious-website-warning" />
+			<id>https://www.theverge.com/?p=1014446</id>
+			<updated>2026-10-20T13:09:06-04:00</updated>
+			<published>2026-10-20T13:00:00-04:00</published>
+			<category scheme="https://www.theverge.com" term="Chrome" /><category scheme="https://www.theverge.com" term="Google" /><category scheme="https://www.theverge.com" term="News" /><category scheme="https://www.theverge.com" term="Security" /><category scheme="https://www.theverge.com" term="Tech" />
+							<summary type="html"><![CDATA[Google is launching a new browser safety feature for Chrome that aims to keep you better informed about how malicious a website might be before you open it. The new suspicious site warnings, available when Chrome's Enhanced Protection is on, build on a similar two-stage system introduced for Chrome file downloads in 2024, which provides [&#8230;]]]></summary>
+			
+							<content type="html">
+											<![CDATA[
+
+						
+<figure>
+
+<img alt="Google Chrome’s new warning message for suspicious websites." data-caption="If you know for sure that a website flagged as suspicious is actually safe, you can mark it as such. | Image: Google" data-portal-copyright="Image: Google" data-has-syndication-rights="1" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Google-Chrome-suspicious-website-warning-hero.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100" />
+	<figcaption>
+	If you know for sure that a website flagged as suspicious is actually safe, you can mark it as such. | Image: Google	</figcaption>
+</figure>
+<p class="wp-block-paragraph">Google <a href="https://blog.google/security/our-latest-defenses-against-evolving-web-scams/">is launching</a> a new browser safety feature for Chrome that aims to keep you better informed about how malicious a website might be before you open it. The new suspicious site warnings, available when Chrome's Enhanced Protection is on, build on a similar two-stage system introduced for <a href="https://security.googleblog.com/2024/07/building-security-into-redesigned.html">Chrome file downloads in 2024</a>, which provides visually different notifications for blocked files based on whether they're determined to be "suspicious" or "dangerous."</p>
+<p class="wp-block-paragraph">For the Chrome site warnings, the feature will flag a website as suspicious if it detects that it has similar qualities to other sites associated with phishing, malware, and scams. Google …</p>
+<p><a href="https://www.theverge.com/tech/1014446/google-chrome-suspicious-website-warning">Read the full story at The Verge.</a></p>
+						]]>
+									</content>
+			
+					</entry>
+			<entry>
+			
+			<author>
+				<name>Tom Warren</name>
+			</author>
+			
+			<title type="html"><![CDATA[AMD is bringing FSR 4.1 to Xbox consoles and handhelds]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/news/1014455/amd-fsr-4-1-xbox-consoles-handhelds-laptops" />
+			<id>https://www.theverge.com/?p=1014455</id>
+			<updated>2026-10-20T12:34:06-04:00</updated>
+			<published>2026-10-20T12:21:18-04:00</published>
+			<category scheme="https://www.theverge.com" term="AMD" /><category scheme="https://www.theverge.com" term="Gaming" /><category scheme="https://www.theverge.com" term="Microsoft" /><category scheme="https://www.theverge.com" term="News" /><category scheme="https://www.theverge.com" term="PC Gaming" /><category scheme="https://www.theverge.com" term="Tech" /><category scheme="https://www.theverge.com" term="Xbox" />
+							<summary type="html"><![CDATA[AMD has just revealed that it's bringing its latest upscaling technology, FSR 4.1, to the Xbox Series S and X consoles, as well as laptops, 6000-series GPUs, and handhelds like the Xbox Ally X devices. FSR 4.1 will start appearing for Radeon RX 6000-series GPUs today, as well as Ryzen AI Max 300 and 400 [&#8230;]]]></summary>
+			
+							<content type="html">
+											<![CDATA[
+
+						
+<figure>
+
+<img alt="" data-caption="" data-portal-copyright="Image: AMD" data-has-syndication-rights="1" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/3b4peqgb3j7f1.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100" />
+	<figcaption>
+		</figcaption>
+</figure>
+<p class="wp-block-paragraph">AMD has just revealed that it's bringing its latest upscaling technology, FSR 4.1, to the Xbox Series S and X consoles, as well as laptops, 6000-series GPUs, and handhelds like the Xbox Ally X devices. FSR 4.1 will start appearing for Radeon RX 6000-series GPUs today, as well as Ryzen AI Max 300 and 400 series devices, and Ryzen AI 9 300 and 400 series devices.</p>
+<p class="wp-block-paragraph">AMD launched its FSR 4.1 update for Radeon RX 9000-series graphics cards in March, and promised to bring the technology <a href="https://www.theverge.com/tech/930376/amd-fsr-4-expansion">to older GPUs</a> and <a href="https://www.theverge.com/games/1008353/amd-will-bring-fsr-4-to-handhelds-by-the-end-of-2026">handhelds</a> this year. FSR 4.1 can improve performance in <a href="https://www.amd.com/en/products/graphics/technologies/fidelityfx/supported-games.html">more than 300 supported games</a>, including <em>Cyberpunk 2077</em>, <em>Battlefield 6</em>, and <em>Assassin's Cre …</em></p>
+<p><a href="https://www.theverge.com/news/1014455/amd-fsr-4-1-xbox-consoles-handhelds-laptops">Read the full story at The Verge.</a></p>
+						]]>
+									</content>
+			
+					</entry>
+</feed>

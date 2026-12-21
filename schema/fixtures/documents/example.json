@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "meta": { "name": "Living room", "updated": "2026-10-18T00:31:00Z" },
+
+  "surfaces": {
+    "home": {
+      "background": { "source": "nasa", "fit": "cover", "scrim": 0.55 },
+      "widgets": [
+        { "id": "w-clock", "type": "clock",
+          "rect": { "x": 96, "y": 380, "w": 900, "h": 300 },
+          "props": { "format": "24h", "showSeconds": false },
+          "style": { "font": "display", "color": "text.primary" },
+          "focusable": false, "visible": true, "locked": false, "z": 10 },
+
+        { "id": "w-dock", "type": "dock",
+          "rect": { "x": 96, "y": 890, "w": 1728, "h": 120 },
+          "props": { "apps": ["org.smarttube", "tv.twitch.android.app", "com.plexapp.android", "com.spotify.tv.android"],
+                     "iconSize": 64, "showLabels": false, "spacing": 28 },
+          "focusScope": true, "axis": "horizontal", "focusable": true, "z": 20 }
+      ]
+    },
+    "screensaver": { "background": { "source": "nasa", "fit": "cover", "scrim": 0.55 }, "widgets": [] },
+    "appgrid":     { "background": { "source": "nasa", "fit": "cover", "scrim": 0.7 },  "widgets": [] }
+  },
+
+  "theme": {
+    "fonts": {
+      "display": { "family": "Outfit", "weight": 250, "tracking": -0.045 },
+      "body":    { "family": "Outfit", "weight": 400 }
+    },
+    "colors": {
+      "text.primary": "#FFFFFFFF",
+      "text.dim":     "#FFFFFF99",
+      "accent":       "#7DD3FCFF",
+      "card.bg":      "#101216E6"
+    },
+    "radii": { "card": 28 },
+    "spacing": { "card": 14 }
+  },
+
+  "focus": {
+    "initial": "w-dock",
+    "overrides": [ { "from": "w-dock", "dir": "up", "to": "w-clock" } ]
+  },
+
+  "sources": [
+    { "id": "nasa", "type": "nasa", "queries": ["nebula", "galaxy", "earth from space"],
+      "intervalSeconds": 30, "fetch": "device" },
+    { "id": "photos", "type": "folder", "path": "D:\\TV\\Wallpapers",
+      "recursive": true, "shuffle": true, "intervalSeconds": 60, "fetch": "editor" }
+  ]
+}

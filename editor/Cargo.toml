@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/tvcore", "crates/tvadb", "crates/remotif-live", "crates/remotif-kit", "crates/tvapp", "crates/tvctl", "crates/remotifd", "crates/remotif-remote", "crates/remotif-screen"]
+exclude = [
+    "vendor/bezel",
+    "vendor/bezel-icons",
+    "vendor/bezel-motion",
+    "vendor/bezel-theme",
+    "vendor/bezel-ui",
+]
+
+[profile.dev]
+# The native UI must remain interactive during development. Keep assertions,
+# incremental builds and app debug information, but optimize hot rendering paths.
+opt-level = 1
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = 0

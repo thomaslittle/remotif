@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Screensaver: NASA imagery behind, a large clock on the left, the same weather and usage panels as
+  the home screen on the right. Shown by TvHomeDream when the TV idles; any remote key wakes it.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <!-- Backdrop: two views so consecutive images can cross-fade into each other. -->
+    <ImageView
+        android:id="@+id/backdropA"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
+
+    <ImageView
+        android:id="@+id/backdropB"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
+
+    <View
+        android:id="@+id/backdropScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/dream_scrim"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="96dp"
+        android:paddingEnd="96dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/dreamGreeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:textColor="@color/theme_type_label"
+                android:textSize="15sp"
+                android:fontFamily="@font/shared_ui"
+                android:fontVariationSettings="@string/theme_type_label_weight"
+                android:letterSpacing="@dimen/theme_type_label_tracking"
+                android:textAllCaps="true" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:baselineAligned="true">
+
+                <TextClock
+                    android:id="@+id/dreamClock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:format12Hour="h:mm"
+                    android:format24Hour="HH:mm"
+                    android:textColor="@color/theme_color_focus"
+                    android:textSize="96sp"
+                    android:fontFamily="@font/shared_ui"
+                    android:fontVariationSettings="@string/theme_type_hero_weight"
+                    android:letterSpacing="@dimen/theme_type_hero_tracking"
+                    android:includeFontPadding="false"
+                    android:singleLine="true" />
+
+                <TextClock
+                    android:id="@+id/dreamAmPm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginBottom="16dp"
+                    android:format12Hour="a"
+                    android:format24Hour=""
+                    android:textColor="@color/theme_type_label"
+                    android:textSize="20sp"
+                    android:fontFamily="@font/shared_ui"
+                    android:fontVariationSettings="@string/theme_type_label_weight"
+                    android:letterSpacing="@dimen/theme_type_label_tracking"
+                    android:textAllCaps="true" />
+            </LinearLayout>
+
+            <TextClock
+                android:id="@+id/dreamDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="5dp"
+                android:format12Hour="EEEE  d MMMM"
+                android:format24Hour="EEEE  d MMMM"
+                android:textColor="@color/theme_type_label"
+                android:textSize="21sp"
+                android:fontFamily="@font/shared_ui"
+                android:fontVariationSettings="@string/theme_type_body_weight"
+                android:letterSpacing="@dimen/theme_type_date_tracking"
+                android:textAllCaps="true"
+                android:singleLine="true" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="364dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/weatherCard"
+                layout="@layout/card_weather" />
+
+            <LinearLayout
+                android:id="@+id/usageCard"
+                style="@style/ModuleCard"
+                android:layout_marginTop="@dimen/usage_card_gap"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/usage_card_horizontal_padding"
+                android:paddingEnd="@dimen/usage_card_horizontal_padding"
+                android:paddingTop="@dimen/usage_card_vertical_padding"
+                android:paddingBottom="@dimen/usage_card_vertical_padding" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

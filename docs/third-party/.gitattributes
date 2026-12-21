@@ -1,0 +1,4 @@
+# Preserve upstream license/POM bytes so provenance SHA256 values survive checkout.
+# Whitespace in the verbatim upstream notices is part of those pinned bytes.
+cargo-fallback/** -text -whitespace
+android/** -text -whitespace

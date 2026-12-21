@@ -1,0 +1,318 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "hyperlane",
+  "name": "Hyperlane",
+  "designer": "Remotif",
+  "version": 1,
+  "inspiration": "Light-speed tunnels, Tron lightcycle grids and the hexagonal bore of a hyperspace gate",
+  "description": "Your TV is a ship in an endless hexagonal hyperspace gate. The bore is real ray-cast 3D: it winds, rolls, throws light packets down its seams and fires gates past you, and D-pad focus steers the camera."
+ },
+ "theme": {
+  "fonts": {
+   "time": {
+    "family": "Unbounded",
+    "weight": 300,
+    "size": 210,
+    "tracking": -0.04,
+    "lineHeight": 0.95
+   },
+   "data": {
+    "family": "Unbounded",
+    "weight": 400,
+    "size": 26
+   },
+   "label": {
+    "family": "Space Grotesk",
+    "weight": 600,
+    "size": 19,
+    "tracking": 0.3,
+    "case": "upper"
+   },
+   "tile": {
+    "family": "Space Grotesk",
+    "weight": 600,
+    "size": 20
+   }
+  },
+  "colors": {
+   "text": "#F2FBFFFF",
+   "soft": "#BFE9F4FF",
+   "muted": "#7FB4C4FF",
+   "accent": "#37E6FFFF",
+   "glow": "#37E6FF99",
+   "glass": "#050B1CB3",
+   "edge": "#37E6FF40"
+  },
+  "radii": {
+   "panel": 28
+  },
+  "motion": {
+   "entrance": {
+    "type": "scale",
+    "durationMs": 700,
+    "staggerMs": 90,
+    "delayMs": 500
+   },
+   "focus": {
+    "type": "glow",
+    "scale": 1.1,
+    "color": "accent",
+    "durationMs": 180
+   },
+   "ambient": {
+    "type": "none"
+   },
+   "launch": {
+    "type": "iris",
+    "durationMs": 520,
+    "mark": true,
+    "color": "accent"
+   }
+  }
+ },
+ "shader": {
+  "name": "wormhole",
+  "speed": 1.0,
+  "softness": 0.4,
+  "deformation": 0.6,
+  "intensity": 0.85,
+  "reducedMotion": false,
+  "colors": [
+   "#37E6FF",
+   "#1B2A55",
+   "#C23BFF",
+   "#050716",
+   "#FFFFFF"
+  ],
+  "background": [
+   "#0A0F28",
+   "#03040C"
+  ]
+ },
+ "sources": [
+  {
+   "id": "void",
+   "type": "gradient",
+   "colors": [
+    "#0A0F28FF",
+    "#03040CFF"
+   ],
+   "angle": 180
+  }
+ ],
+ "focus": {
+  "initial": "dock",
+  "overrides": [
+   {
+    "from": "dock",
+    "dir": "up",
+    "to": "sys"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "void",
+    "scrim": 0.0
+   },
+   "widgets": [
+    {
+     "id": "kicker",
+     "type": "greeting",
+     "rect": {
+      "x": 104,
+      "y": 72,
+      "w": 700,
+      "h": 30
+     },
+     "z": 10,
+     "style": {
+      "font": "label",
+      "color": "accent"
+     }
+    },
+    {
+     "id": "sys",
+     "type": "system",
+     "rect": {
+      "x": 1380,
+      "y": 56,
+      "w": 444,
+      "h": 56
+     },
+     "z": 20,
+     "props": {
+      "items": [
+       "search",
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "facts": [],
+      "style": "icon"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    },
+    {
+     "id": "jump",
+     "type": "worldclock",
+     "rect": {
+      "x": 1420,
+      "y": 150,
+      "w": 404,
+      "h": 210
+     },
+     "z": 10,
+     "props": {
+      "zones": [
+       "Tokyo=Asia/Tokyo",
+       "London=Europe/London",
+       "Los Angeles=America/Los_Angeles"
+      ],
+      "style": "stack",
+      "format": "HH:mm"
+     },
+     "style": {
+      "font": "data",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent",
+      "align": "end"
+     }
+    },
+    {
+     "id": "clock",
+     "type": "clock",
+     "rect": {
+      "x": 96,
+      "y": 600,
+      "w": 960,
+      "h": 250
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital",
+      "showSeconds": false
+     },
+     "style": {
+      "font": "time",
+      "color": "text",
+      "accent": "accent",
+      "shadow": "glow"
+     },
+     "motion": {
+      "entrance": "flap",
+      "durationMs": 1200
+     }
+    },
+    {
+     "id": "date",
+     "type": "date",
+     "rect": {
+      "x": 108,
+      "y": 860,
+      "w": 800,
+      "h": 40
+     },
+     "z": 10,
+     "props": {
+      "pattern": "EEEE  ·  d MMMM"
+     },
+     "style": {
+      "font": "label",
+      "color": "soft"
+     }
+    },
+    {
+     "id": "pill",
+     "type": "text",
+     "rect": {
+      "x": 1040,
+      "y": 884,
+      "w": 784,
+      "h": 132
+     },
+     "z": 5,
+     "props": {
+      "text": ""
+     },
+     "style": {
+      "background": "glass",
+      "border": "edge",
+      "borderWidth": 1,
+      "radius": "panel"
+     },
+     "motion": {
+      "entrance": "scale"
+     }
+    },
+    {
+     "id": "dock",
+     "type": "dock",
+     "rect": {
+      "x": 1060,
+      "y": 896,
+      "w": 744,
+      "h": 108
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "circle",
+      "columns": 0,
+      "spacing": 22,
+      "showLabels": false
+     },
+     "style": {
+      "font": "tile",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "void"
+   },
+   "widgets": [
+    {
+     "id": "ss-clock",
+     "type": "clock",
+     "rect": {
+      "x": 96,
+      "y": 760,
+      "w": 1100,
+      "h": 260
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital"
+     },
+     "style": {
+      "font": "time",
+      "size": 230,
+      "color": "text",
+      "shadow": "glow"
+     }
+    }
+   ]
+  }
+ }
+}

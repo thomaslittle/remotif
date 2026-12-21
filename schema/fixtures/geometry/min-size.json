@@ -1,0 +1,15 @@
+{
+  "name": "min-size",
+  "device": { "width": 1920, "height": 1080 },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": { "home": { "widgets": [
+      { "id": "s", "type": "clock", "rect": { "x": 0, "y": 0, "w": 10, "h": 10 } },
+      { "id": "d", "type": "dock", "rect": { "x": 500, "y": 500, "w": 100, "h": 20 } }
+    ] } }
+  },
+  "expected": [
+    { "id": "s", "left": 0, "top": 0, "width": 320, "height": 120 },
+    { "id": "d", "left": 500, "top": 500, "width": 720, "height": 96 }
+  ]
+}

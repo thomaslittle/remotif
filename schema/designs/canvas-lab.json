@@ -1,0 +1,952 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "canvas-lab",
+  "name": "Canvas Lab",
+  "designer": "Remotif",
+  "version": 1,
+  "inspiration": "Instrument panels, game HUDs and the creative-coding sketchbook",
+  "description": "A dashboard built entirely from new widget types defined in JSON: a day gauge, a live USGS seismograph, a radar with sweeping blips, a binary clock, ISS telemetry and an orrery clock."
+ },
+ "theme": {
+  "fonts": {
+   "bignum": {
+    "family": "Bebas Neue",
+    "weight": 400,
+    "size": 40,
+    "tracking": 0.03
+   },
+   "mono": {
+    "family": "JetBrains Mono",
+    "weight": 500,
+    "size": 20,
+    "tracking": 0.1,
+    "case": "upper"
+   }
+  },
+  "colors": {
+   "text": "#EAF2FFFF",
+   "muted": "#8FA3B5FF",
+   "accent": "#2DE2E6FF",
+   "edge": "#2DE2E655"
+  },
+  "motion": {
+   "entrance": {
+    "type": "rise",
+    "durationMs": 800,
+    "staggerMs": 120,
+    "delayMs": 200
+   },
+   "focus": {
+    "type": "glow",
+    "scale": 1.1,
+    "color": "accent",
+    "durationMs": 180
+   },
+   "ambient": {
+    "type": "none"
+   },
+   "launch": {
+    "type": "iris",
+    "durationMs": 480,
+    "color": "accent"
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "night",
+   "type": "gradient",
+   "colors": [
+    "#0B1620FF",
+    "#04080CFF"
+   ],
+   "angle": 170
+  }
+ ],
+ "focus": {
+  "initial": "dock",
+  "overrides": [
+   {
+    "from": "dock",
+    "dir": "up",
+    "to": "sys"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "night"
+   },
+   "widgets": [
+    {
+     "id": "title",
+     "type": "text",
+     "rect": {
+      "x": 60,
+      "y": 36,
+      "w": 1200,
+      "h": 40
+     },
+     "z": 10,
+     "props": {
+      "text": "CANVAS LAB  //  EVERY WIDGET HERE IS A PLAIN JSON PROGRAM"
+     },
+     "style": {
+      "font": "mono",
+      "color": "muted"
+     }
+    },
+    {
+     "id": "gauge",
+     "type": "canvas",
+     "rect": {
+      "x": 60,
+      "y": 100,
+      "w": 420,
+      "h": 420
+     },
+     "z": 10,
+     "props": {
+      "fps": 30,
+      "vars": {
+       "cx": "=w/2",
+       "cy": "=h/2",
+       "r": "=min(w,h)/2-26",
+       "p": "=smoothstep(0,1.6,t)*dayProgress"
+      },
+      "draw": [
+       {
+        "op": "circle",
+        "cx": "cx",
+        "cy": "cy",
+        "r": "=r+14",
+        "stroke": "edge",
+        "sw": 2
+       },
+       {
+        "op": "repeat",
+        "n": 61,
+        "as": "i",
+        "do": [
+         {
+          "op": "let",
+          "name": "a",
+          "value": "=rad(-225+i*4.5)"
+         },
+         {
+          "op": "line",
+          "x1": "=cx+cos(a)*(r-(i%5==0?22:12))",
+          "y1": "=cy+sin(a)*(r-(i%5==0?22:12))",
+          "x2": "=cx+cos(a)*r",
+          "y2": "=cy+sin(a)*r",
+          "stroke": "=i/60<=p?'accent':'edge'",
+          "sw": "=i%5==0?3:1.5"
+         }
+        ]
+       },
+       {
+        "op": "arc",
+        "cx": "cx",
+        "cy": "cy",
+        "r": "=r-34",
+        "from": -225,
+        "to": "=-225+270*p",
+        "stroke": {
+         "linear": [
+          0,
+          0,
+          "w",
+          "h"
+         ],
+         "stops": [
+          [
+           0,
+           "#2DE2E6"
+          ],
+          [
+           1,
+           "#FFB020"
+          ]
+         ]
+        },
+        "sw": 16,
+        "cap": "round",
+        "blur": 10
+       },
+       {
+        "op": "arc",
+        "cx": "cx",
+        "cy": "cy",
+        "r": "=r-34",
+        "from": -225,
+        "to": "=-225+270*p",
+        "stroke": {
+         "linear": [
+          0,
+          0,
+          "w",
+          "h"
+         ],
+         "stops": [
+          [
+           0,
+           "#2DE2E6"
+          ],
+          [
+           1,
+           "#FFB020"
+          ]
+         ]
+        },
+        "sw": 16,
+        "cap": "round"
+       },
+       {
+        "op": "text",
+        "text": "=fmt(p*100,0)+'%'",
+        "x": "cx",
+        "y": "=cy+6",
+        "size": 92,
+        "font": "bignum",
+        "fill": "text",
+        "align": "center",
+        "baseline": "middle"
+       },
+       {
+        "op": "text",
+        "text": "OF TODAY",
+        "x": "cx",
+        "y": "=cy+64",
+        "size": 18,
+        "font": "mono",
+        "fill": "muted",
+        "align": "center"
+       },
+       {
+        "op": "text",
+        "text": "='DAY '+doy",
+        "x": "cx",
+        "y": "=cy+96",
+        "size": 18,
+        "font": "mono",
+        "fill": "accent",
+        "align": "center"
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "scale",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "seismo",
+     "type": "canvas",
+     "rect": {
+      "x": 520,
+      "y": 100,
+      "w": 780,
+      "h": 300
+     },
+     "z": 10,
+     "props": {
+      "fps": 30,
+      "data": {
+       "q": {
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+        "every": 600
+       }
+      },
+      "vars": {
+       "n": "=min(48,len(data.q.features))",
+       "bw": "=w/n"
+      },
+      "draw": [
+       {
+        "op": "text",
+        "text": "SEISMOGRAPH  //  USGS  //  LAST 24H",
+        "x": 0,
+        "y": 22,
+        "size": 20,
+        "font": "mono",
+        "fill": "accent"
+       },
+       {
+        "op": "line",
+        "x1": 0,
+        "y1": "=h-28",
+        "x2": "w",
+        "y2": "=h-28",
+        "stroke": "edge",
+        "sw": 2
+       },
+       {
+        "op": "repeat",
+        "n": "n",
+        "as": "i",
+        "do": [
+         {
+          "op": "let",
+          "name": "m",
+          "value": "=data.q.features[i].properties.mag"
+         },
+         {
+          "op": "let",
+          "name": "rise",
+          "value": "=smoothstep(0,1,t*1.4-i*0.03)"
+         },
+         {
+          "op": "let",
+          "name": "bh",
+          "value": "=map(clamp(m,2.5,7.5),2.5,7.5,8,h-84)*rise"
+         },
+         {
+          "op": "rect",
+          "x": "=i*bw+3",
+          "y": "=h-28-bh",
+          "w": "=bw-6",
+          "h": "bh",
+          "r": 3,
+          "fill": "=hsl(150-map(clamp(m,2.5,7.5),2.5,7.5,0,150),0.9,0.55)",
+          "blur": 0
+         },
+         {
+          "op": "if",
+          "when": "m>=6",
+          "do": [
+           {
+            "op": "text",
+            "text": "=fmt(m,1)",
+            "x": "=i*bw+bw/2",
+            "y": "=h-36-bh",
+            "size": 16,
+            "font": "mono",
+            "fill": "text",
+            "align": "center"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "iss",
+     "type": "canvas",
+     "rect": {
+      "x": 520,
+      "y": 440,
+      "w": 780,
+      "h": 200
+     },
+     "z": 10,
+     "props": {
+      "fps": 10,
+      "data": {
+       "iss": {
+        "url": "https://api.wheretheiss.at/v1/satellites/25544",
+        "every": 10
+       }
+      },
+      "draw": [
+       {
+        "op": "group",
+        "tx": 60,
+        "ty": "=h/2",
+        "px": 0,
+        "py": 0,
+        "rot": "=t*24",
+        "do": [
+         {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 44,
+          "from": 0,
+          "to": 250,
+          "stroke": "#FFB020",
+          "sw": 4,
+          "cap": "round",
+          "blur": 6
+         },
+         {
+          "op": "arc",
+          "cx": 0,
+          "cy": 0,
+          "r": 30,
+          "from": 180,
+          "to": 400,
+          "stroke": "#2DE2E6",
+          "sw": 3,
+          "cap": "round"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "ISS TELEMETRY",
+        "x": 130,
+        "y": 40,
+        "size": 20,
+        "font": "mono",
+        "fill": "accent"
+       },
+       {
+        "op": "text",
+        "text": "=has(data.iss.latitude)?'LAT '+fmt(data.iss.latitude,2)+'  LON '+fmt(data.iss.longitude,2):'ACQUIRING SIGNAL...'",
+        "x": 130,
+        "y": 90,
+        "size": 34,
+        "font": "bignum",
+        "fill": "text"
+       },
+       {
+        "op": "text",
+        "text": "=has(data.iss.altitude)?'ALT '+fmt(data.iss.altitude,0)+' KM   VEL '+fmt(data.iss.velocity,0)+' KM/H':''",
+        "x": 130,
+        "y": 130,
+        "size": 22,
+        "font": "mono",
+        "fill": "muted"
+       },
+       {
+        "op": "text",
+        "text": "=has(data.iss.visibility)?upper(data.iss.visibility):''",
+        "x": 130,
+        "y": 168,
+        "size": 20,
+        "font": "mono",
+        "fill": "=data.iss.visibility=='daylight'?'#FFB020':'#2DE2E6'"
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "blur",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "radar",
+     "type": "canvas",
+     "rect": {
+      "x": 1340,
+      "y": 100,
+      "w": 520,
+      "h": 520
+     },
+     "z": 10,
+     "props": {
+      "fps": 30,
+      "vars": {
+       "cx": "=w/2",
+       "cy": "=h/2",
+       "r": "=min(w,h)/2-20",
+       "sweep": "=mod(t*90,360)"
+      },
+      "draw": [
+       {
+        "op": "circle",
+        "cx": "cx",
+        "cy": "cy",
+        "r": "r",
+        "fill": {
+         "radial": [
+          "cx",
+          "cy",
+          "r"
+         ],
+         "stops": [
+          [
+           0,
+           "#0F2A2E"
+          ],
+          [
+           1,
+           "#05090C"
+          ]
+         ]
+        }
+       },
+       {
+        "op": "repeat",
+        "n": 4,
+        "as": "k",
+        "do": [
+         {
+          "op": "circle",
+          "cx": "cx",
+          "cy": "cy",
+          "r": "=r*(k+1)/4",
+          "stroke": "=alpha('#2DE2E6',0.35)",
+          "sw": 1.5
+         }
+        ]
+       },
+       {
+        "op": "repeat",
+        "n": 8,
+        "as": "k",
+        "do": [
+         {
+          "op": "line",
+          "x1": "cx",
+          "y1": "cy",
+          "x2": "=cx+cos(rad(k*45))*r",
+          "y2": "=cy+sin(rad(k*45))*r",
+          "stroke": "=alpha('#2DE2E6',0.25)",
+          "sw": 1
+         }
+        ]
+       },
+       {
+        "op": "group",
+        "px": "cx",
+        "py": "cy",
+        "rot": "sweep",
+        "do": [
+         {
+          "op": "arc",
+          "cx": "cx",
+          "cy": "cy",
+          "r": "r",
+          "from": -70,
+          "to": 0,
+          "fill": {
+           "radial": [
+            "cx",
+            "cy",
+            "r"
+           ],
+           "stops": [
+            [
+             0,
+             "#2DE2E600"
+            ],
+            [
+             1,
+             "#2DE2E688"
+            ]
+           ]
+          }
+         },
+         {
+          "op": "line",
+          "x1": "cx",
+          "y1": "cy",
+          "x2": "=cx+r",
+          "y2": "cy",
+          "stroke": "#7CFFF4",
+          "sw": 3,
+          "blur": 6
+         }
+        ]
+       },
+       {
+        "op": "repeat",
+        "n": 9,
+        "as": "k",
+        "do": [
+         {
+          "op": "let",
+          "name": "ang",
+          "value": "=hash(k,1)*360"
+         },
+         {
+          "op": "let",
+          "name": "dist",
+          "value": "=(0.25+hash(k,2)*0.7)*r"
+         },
+         {
+          "op": "let",
+          "name": "age",
+          "value": "=mod(sweep-ang,360)/360"
+         },
+         {
+          "op": "circle",
+          "cx": "=cx+cos(rad(ang))*dist",
+          "cy": "=cy+sin(rad(ang))*dist",
+          "r": "=4+6*(1-age)",
+          "fill": "=alpha(k%3==0?'#FF3D3D':'#FFB020',1-age)",
+          "blur": 6
+         }
+        ]
+       },
+       {
+        "op": "circle",
+        "cx": "cx",
+        "cy": "cy",
+        "r": "r",
+        "stroke": "#2DE2E6",
+        "sw": 3
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "scale",
+      "durationMs": 1100
+     }
+    },
+    {
+     "id": "binary",
+     "type": "canvas",
+     "rect": {
+      "x": 60,
+      "y": 560,
+      "w": 420,
+      "h": 200
+     },
+     "z": 10,
+     "props": {
+      "fps": 5,
+      "vars": {
+       "s": 26
+      },
+      "draw": [
+       {
+        "op": "text",
+        "text": "BINARY TIME",
+        "x": 0,
+        "y": 20,
+        "size": 20,
+        "font": "mono",
+        "fill": "accent"
+       },
+       {
+        "op": "repeat",
+        "n": 3,
+        "as": "row",
+        "do": [
+         {
+          "op": "let",
+          "name": "v",
+          "value": "=row==0?hour:(row==1?minute:second)"
+         },
+         {
+          "op": "repeat",
+          "n": 6,
+          "as": "b",
+          "do": [
+           {
+            "op": "let",
+            "name": "on",
+            "value": "=floor(v/pow(2,5-b))%2==1"
+           },
+           {
+            "op": "circle",
+            "cx": "=24+b*s*1.9",
+            "cy": "=64+row*s*1.9",
+            "r": "=on?s/2:s/4",
+            "fill": "=on?(row==2?'#FFB020':'#2DE2E6'):alpha('#8FA3B5',0.4)",
+            "blur": "=on?8:0"
+           }
+          ]
+         },
+         {
+          "op": "text",
+          "text": "=pad(v,2)",
+          "x": "=24+6*s*1.9",
+          "y": "=72+row*s*1.9",
+          "size": 24,
+          "font": "mono",
+          "fill": "text"
+         }
+        ]
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "rise",
+      "durationMs": 800
+     }
+    },
+    {
+     "id": "orrery",
+     "type": "canvas",
+     "rect": {
+      "x": 520,
+      "y": 680,
+      "w": 360,
+      "h": 360
+     },
+     "z": 10,
+     "props": {
+      "fps": 30,
+      "vars": {
+       "cx": "=w/2",
+       "cy": "=h/2",
+       "R": "=min(w,h)/2-16"
+      },
+      "draw": [
+       {
+        "op": "circle",
+        "cx": "cx",
+        "cy": "cy",
+        "r": 16,
+        "fill": {
+         "radial": [
+          "cx",
+          "cy",
+          16
+         ],
+         "stops": [
+          [
+           0,
+           "#FFFFFF"
+          ],
+          [
+           1,
+           "#FFB020"
+          ]
+         ]
+        },
+        "blur": 14
+       },
+       {
+        "op": "circle",
+        "cx": "cx",
+        "cy": "cy",
+        "r": 12,
+        "fill": "#FFD27A"
+       },
+       {
+        "op": "repeat",
+        "n": 3,
+        "as": "k",
+        "do": [
+         {
+          "op": "let",
+          "name": "rr",
+          "value": "=R*(0.38+k*0.3)"
+         },
+         {
+          "op": "let",
+          "name": "turn",
+          "value": "=k==0?(hour%12+minute/60)/12:(k==1?(minute+second/60)/60:(second+ms%1)/60)"
+         },
+         {
+          "op": "let",
+          "name": "a",
+          "value": "=turn*tau-pi/2"
+         },
+         {
+          "op": "circle",
+          "cx": "cx",
+          "cy": "cy",
+          "r": "rr",
+          "stroke": "=alpha('#8FA3B5',0.35)",
+          "sw": 1.5
+         },
+         {
+          "op": "circle",
+          "cx": "=cx+cos(a)*rr",
+          "cy": "=cy+sin(a)*rr",
+          "r": "=10-k*2",
+          "fill": "=k==0?'#FFB020':(k==1?'#2DE2E6':'#FF3D3D')",
+          "blur": 8
+         },
+         {
+          "op": "circle",
+          "cx": "=cx+cos(a)*rr",
+          "cy": "=cy+sin(a)*rr",
+          "r": "=7-k*2",
+          "fill": "#FFFFFF"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "=clock('HH:mm')",
+        "x": "cx",
+        "y": "=cy+R+4",
+        "size": 26,
+        "font": "bignum",
+        "fill": "text",
+        "align": "center"
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "scale",
+      "durationMs": 1100
+     }
+    },
+    {
+     "id": "dock",
+     "type": "dock",
+     "rect": {
+      "x": 920,
+      "y": 900,
+      "w": 940,
+      "h": 130
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "circle",
+      "columns": 0,
+      "spacing": 28,
+      "showLabels": false
+     },
+     "style": {
+      "font": "mono",
+      "color": "text",
+      "accent": "accent"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    },
+    {
+     "id": "sys",
+     "type": "system",
+     "rect": {
+      "x": 1440,
+      "y": 28,
+      "w": 420,
+      "h": 56
+     },
+     "z": 20,
+     "props": {
+      "items": [
+       "search",
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "facts": [],
+      "style": "icon"
+     },
+     "style": {
+      "font": "mono",
+      "color": "text",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "night"
+   },
+   "widgets": [
+    {
+     "id": "ss-orrery",
+     "type": "canvas",
+     "rect": {
+      "x": 760,
+      "y": 280,
+      "w": 400,
+      "h": 400
+     },
+     "z": 10,
+     "props": {
+      "fps": 30,
+      "vars": {
+       "cx": "=w/2",
+       "cy": "=h/2",
+       "R": "=min(w,h)/2-16"
+      },
+      "draw": [
+       {
+        "op": "circle",
+        "cx": "cx",
+        "cy": "cy",
+        "r": 16,
+        "fill": {
+         "radial": [
+          "cx",
+          "cy",
+          16
+         ],
+         "stops": [
+          [
+           0,
+           "#FFFFFF"
+          ],
+          [
+           1,
+           "#FFB020"
+          ]
+         ]
+        },
+        "blur": 14
+       },
+       {
+        "op": "circle",
+        "cx": "cx",
+        "cy": "cy",
+        "r": 12,
+        "fill": "#FFD27A"
+       },
+       {
+        "op": "repeat",
+        "n": 3,
+        "as": "k",
+        "do": [
+         {
+          "op": "let",
+          "name": "rr",
+          "value": "=R*(0.38+k*0.3)"
+         },
+         {
+          "op": "let",
+          "name": "turn",
+          "value": "=k==0?(hour%12+minute/60)/12:(k==1?(minute+second/60)/60:(second+ms%1)/60)"
+         },
+         {
+          "op": "let",
+          "name": "a",
+          "value": "=turn*tau-pi/2"
+         },
+         {
+          "op": "circle",
+          "cx": "cx",
+          "cy": "cy",
+          "r": "rr",
+          "stroke": "=alpha('#8FA3B5',0.35)",
+          "sw": 1.5
+         },
+         {
+          "op": "circle",
+          "cx": "=cx+cos(a)*rr",
+          "cy": "=cy+sin(a)*rr",
+          "r": "=10-k*2",
+          "fill": "=k==0?'#FFB020':(k==1?'#2DE2E6':'#FF3D3D')",
+          "blur": 8
+         },
+         {
+          "op": "circle",
+          "cx": "=cx+cos(a)*rr",
+          "cy": "=cy+sin(a)*rr",
+          "r": "=7-k*2",
+          "fill": "#FFFFFF"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "=clock('HH:mm')",
+        "x": "cx",
+        "y": "=cy+R+4",
+        "size": 26,
+        "font": "bignum",
+        "fill": "text",
+        "align": "center"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "text",
+  "title": "Text",
+  "minSize": {
+    "w": 160,
+    "h": 64
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "text",
+      "kind": "str",
+      "default": ""
+    },
+    {
+      "name": "font",
+      "kind": "fontToken",
+      "default": "body"
+    },
+    {
+      "name": "align",
+      "kind": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start"
+    },
+    {
+      "name": "maxLines",
+      "kind": "int",
+      "default": 0
+    }
+  ]
+}

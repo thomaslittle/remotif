@@ -1,0 +1,25 @@
+/*
+ * Tailwind CSS v4 entry point for Remotif.
+ *
+ * Tailwind's preflight reset is intentionally not imported: the phone app has
+ * its own mature base styles in `styles.css` (body, typography, inputs, the
+ * static screen vignette) and that file must keep full control of the art direction. We only
+ * load the theme and utility layers, plus the one preflight rule the shadcn
+ * components rely on (a default border style so `border` utilities paint).
+ *
+ * Tokens, semantic shadcn aliases and the Tailwind theme mapping live in
+ * `design/tokens.css` so the landing page consumes the same source.
+ */
+
+@layer theme, base, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './design/tokens.css';
+
+@layer base {
+  [data-slot] {
+    border-style: solid;
+    border-width: 0;
+  }
+}

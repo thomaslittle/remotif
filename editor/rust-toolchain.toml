@@ -1,0 +1,5 @@
+# Qualified toolchain for the editor workspace (docs/dependency-audit-2026-10-25.md). Bezel's MSRV
+# is 1.90; 1.98.1 is what the desktop, MCP and TV crates were last built and tested with. Raise it
+# deliberately after a focused build of the workspace on the new version.
+[toolchain]
+channel = "1.98.1"

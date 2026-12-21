@@ -1,0 +1,13 @@
+{
+  "type": "divider",
+  "title": "Divider",
+  "minSize": { "w": 64, "h": 8 },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    { "name": "orientation", "kind": "enum", "values": ["horizontal", "vertical"], "default": "horizontal" },
+    { "name": "color", "kind": "colorToken", "default": "text.dim" },
+    { "name": "thickness", "kind": "int", "default": 2 }
+  ]
+}

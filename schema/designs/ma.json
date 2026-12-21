@@ -1,0 +1,333 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "ma",
+  "name": "Ma",
+  "designer": "Remotif",
+  "version": 3,
+  "inspiration": "The Japanese idea of ma (間), Kenya Hara's writing on emptiness and Naoto Fukasawa's quiet objects",
+  "description": "Almost nothing: a sky that follows the real sun where you live, the time in a light serif, and your apps as a single whispered line."
+ },
+ "theme": {
+  "fonts": {
+   "time": {
+    "family": "Cormorant Garamond",
+    "weight": 300,
+    "size": 230,
+    "tracking": -0.02,
+    "lineHeight": 1.0
+   },
+   "body": {
+    "family": "Cormorant Garamond",
+    "weight": 400,
+    "size": 36,
+    "lineHeight": 1.3
+   },
+   "line": {
+    "family": "Outfit",
+    "weight": 400,
+    "size": 22,
+    "tracking": 0.28,
+    "case": "upper"
+   },
+   "label": {
+    "family": "Outfit",
+    "weight": 400,
+    "size": 18,
+    "tracking": 0.24,
+    "case": "upper"
+   }
+  },
+  "colors": {
+   "text": "#FFFFFFF2",
+   "muted": "#FFFFFFB3",
+   "accent": "#FFFFFFFF",
+   "hair": "#FFFFFF66"
+  },
+  "motion": {
+   "launch": {"type": "iris", "durationMs": 560},
+   "entrance": {
+    "type": "fade",
+    "durationMs": 1600,
+    "staggerMs": 180,
+    "delayMs": 200
+   },
+   "focus": {
+    "type": "spotlight",
+    "color": "accent",
+    "durationMs": 420
+   },
+   "ambient": {
+    "type": "sky",
+    "speed": 1.0,
+    "intensity": 1.0,
+    "overlay": "fireflies",
+    "overlayIntensity": 0.18
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "sky",
+   "type": "sky"
+  }
+ ],
+ "focus": {
+  "initial": "line",
+  "overrides": [
+   {
+    "from": "line",
+    "dir": "down",
+    "to": "quiet"
+   },
+   {
+    "from": "quiet",
+    "dir": "up",
+    "to": "line"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "sky",
+    "scrim": 0.12
+   },
+   "widgets": [
+    {
+     "id": "daylight",
+     "type": "sun",
+     "rect": {
+      "x": 96,
+      "y": 64,
+      "w": 640,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "format": "24h"
+     },
+     "style": {
+      "font": "label",
+      "color": "muted"
+     }
+    },
+    {
+     "id": "air",
+     "type": "weather",
+     "rect": {
+      "x": 1184,
+      "y": 64,
+      "w": 640,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "showHighLow": false,
+      "showPlace": false
+     },
+     "style": {
+      "font": "label",
+      "color": "muted",
+      "align": "end"
+     }
+    },
+    {
+     "id": "time",
+     "type": "clock",
+     "rect": {
+      "x": 460,
+      "y": 256,
+      "w": 1000,
+      "h": 280
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital"
+     },
+     "style": {
+      "font": "time",
+      "color": "text",
+      "align": "center"
+     }
+    },
+    {
+     "id": "day",
+     "type": "date",
+     "rect": {
+      "x": 460,
+      "y": 560,
+      "w": 1000,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "pattern": "EEEE  ·  d MMMM"
+     },
+     "style": {
+      "font": "line",
+      "color": "muted",
+      "align": "center"
+     }
+    },
+    {
+     "id": "hair",
+     "type": "divider",
+     "rect": {
+      "x": 930,
+      "y": 632,
+      "w": 60,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "hair"
+     }
+    },
+    {
+     "id": "words",
+     "type": "quote",
+     "rect": {
+      "x": 320,
+      "y": 664,
+      "w": 1280,
+      "h": 112
+     },
+     "z": 10,
+     "props": {
+      "text": "It is the emptiness inside that holds whatever we want.",
+      "attribution": "Lao Tzu"
+     },
+     "style": {
+      "font": "body",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "align": "center"
+     }
+    },
+    {
+     "id": "line",
+     "type": "dock",
+     "rect": {
+      "x": 320,
+      "y": 864,
+      "w": 1280,
+      "h": 72
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "text",
+      "columns": 0,
+      "spacing": 72,
+      "showLabels": true
+     },
+     "style": {
+      "font": "line",
+      "color": "text",
+      "muted": "muted",
+      "align": "center"
+     },
+     "focusable": true,
+     "focusScope": true
+    },
+    {
+     "id": "quiet",
+     "type": "system",
+     "rect": {
+      "x": 96,
+      "y": 984,
+      "w": 640,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "items": [
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "style": "text"
+     },
+     "style": {
+      "font": "label",
+      "color": "muted"
+     },
+     "focusable": true,
+     "focusScope": true
+    },
+    {
+     "id": "luna",
+     "type": "moon",
+     "rect": {
+      "x": 1424,
+      "y": 984,
+      "w": 400,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "showName": true,
+      "showIllumination": false
+     },
+     "style": {
+      "font": "label",
+      "color": "muted",
+      "align": "end"
+     }
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "sky"
+   },
+   "motion": {
+    "entrance": {
+     "type": "fade",
+     "durationMs": 2400
+    },
+    "ambient": {
+     "type": "sky",
+     "overlay": "fireflies",
+     "overlayIntensity": 0.12
+    }
+   },
+   "widgets": [
+    {
+     "id": "ss-time",
+     "type": "clock",
+     "rect": {
+      "x": 560,
+      "y": 400,
+      "w": 800,
+      "h": 240
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital"
+     },
+     "style": {
+      "font": "time",
+      "size": 200,
+      "color": "#FFFFFFD9",
+      "align": "center"
+     },
+     "motion": {
+      "loop": "float"
+     }
+    }
+   ]
+  }
+ }
+}

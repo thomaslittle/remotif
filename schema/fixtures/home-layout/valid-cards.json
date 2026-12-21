@@ -1,0 +1,17 @@
+{
+  "showClock": false,
+  "cards": [
+    {
+      "id": "movie-night",
+      "title": "MOVIE NIGHT",
+      "text": "Pick a film, dim the lights, and put your phone away.",
+      "background": "#173543",
+      "color": "#FFFFFF"
+    },
+    {
+      "id": "tomorrow",
+      "title": "A SMALL REMINDER",
+      "text": "Leave the remote on the table when you are done."
+    }
+  ]
+}

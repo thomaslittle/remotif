@@ -1,0 +1,17 @@
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hacker News: Front Page</title><link>https://news.ycombinator.com/</link><description>Hacker News RSS</description><docs>https://hnrss.org/</docs><generator>hnrss v2.1.1</generator><lastBuildDate>Tue, 20 Oct 2026 17:55:46 +0000</lastBuildDate><atom:link href="https://hnrss.org/frontpage" rel="self" type="application/rss+xml"></atom:link><item><title><![CDATA[What Shall I Teach My Son?]]></title><description><![CDATA[
+<p>Article URL: <a href="https://stevekrouse.com/ends">https://stevekrouse.com/ends</a></p>
+<p>Comments URL: <a href="https://news.ycombinator.com/item?id=50169707">https://news.ycombinator.com/item?id=50169707</a></p>
+<p>Points: 17</p>
+<p># Comments: 8</p>
+]]></description><pubDate>Tue, 20 Oct 2026 17:25:07 +0000</pubDate><link>https://stevekrouse.com/ends</link><dc:creator>Curiositry</dc:creator><comments>https://news.ycombinator.com/item?id=50169707</comments><guid isPermaLink="false">https://news.ycombinator.com/item?id=50169707</guid></item><item><title><![CDATA[Google open-sources TorchTPU, a native PyTorch back end for TPUs]]></title><description><![CDATA[
+<p>Article URL: <a href="https://github.com/google-pytorch/torch_tpu">https://github.com/google-pytorch/torch_tpu</a></p>
+<p>Comments URL: <a href="https://news.ycombinator.com/item?id=50169053">https://news.ycombinator.com/item?id=50169053</a></p>
+<p>Points: 48</p>
+<p># Comments: 13</p>
+]]></description><pubDate>Tue, 20 Oct 2026 16:40:24 +0000</pubDate><link>https://github.com/google-pytorch/torch_tpu</link><dc:creator>ilreb</dc:creator><comments>https://news.ycombinator.com/item?id=50169053</comments><guid isPermaLink="false">https://news.ycombinator.com/item?id=50169053</guid></item><item><title><![CDATA[Voxtral 3]]></title><description><![CDATA[
+<p>Article URL: <a href="https://mistral.ai/news/voxtral-3/">https://mistral.ai/news/voxtral-3/</a></p>
+<p>Comments URL: <a href="https://news.ycombinator.com/item?id=50168396">https://news.ycombinator.com/item?id=50168396</a></p>
+<p>Points: 191</p>
+<p># Comments: 51</p>
+]]></description><pubDate>Tue, 20 Oct 2026 16:02:07 +0000</pubDate><link>https://mistral.ai/news/voxtral-3/</link><dc:creator>ilreb</dc:creator><comments>https://news.ycombinator.com/item?id=50168396</comments><guid isPermaLink="false">https://news.ycombinator.com/item?id=50168396</guid></item>
+</channel></rss>

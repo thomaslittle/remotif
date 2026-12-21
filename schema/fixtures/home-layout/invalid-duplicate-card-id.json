@@ -1,0 +1,6 @@
+{
+  "cards": [
+    { "id": "note", "title": "First", "text": "A static note." },
+    { "id": "note", "title": "Second", "text": "A duplicate ID is rejected." }
+  ]
+}

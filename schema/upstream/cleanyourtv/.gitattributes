@@ -1,0 +1,3 @@
+# Integrity checks require exact upstream bytes and canonical JSON on all hosts.
+LICENSE -text
+*.json -text

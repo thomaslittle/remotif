@@ -1,0 +1,13 @@
+{
+  "type": "nowPlaying",
+  "title": "Now playing",
+  "minSize": { "w": 640, "h": 180 },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    { "name": "sources", "kind": "strList", "default": [] },
+    { "name": "artworkSize", "kind": "int", "default": 180 },
+    { "name": "showArtist", "kind": "bool", "default": true }
+  ]
+}

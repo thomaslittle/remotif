@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "midnight-run",
+  "name": "Midnight Run",
+  "designer": "Remotif",
+  "version": 1,
+  "inspiration": "1980s outrun posters, Miami Vice sunsets and a Testarossa on an empty highway",
+  "description": "A ray-marched night drive: wireframe mountains rise and fall around a winding highway, a slatted sun sets over the ridges, and the clock burns neon over it all. Focus leans the camera into the corner."
+ },
+ "theme": {
+  "fonts": {
+   "time": {
+    "family": "Bebas Neue",
+    "weight": 400,
+    "size": 300,
+    "tracking": 0.02,
+    "lineHeight": 0.9
+   },
+   "data": {
+    "family": "Bebas Neue",
+    "weight": 400,
+    "size": 40,
+    "tracking": 0.04
+   },
+   "label": {
+    "family": "Space Grotesk",
+    "weight": 700,
+    "size": 20,
+    "tracking": 0.34,
+    "case": "upper"
+   },
+   "tile": {
+    "family": "Space Grotesk",
+    "weight": 700,
+    "size": 20,
+    "tracking": 0.14,
+    "case": "upper"
+   }
+  },
+  "colors": {
+   "text": "#FFF4E8FF",
+   "muted": "#E8B8D6FF",
+   "hot": "#FF4FB0FF",
+   "pink": "#FF2FB3CC"
+  },
+  "motion": {
+   "entrance": {
+    "type": "wipe",
+    "durationMs": 700,
+    "staggerMs": 90,
+    "delayMs": 400
+   },
+   "focus": {
+    "type": "glow",
+    "scale": 1.08,
+    "color": "hot",
+    "durationMs": 180
+   },
+   "ambient": {
+    "type": "none"
+   },
+   "launch": {
+    "type": "iris",
+    "durationMs": 480,
+    "color": "hot"
+   }
+  }
+ },
+ "shader": {
+  "name": "outrun",
+  "speed": 1.0,
+  "softness": 0.4,
+  "deformation": 0.55,
+  "intensity": 0.8,
+  "reducedMotion": false,
+  "colors": [
+   "#FF2FB3",
+   "#2A0B4D",
+   "#FF7A3D",
+   "#0A0414",
+   "#FFE9A8"
+  ],
+  "background": [
+   "#160536",
+   "#FF4F8B"
+  ]
+ },
+ "sources": [
+  {
+   "id": "dusk",
+   "type": "gradient",
+   "colors": [
+    "#160536FF",
+    "#FF4F8BFF"
+   ],
+   "angle": 180
+  }
+ ],
+ "focus": {
+  "initial": "dock",
+  "overrides": [
+   {
+    "from": "dock",
+    "dir": "up",
+    "to": "sys"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "dusk",
+    "scrim": 0.0
+   },
+   "widgets": [
+    {
+     "id": "kicker",
+     "type": "text",
+     "rect": {
+      "x": 108,
+      "y": 76,
+      "w": 900,
+      "h": 30
+     },
+     "z": 10,
+     "props": {
+      "text": "MIDNIGHT RUN  ·  {weekday}"
+     },
+     "style": {
+      "font": "label",
+      "color": "hot"
+     }
+    },
+    {
+     "id": "clock",
+     "type": "clock",
+     "rect": {
+      "x": 96,
+      "y": 112,
+      "w": 1000,
+      "h": 270
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital",
+      "showSeconds": false
+     },
+     "style": {
+      "font": "time",
+      "color": "text",
+      "shadow": "pink"
+     },
+     "motion": {
+      "entrance": "drop",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "air",
+     "type": "weather",
+     "rect": {
+      "x": 1300,
+      "y": 84,
+      "w": 520,
+      "h": 150
+     },
+     "z": 10,
+     "props": {
+      "style": "compact",
+      "showHighLow": true,
+      "showPlace": true,
+      "icons": "meteocons-fill"
+     },
+     "style": {
+      "font": "data",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "hot",
+      "align": "end"
+     }
+    },
+    {
+     "id": "sys",
+     "type": "system",
+     "rect": {
+      "x": 1380,
+      "y": 244,
+      "w": 444,
+      "h": 56
+     },
+     "z": 20,
+     "props": {
+      "items": [
+       "search",
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "facts": [],
+      "style": "icon"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    },
+    {
+     "id": "dock",
+     "type": "dock",
+     "rect": {
+      "x": 360,
+      "y": 860,
+      "w": 1200,
+      "h": 150
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "icon",
+      "columns": 0,
+      "spacing": 36,
+      "showLabels": true
+     },
+     "style": {
+      "font": "tile",
+      "color": "text",
+      "muted": "muted",
+      "accent": "hot",
+      "align": "center"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "dusk"
+   },
+   "widgets": [
+    {
+     "id": "ss-clock",
+     "type": "clock",
+     "rect": {
+      "x": 96,
+      "y": 112,
+      "w": 1200,
+      "h": 320
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital"
+     },
+     "style": {
+      "font": "time",
+      "size": 300,
+      "color": "text",
+      "shadow": "pink"
+     }
+    }
+   ]
+  }
+ }
+}

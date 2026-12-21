@@ -1,0 +1,12 @@
+{
+  "type": "quote",
+  "title": "Quote",
+  "minSize": { "w": 320, "h": 120 },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    { "name": "text", "kind": "str", "default": "Your quote goes here." },
+    { "name": "attribution", "kind": "str", "default": "" }
+  ]
+}

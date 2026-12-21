@@ -1,0 +1,44 @@
+{
+  "type": "image",
+  "title": "Image",
+  "minSize": {
+    "w": 320,
+    "h": 180
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "src",
+      "description": "Image sources[] id, HTTPS URL, brand:mark, or bundled artwork:lunar-nearside (launcher 20+).",
+      "kind": "str",
+      "default": ""
+    },
+    {
+      "name": "fit",
+      "kind": "enum",
+      "values": [
+        "cover",
+        "contain",
+        "tile"
+      ],
+      "default": "cover"
+    },
+    {
+      "name": "scrim",
+      "kind": "double",
+      "default": 0.0
+    },
+    {
+      "name": "duotone",
+      "kind": "strList",
+      "default": []
+    },
+    {
+      "name": "grayscale",
+      "kind": "bool",
+      "default": false
+    }
+  ]
+}

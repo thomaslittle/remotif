@@ -1,0 +1,30 @@
+{
+  "type": "canvas",
+  "title": "Canvas",
+  "minSize": {
+    "w": 40,
+    "h": 40
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "fps",
+      "kind": "int",
+      "default": 30
+    },
+    {
+      "name": "audio",
+      "kind": "bool",
+      "default": false,
+      "description": "Subscribe the program to the shared output-mix audio snapshot as audio.level, audio.bands[] and audio.state. Off by default; requires explicit RECORD_AUDIO consent."
+    },
+    {
+      "name": "backdrop",
+      "kind": "bool",
+      "default": false,
+      "description": "Include this canvas in the shared glass backdrop snapshot. Use for background decoration such as a globe; it is captured before the cards and never includes foreground cards."
+    }
+  ]
+}

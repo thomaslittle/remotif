@@ -1,0 +1,69 @@
+{
+  "type": "headlines",
+  "title": "Headlines",
+  "minSize": {
+    "w": 480,
+    "h": 120
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "source",
+      "kind": "enum",
+      "values": [
+        "hackernews",
+        "rss"
+      ],
+      "default": "hackernews"
+    },
+    {
+      "name": "url",
+      "kind": "str",
+      "default": ""
+    },
+    {
+      "name": "list",
+      "kind": "enum",
+      "values": [
+        "top",
+        "best",
+        "new",
+        "ask",
+        "show"
+      ],
+      "default": "top"
+    },
+    {
+      "name": "count",
+      "kind": "int",
+      "default": 5
+    },
+    {
+      "name": "rotateSeconds",
+      "kind": "int",
+      "default": 12
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "list",
+        "lead",
+        "ticker"
+      ],
+      "default": "list"
+    },
+    {
+      "name": "label",
+      "kind": "str",
+      "default": ""
+    },
+    {
+      "name": "labelSlant",
+      "kind": "double",
+      "default": 0.0
+    }
+  ]
+}

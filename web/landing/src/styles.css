@@ -1,0 +1,633 @@
+/*
+ * Landing entry. Tailwind utilities and the shared Remotif tokens are loaded
+ * from the same files as the phone app. Only landing-specific composition and
+ * media behaviour belongs below the shared imports.
+ *
+ * Art direction: ambient light. The TV is the only light source on the page; its
+ * colour spills into the room behind it, and everything else is warm charcoal.
+ */
+
+@import 'tailwindcss';
+@import '../../src/design/tokens.css';
+
+@source '../../src/components/ui/**/*.{ts,tsx}';
+@source '../../src/components/Icon.tsx';
+@source './**/*.{ts,tsx,html}';
+
+@theme inline {
+  --container-site: 1240px;
+  --font-sans: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--amber-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  p,
+  li,
+  figcaption,
+  dd {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  .site-container {
+    width: min(calc(100% - 2.5rem), 1240px);
+    margin-inline: auto;
+  }
+
+  /* Type scale. Outfit only; weight, size and tracking carry the emphasis. */
+  .display {
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  .h2 {
+    font-size: clamp(2.25rem, 1.35rem + 3.2vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.038em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amber);
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* Warm light falling across a word: amber at the lamp, fading into ink. Tokens, never hex. */
+  .warm-text {
+    background: linear-gradient(100deg, var(--amber-bright) 0%, var(--amber) 38%, var(--ink-soft) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ink-text {
+    background: linear-gradient(180deg, var(--ink) 30%, var(--ink-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* A real capture on the page: a hairline, a radius and the shadow it casts. No device chrome. */
+  .shot {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 20px;
+    background: var(--bg-deep);
+    box-shadow:
+      0 0 0 1px var(--line-strong),
+      0 60px 120px -60px rgb(0 0 0 / 0.95),
+      0 24px 48px -32px rgb(0 0 0 / 0.8);
+  }
+
+  .shot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+    pointer-events: none;
+  }
+
+  .shot-sm {
+    border-radius: 14px;
+  }
+
+  .shot-phone {
+    border-radius: 28px;
+  }
+
+  /* The light a picture throws onto the wall behind it. */
+  .ambient {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background-position: center;
+    background-size: cover;
+    filter: blur(72px) saturate(1.5);
+    opacity: 0.6;
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 60%),
+      var(--surface);
+  }
+
+  .section {
+    position: relative;
+    padding-block: clamp(5rem, 3rem + 7vw, 9rem);
+  }
+
+  .hairline-top {
+    border-top: 1px solid var(--line);
+  }
+
+  .tagline {
+    color: var(--ink);
+    line-height: 1.04;
+  }
+
+  .tagline.is-armed .tagline-word {
+    color: color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+
+  .tagline.is-armed .tagline-word.is-lit {
+    color: var(--ink);
+  }
+
+  .tagline.is-armed .tagline-word.is-accent.is-lit {
+    color: var(--amber);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .has-reveal [data-reveal] {
+      transition:
+        opacity 900ms cubic-bezier(0.2, 0.7, 0, 1),
+        transform 900ms cubic-bezier(0.2, 0.7, 0, 1),
+        filter 900ms cubic-bezier(0.2, 0.7, 0, 1);
+    }
+
+    .has-reveal [data-reveal].is-pending {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(6px);
+    }
+
+    .tagline.is-armed .tagline-word {
+      transition: color 520ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-delay: 0ms;
+    }
+
+    .tagline.is-armed .tagline-word.is-lit {
+      transition-delay: var(--word-delay, 0ms);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Hero: lamp light from above, a faint floor grid, and the TV powering on.
+ * ------------------------------------------------------------------------------------------- */
+.hero-light {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(1200px, 140vh);
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 50% -5%, color-mix(in srgb, var(--amber) 20%, transparent), transparent 70%),
+    radial-gradient(35% 35% at 88% 12%, color-mix(in srgb, var(--amber) 7%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 8% 30%, color-mix(in srgb, var(--amber) 5%, transparent), transparent 70%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center top;
+  mask-image: radial-gradient(60% 55% at 50% 0%, #000 0%, transparent 75%);
+  opacity: 0.55;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.rise {
+  animation: rise 1000ms cubic-bezier(0.2, 0.7, 0, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes power-on {
+  from {
+    opacity: 0;
+    transform: perspective(1800px) translateY(56px) rotateX(16deg) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tv-power {
+  animation: power-on 1400ms cubic-bezier(0.16, 0.84, 0.2, 1) both;
+  animation-delay: 260ms;
+  transform-origin: 50% 100%;
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-ambient {
+  inset: 4% 2% -6%;
+  opacity: 0.72;
+  filter: blur(90px) saturate(1.7);
+  animation: glow-in 2200ms ease-out both;
+  animation-delay: 700ms;
+  view-transition-name: hero-ambient;
+}
+
+.hero-screen {
+  view-transition-name: hero-screen;
+}
+
+/* The TV settles flat as you scroll toward it. Scroll-driven, never pointer-driven. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes tv-settle {
+      from {
+        transform: perspective(2000px) rotateX(9deg) scale(0.955);
+      }
+      to {
+        transform: none;
+      }
+    }
+
+    .tv-settle {
+      transform-origin: 50% 100%;
+      animation: tv-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+::view-transition-old(hero-screen),
+::view-transition-new(hero-screen),
+::view-transition-old(hero-ambient),
+::view-transition-new(hero-ambient),
+::view-transition-old(sky-screen),
+::view-transition-new(sky-screen) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* The channel strip under the hero TV. */
+.channels {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+.channels::-webkit-scrollbar {
+  display: none;
+}
+
+.channel-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition:
+    box-shadow 400ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 400ms cubic-bezier(0.32, 0.72, 0, 1),
+    filter 400ms;
+  filter: saturate(0.6) brightness(0.75);
+}
+
+.channel:hover .channel-thumb {
+  filter: saturate(0.9) brightness(0.95);
+}
+
+.channel[data-state='on'] .channel-thumb {
+  filter: none;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 2px var(--amber),
+    0 12px 28px -12px color-mix(in srgb, var(--amber) 60%, transparent);
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Inside the screen: the four layers of a Remotif Home pulled apart in 3D as the section scrolls.
+ * ------------------------------------------------------------------------------------------- */
+.tear-scroll {
+  height: 300vh;
+}
+.tear-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 96px 48px;
+}
+.tear-stage {
+  --spread: 0;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  perspective: 2000px;
+  perspective-origin: 50% 30%;
+}
+.tear-stage::before {
+  content: '';
+  position: absolute;
+  inset: -10% -6%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 55% 55%, color-mix(in srgb, var(--amber) calc(4% + var(--spread) * 10%), transparent), transparent 70%);
+  pointer-events: none;
+}
+.tear-group {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--spread) * 8%)) rotateX(calc(var(--spread) * 50deg))
+    rotateZ(calc(var(--spread) * -22deg)) scale(calc(1 - var(--spread) * 0.3));
+}
+.tear-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  transform: translateZ(calc(var(--spread) * var(--i) * 115px));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) calc(var(--spread) * 18%), transparent);
+  transition: box-shadow 0.4s;
+}
+.tear-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tear-city {
+  background: var(--bg-deep);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) calc(var(--spread) * 18%), transparent),
+    0 60px 120px -50px rgb(0 0 0 / 0.95);
+}
+.tear-glass img {
+  opacity: 0.85;
+}
+.tear-layer.is-active {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--amber) calc(var(--spread) * 100%), transparent);
+}
+.tear-tag {
+  position: absolute;
+  left: 3%;
+  top: 4%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-amber);
+  background: var(--amber);
+  opacity: calc((var(--spread) - 0.6) * 2.5);
+}
+@media (max-width: 1023px) {
+  .tear-scroll {
+    height: 240vh;
+  }
+  .tear-stage {
+    margin-top: 72px;
+  }
+  .tear-group {
+    transform: translateY(calc(var(--spread) * 4%)) rotateX(calc(var(--spread) * 44deg))
+      rotateZ(calc(var(--spread) * -14deg)) scale(calc(1 - var(--spread) * 0.12));
+  }
+  .tear-layer {
+    transform: translateZ(calc(var(--spread) * var(--i) * 56px));
+  }
+  .tear-tag {
+    font-size: 11px;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Live sky: one design under four skies, chosen on a timeline.
+ * ------------------------------------------------------------------------------------------- */
+.sky-screen {
+  view-transition-name: sky-screen;
+}
+
+.sky-track {
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 19px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.sky-track > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--amber-bright), var(--amber));
+  transition: width 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.sky-stop .sky-dot {
+  transition:
+    background-color 400ms,
+    border-color 400ms,
+    transform 500ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 500ms;
+}
+
+.sky-stop[data-state='on'] .sky-dot {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 6px var(--amber-soft), 0 0 24px color-mix(in srgb, var(--amber) 60%, transparent);
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Designs: a slow wall of real TV captures. Pausable, still under reduced motion.
+ * ------------------------------------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  padding-block: 8px 24px;
+  animation: marquee 80s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee[data-paused='true'] .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .tv-power,
+  .hero-ambient {
+    animation: none;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Closing light and footer wordmark.
+ * ------------------------------------------------------------------------------------------- */
+.cta-ambient {
+  inset: 10% 15%;
+  opacity: 0.5;
+  filter: blur(110px) saturate(1.6);
+}
+
+.cta-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 50% 100%, color-mix(in srgb, var(--amber) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg), transparent 30%, transparent 70%, var(--bg));
+}
+
+.wordmark {
+  font-size: clamp(5rem, 22vw, 20rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 10%, transparent), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* FAQ: a plus that turns into a minus. */
+.faq-sign {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.faq-sign::before,
+.faq-sign::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 400ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.faq-sign::after {
+  transform: rotate(90deg);
+}
+
+details[open] .faq-sign::after {
+  transform: rotate(0deg);
+}

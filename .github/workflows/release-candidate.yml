@@ -1,0 +1,49 @@
+name: Windows portable preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: editor -> target
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android build prerequisites
+        shell: pwsh
+        run: sdkmanager 'platforms;android-34' 'platform-tools'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build phone companion
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Build development launcher
+        working-directory: launcher
+        run: ./gradlew.bat :app:assembleDebug --no-daemon
+      - name: Build matching Windows app and CLI
+        working-directory: editor
+        run: cargo build --workspace --release --locked
+      - name: Package unsigned portable preview
+        shell: pwsh
+        run: ./scripts/release.ps1 -Configuration release -PackageVersion "0.1.0-preview-${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Remotif-windows-x64-unsigned-preview
+          path: |
+            editor/target/packages/*.zip
+            editor/target/packages/*.zip.sha256
+          if-no-files-found: error

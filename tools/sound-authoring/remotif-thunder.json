@@ -1,0 +1,44 @@
+{
+  "wave": "noise",
+  "ms": 1400,
+  "attackMs": 18,
+  "bright": 0.18,
+  "brightEnd": 0.07,
+  "gain": 0.28,
+  "echo": 0.32,
+  "layers": [
+    {
+      "wave": "noise",
+      "ms": 1300,
+      "attackMs": 210,
+      "bright": 0.1,
+      "brightEnd": 0.05,
+      "gain": 0.34,
+      "echo": 0.22
+    },
+    {
+      "wave": "noise",
+      "ms": 1100,
+      "attackMs": 380,
+      "bright": 0.15,
+      "brightEnd": 0.06,
+      "gain": 0.22
+    },
+    {
+      "wave": "sine",
+      "pitch": 80,
+      "pitchEnd": 42,
+      "ms": 800,
+      "attackMs": 35,
+      "gain": 0.1
+    },
+    {
+      "wave": "noise",
+      "ms": 190,
+      "attackMs": 4,
+      "bright": 0.38,
+      "brightEnd": 0.1,
+      "gain": 0.22
+    }
+  ]
+}

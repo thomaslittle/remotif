@@ -1,0 +1,658 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "broadsheet",
+  "name": "Broadsheet",
+  "designer": "Remotif",
+  "version": 3,
+  "inspiration": "Mid-century broadsheet front pages and the editorial grids of Massimo Vignelli",
+  "description": "Your TV as tonight's front page: masthead, a lead story from history, the wire, the weather report and a duotone photo of the day. Apps are listed like a table of contents."
+ },
+ "theme": {
+  "fonts": {
+   "masthead": {
+    "family": "Instrument Serif",
+    "weight": 400,
+    "size": 128,
+    "tracking": -0.02,
+    "lineHeight": 1.0
+   },
+   "headline": {
+    "family": "Fraunces",
+    "weight": 620,
+    "size": 46,
+    "lineHeight": 1.08,
+    "tracking": -0.01,
+    "axes": {
+     "opsz": 72,
+     "SOFT": 0,
+     "WONK": 0
+    }
+   },
+   "body": {
+    "family": "Fraunces",
+    "weight": 380,
+    "size": 26,
+    "lineHeight": 1.35,
+    "axes": {
+     "opsz": 14
+    }
+   },
+   "deck": {
+    "family": "Instrument Serif",
+    "weight": 400,
+    "size": 30,
+    "italic": true,
+    "lineHeight": 1.2
+   },
+   "label": {
+    "family": "IBM Plex Mono",
+    "weight": 500,
+    "size": 18,
+    "tracking": 0.12,
+    "case": "upper"
+   },
+   "index": {
+    "family": "Fraunces",
+    "weight": 500,
+    "size": 30,
+    "axes": {
+     "opsz": 36
+    }
+   }
+  },
+  "colors": {
+   "paper": "#EEE8DCFF",
+   "text": "#17140FFF",
+   "muted": "#17140FA6",
+   "accent": "#B8321CFF",
+   "rule": "#17140FFF",
+   "hairline": "#17140F40",
+   "photoDark": "#17140FFF",
+   "photoLight": "#EEE8DCFF"
+  },
+  "motion": {
+   "launch": {"type": "zoom", "durationMs": 420},
+   "entrance": {
+    "type": "wipe",
+    "durationMs": 820,
+    "staggerMs": 55,
+    "delayMs": 80
+   },
+   "focus": {
+    "type": "underline",
+    "color": "accent",
+    "durationMs": 200
+   },
+   "ambient": {
+    "type": "none",
+    "overlay": "grain",
+    "overlayIntensity": 0.16
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "paper",
+   "type": "solid",
+   "color": "#EEE8DCFF"
+  },
+  {
+   "id": "potd",
+   "type": "wikimedia",
+   "intervalSeconds": 3600,
+   "fetch": "device"
+  },
+  {
+   "id": "night",
+   "type": "solid",
+   "color": "#17140FFF"
+  }
+ ],
+ "focus": {
+  "initial": "contents",
+  "overrides": [
+   {
+    "from": "contents",
+    "dir": "up",
+    "to": "sections"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "paper"
+   },
+   "widgets": [
+    {
+     "id": "edition",
+     "type": "text",
+     "rect": {
+      "x": 96,
+      "y": 56,
+      "w": 560,
+      "h": 28
+     },
+     "z": 10,
+     "props": {
+      "text": "Vol. {year} · No. {dayOfYear} · {place} edition"
+     },
+     "style": {
+      "font": "label",
+      "color": "muted"
+     }
+    },
+    {
+     "id": "dateline",
+     "type": "date",
+     "rect": {
+      "x": 680,
+      "y": 56,
+      "w": 560,
+      "h": 28
+     },
+     "z": 10,
+     "props": {
+      "pattern": "EEEE, d MMMM yyyy"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "align": "center"
+     }
+    },
+    {
+     "id": "sections",
+     "type": "system",
+     "rect": {
+      "x": 1264,
+      "y": 46,
+      "w": 560,
+      "h": 48
+     },
+     "z": 10,
+     "props": {
+      "items": [
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "style": "text"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "accent": "accent",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true
+    },
+    {
+     "id": "rule-top",
+     "type": "divider",
+     "rect": {
+      "x": 96,
+      "y": 100,
+      "w": 1728,
+      "h": 2
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 2
+     },
+     "style": {
+      "color": "rule"
+     }
+    },
+    {
+     "id": "masthead",
+     "type": "text",
+     "rect": {
+      "x": 96,
+      "y": 112,
+      "w": 1728,
+      "h": 140
+     },
+     "z": 10,
+     "props": {
+      "text": "The Living Room"
+     },
+     "style": {
+      "font": "masthead",
+      "color": "text",
+      "align": "center"
+     }
+    },
+    {
+     "id": "rule-mast-1",
+     "type": "divider",
+     "rect": {
+      "x": 96,
+      "y": 258,
+      "w": 1728,
+      "h": 4
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 4
+     },
+     "style": {
+      "color": "rule"
+     }
+    },
+    {
+     "id": "rule-mast-2",
+     "type": "divider",
+     "rect": {
+      "x": 96,
+      "y": 268,
+      "w": 1728,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "rule"
+     }
+    },
+    {
+     "id": "lead",
+     "type": "onthisday",
+     "rect": {
+      "x": 96,
+      "y": 296,
+      "w": 1000,
+      "h": 316
+     },
+     "z": 10,
+     "props": {
+      "count": 6,
+      "rotateSeconds": 24,
+      "showYear": true,
+      "style": "lead"
+     },
+     "style": {
+      "font": "headline",
+      "font2": "label",
+      "color": "text",
+      "accent": "accent",
+      "muted": "muted"
+     }
+    },
+    {
+     "id": "col-rule",
+     "type": "divider",
+     "rect": {
+      "x": 1112,
+      "y": 296,
+      "w": 1,
+      "h": 576
+     },
+     "z": 10,
+     "props": {
+      "orientation": "vertical",
+      "thickness": 1
+     },
+     "style": {
+      "color": "hairline"
+     }
+    },
+    {
+     "id": "photo",
+     "type": "image",
+     "rect": {
+      "x": 1128,
+      "y": 296,
+      "w": 696,
+      "h": 392
+     },
+     "z": 10,
+     "props": {
+      "src": "potd",
+      "fit": "cover",
+      "duotone": [
+       "photoDark",
+       "photoLight"
+      ]
+     }
+    },
+    {
+     "id": "photo-caption",
+     "type": "caption",
+     "rect": {
+      "x": 1128,
+      "y": 700,
+      "w": 696,
+      "h": 68
+     },
+     "z": 10,
+     "props": {
+      "source": "potd",
+      "showCredit": true
+     },
+     "style": {
+      "font": "deck",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted"
+     }
+    },
+    {
+     "id": "wire-rule",
+     "type": "divider",
+     "rect": {
+      "x": 96,
+      "y": 628,
+      "w": 1000,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "hairline"
+     }
+    },
+    {
+     "id": "wire",
+     "type": "headlines",
+     "rect": {
+      "x": 96,
+      "y": 640,
+      "w": 1000,
+      "h": 224
+     },
+     "z": 10,
+     "props": {
+      "source": "hackernews",
+      "count": 4,
+      "rotateSeconds": 0,
+      "style": "list",
+      "label": "From the wire"
+     },
+     "style": {
+      "font": "body",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent"
+     }
+    },
+    {
+     "id": "report-rule",
+     "type": "divider",
+     "rect": {
+      "x": 1128,
+      "y": 780,
+      "w": 696,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "hairline"
+     }
+    },
+    {
+     "id": "report",
+     "type": "forecast",
+     "rect": {
+      "x": 1128,
+      "y": 792,
+      "w": 440,
+      "h": 80
+     },
+     "z": 10,
+     "props": {
+      "days": 4,
+      "style": "columns"
+     },
+     "style": {
+      "font": "index",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted"
+     }
+    },
+    {
+     "id": "almanac-moon",
+     "type": "moon",
+     "rect": {
+      "x": 1600,
+      "y": 792,
+      "w": 224,
+      "h": 36
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "showName": true,
+      "showIllumination": false
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "align": "end"
+     }
+    },
+    {
+     "id": "almanac-sun",
+     "type": "sun",
+     "rect": {
+      "x": 1600,
+      "y": 836,
+      "w": 224,
+      "h": 36
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "format": "12h"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "align": "end"
+     }
+    },
+    {
+     "id": "contents-rule",
+     "type": "divider",
+     "rect": {
+      "x": 96,
+      "y": 888,
+      "w": 1728,
+      "h": 2
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 2
+     },
+     "style": {
+      "color": "rule"
+     }
+    },
+    {
+     "id": "contents-label",
+     "type": "text",
+     "rect": {
+      "x": 96,
+      "y": 904,
+      "w": 400,
+      "h": 28
+     },
+     "z": 10,
+     "props": {
+      "text": "In this edition"
+     },
+     "style": {
+      "font": "label",
+      "color": "accent"
+     }
+    },
+    {
+     "id": "contents",
+     "type": "dock",
+     "rect": {
+      "x": 96,
+      "y": 936,
+      "w": 1728,
+      "h": 90
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "index",
+      "columns": 4,
+      "spacing": 48,
+      "showLabels": true
+     },
+     "style": {
+      "font": "index",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent"
+     },
+     "focusable": true,
+     "focusScope": true
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "night"
+   },
+   "motion": {
+    "entrance": {
+     "type": "fade",
+     "durationMs": 1400
+    },
+    "ambient": {
+     "type": "none",
+     "overlay": "grain",
+     "overlayIntensity": 0.18
+    }
+   },
+   "widgets": [
+    {
+     "id": "ss-edition",
+     "type": "text",
+     "rect": {
+      "x": 96,
+      "y": 96,
+      "w": 1728,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "The Living Room · Late edition"
+     },
+     "style": {
+      "font": "label",
+      "color": "#EEE8DCA6",
+      "align": "center"
+     }
+    },
+    {
+     "id": "ss-rule",
+     "type": "divider",
+     "rect": {
+      "x": 660,
+      "y": 140,
+      "w": 600,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "#EEE8DC66"
+     }
+    },
+    {
+     "id": "ss-clock",
+     "type": "clock",
+     "rect": {
+      "x": 360,
+      "y": 190,
+      "w": 1200,
+      "h": 330
+     },
+     "z": 10,
+     "props": {
+      "format": "12h",
+      "face": "digital",
+      "showMeridiem": false
+     },
+     "style": {
+      "font": "masthead",
+      "size": 300,
+      "color": "#EEE8DCFF",
+      "align": "center"
+     }
+    },
+    {
+     "id": "ss-date",
+     "type": "date",
+     "rect": {
+      "x": 360,
+      "y": 540,
+      "w": 1200,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "pattern": "EEEE, d MMMM"
+     },
+     "style": {
+      "font": "label",
+      "color": "#EEE8DCA6",
+      "align": "center"
+     }
+    },
+    {
+     "id": "ss-lead",
+     "type": "onthisday",
+     "rect": {
+      "x": 360,
+      "y": 640,
+      "w": 1200,
+      "h": 300
+     },
+     "z": 10,
+     "props": {
+      "count": 8,
+      "rotateSeconds": 30,
+      "showYear": true,
+      "style": "lead"
+     },
+     "style": {
+      "font": "deck",
+      "size": 44,
+      "font2": "label",
+      "color": "#EEE8DCFF",
+      "accent": "#E0644BFF",
+      "muted": "#EEE8DCA6",
+      "align": "center"
+     }
+    }
+   ]
+  }
+ }
+}

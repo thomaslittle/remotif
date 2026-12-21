@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher configuration for Sony BRAVIA 4K VH2 (Android TV 12, SDK 31).
+  Edit this file, then rebuild: .\gradlew.bat :app:assembleDebug on Windows
+  or bash ./gradlew :app:assembleDebug on macOS/Linux.
+-->
+<resources>
+
+    <!-- Apps pinned to the dock row at the bottom, in this order. Missing apps are skipped. -->
+    <string-array name="dock_apps">
+        <item>org.smarttube.stable</item>
+        <item>tv.twitch.android.app</item>
+        <item>com.plexapp.android</item>
+        <item>com.spotify.tv.android</item>
+    </string-array>
+
+    <!-- Apps never shown as tiles (Live TV lives in the Inputs menu; the rest are Sony promo/system fronts). -->
+    <string-array name="hidden_apps">
+        <item>com.sony.dtv.tvx</item>
+        <item>com.sony.dtv.promos</item>
+        <item>com.sony.dtv.sonyselect</item>
+        <item>com.sony.dtv.smarthelp</item>
+        <item>com.sony.dtv.ecodashboard</item>
+        <item>com.sony.dtv.livingfit</item>
+        <item>com.sony.dtv.seeds.iot</item>
+        <item>com.google.android.play.games</item>
+    </string-array>
+
+    <!-- The TV's Live TV / tuner app, offered at the end of the Inputs menu. Leave empty to omit. -->
+    <string name="live_tv_package" translatable="false">com.sony.dtv.tvx</string>
+
+    <!-- Tiles per row in the grid; the dock always has this many slots. -->
+    <integer name="columns">4</integer>
+
+    <!--
+      Home-screen panels. They sit above the dock, on the right, and are shown while a dock
+      tile is focused (the same moment the large app name appears). Set a flag to false to
+      drop that panel; rebuild to apply.
+    -->
+    <bool name="show_weather">false</bool>
+    <bool name="show_clock">false</bool>
+    <bool name="show_usage">false</bool>
+    <bool name="show_quote">false</bool>
+
+    <!-- Quote card: turn on show_quote, then replace this sample text and optional attribution. -->
+    <string name="quote_text" translatable="false">Your quote goes here.</string>
+    <string name="quote_attribution" translatable="false"></string>
+
+    <!--
+      Usage panel: reads JSON from a user-provided LAN endpoint. Set the host to the
+      computer's LAN address and serve sample or official-API data there. See docs/widgets.md.
+    -->
+    <string name="usage_host" translatable="false"></string>
+    <integer name="usage_port">8765</integer>
+
+    <!--
+      Screensaver backdrop. Select nasa (APOD, with NASA Image Library fallback), urls, feed,
+      folder, solid, or image. The TV fetches remote images itself. Invalid or unavailable custom
+      sources leave the black screensaver base visible. See docs/image-sources.md for examples.
+      The theme document describes sources but is not read by the installed launcher yet.
+    -->
+    <bool name="show_backdrop">true</bool>
+    <integer name="backdrop_interval_seconds">30</integer>
+    <string name="backdrop_source" translatable="false">nasa</string>
+    <!-- NASA Image Library fallback queries (comma separated). -->
+    <string name="backdrop_queries" translatable="false">nebula,galaxy,earth from space,mars,saturn,aurora,jupiter,moon,launch,hubble,milky way</string>
+    <!-- urls: direct http(s) image URLs, one per item. -->
+    <string-array name="backdrop_urls" />
+    <!-- feed: http(s) JSON photo feed or RSS image-enclosure feed. -->
+    <string name="backdrop_feed_url" translatable="false"></string>
+    <!-- folder: relative to the app's external files directory on the TV, with no recursion. -->
+    <string name="backdrop_folder" translatable="false">Backdrops</string>
+    <!-- image: direct http(s) image URL, or path relative to the same external files directory. -->
+    <string name="backdrop_image" translatable="false"></string>
+    <!-- solid: #RRGGBB or theme-style #RRGGBBAA; the screensaver scrim stays in place. -->
+    <string name="backdrop_color" translatable="false">#101216FF</string>
+
+    <!-- Weather panel: current conditions from Open-Meteo (free, no account, no API key). -->
+    <string name="weather_place" translatable="false"></string>
+    <string name="weather_latitude" translatable="false"></string>
+    <string name="weather_longitude" translatable="false"></string>
+    <!-- fahrenheit or celsius -->
+    <string name="weather_units" translatable="false">fahrenheit</string>
+</resources>

@@ -1,0 +1,17 @@
+{
+  "name": "fractional",
+  "device": { "width": 1280, "height": 720 },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": { "home": { "widgets": [
+      { "id": "a", "type": "text", "rect": { "x": 0, "y": 0, "w": 1000, "h": 600 } },
+      { "id": "b", "type": "text", "rect": { "x": 1000, "y": 0, "w": 1000, "h": 600 } },
+      { "id": "c", "type": "text", "rect": { "x": 0, "y": 600, "w": 2000, "h": 480 } }
+    ] } }
+  },
+  "expected": [
+    { "id": "a", "left": 0, "top": 0, "width": 667, "height": 400 },
+    { "id": "b", "left": 667, "top": 0, "width": 666, "height": 400 },
+    { "id": "c", "left": 0, "top": 400, "width": 1333, "height": 320 }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "hardware",
+  "title": "Computer stats",
+  "minSize": { "w": 360, "h": 104 },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    { "name": "metrics", "kind": "strList", "default": ["cpu_temp", "gpu_temp", "cpu_util", "gpu_util", "ram_usage"], "description": "Metric keys in display order. Each key may appear once." },
+    { "name": "hidden", "kind": "strList", "default": [], "description": "Metric keys hidden without losing their overrides." },
+    { "name": "labels", "kind": "strList", "default": [], "description": "Per-metric label, parallel to metrics. Empty uses the metric default." },
+    { "name": "colors", "kind": "strList", "default": [], "description": "Per-metric #RRGGBB accent color, parallel to metrics. Empty uses the widget accent." },
+    { "name": "units", "kind": "strList", "default": [], "description": "Per-metric celsius, fahrenheit or percent, parallel to metrics. Empty uses the metric default." },
+    { "name": "warnings", "kind": "strList", "default": [], "description": "Per-metric warning threshold in the display unit, parallel to metrics. Empty uses the metric default." },
+    { "name": "criticals", "kind": "strList", "default": [], "description": "Per-metric critical threshold in the display unit, parallel to metrics. Empty uses the metric default." },
+    { "name": "chartStyle", "kind": "enum", "values": ["filled", "bars"], "default": "filled", "description": "Filled history areas or grouped history bars. Both use the same fixed true scales." },
+    { "name": "grouping", "kind": "enum", "values": ["pairs", "metrics"], "default": "pairs", "description": "pairs groups temperatures together and utilization together with a RAM bar; metrics draws one fixed-scale chart per metric in order." },
+    { "name": "temperatureScale", "kind": "enum", "values": ["standard", "wide", "narrow"], "default": "standard", "description": "Stable temperature bounds: standard 20–100 °C, wide 0–120 °C, narrow 40–90 °C. Fahrenheit readings convert the same bounds." },
+    { "name": "showGrid", "kind": "bool", "default": true, "description": "Draw the subtle horizontal scale grid and baseline." },
+    { "name": "animationMs", "kind": "int", "default": 450, "min": 0, "max": 2000, "description": "Smooth the newest endpoint between genuine samples; labels always show the latest sampled value." },
+    { "name": "refreshSeconds", "kind": "int", "default": 1, "min": 1, "max": 2, "description": "CPU/RAM sampling and delivery interval. The GPU is queried at most every 2 seconds." },
+    { "name": "historySeconds", "kind": "int", "default": 60, "min": 0, "max": 240, "description": "History window ending at now. Bounded to 120 genuine samples." }
+  ]
+}

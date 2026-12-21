@@ -1,0 +1,490 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "departures",
+  "name": "Departures",
+  "designer": "Remotif",
+  "version": 3,
+  "inspiration": "Vignelli & Noorda's New York subway signage and Solari split-flap boards",
+  "description": "A station concourse: every app is a departure on a split-flap board, a flip clock keeps time, world cities run along the top and live earthquake alerts scroll past like service notices."
+ },
+ "theme": {
+  "fonts": {
+   "board": {
+    "family": "Barlow Condensed",
+    "weight": 600,
+    "size": 46,
+    "tracking": 0.03,
+    "case": "upper"
+   },
+   "display": {
+    "family": "Bebas Neue",
+    "weight": 400,
+    "size": 150,
+    "tracking": 0.02
+   },
+   "station": {
+    "family": "Barlow Condensed",
+    "weight": 600,
+    "size": 58
+   },
+   "body": {
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "size": 30,
+    "tracking": 0.04,
+    "case": "upper"
+   },
+   "label": {
+    "family": "IBM Plex Mono",
+    "weight": 500,
+    "size": 18,
+    "tracking": 0.14,
+    "case": "upper"
+   }
+  },
+  "colors": {
+   "text": "#F5F1E6FF",
+   "muted": "#F5F1E6A6",
+   "accent": "#FCCC0AFF",
+   "ink": "#0B0B0BFF",
+   "board": "#141414FF",
+   "slat": "#1C1C1CFF",
+   "line": "#F5F1E61A",
+   "go": "#00A650FF",
+   "stop": "#EE352EFF",
+   "blue": "#0039A6FF"
+  },
+  "radii": {
+   "flap": 8
+  },
+  "motion": {
+   "launch": {"type": "iris", "durationMs": 440, "mark": true},
+   "entrance": {
+    "type": "flap",
+    "durationMs": 1100,
+    "staggerMs": 45,
+    "delayMs": 0
+   },
+   "focus": {
+    "type": "invert",
+    "color": "accent",
+    "durationMs": 140
+   },
+   "ambient": {
+    "type": "none",
+    "overlay": "scanlines",
+    "overlayIntensity": 0.08
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "black",
+   "type": "solid",
+   "color": "#0B0B0BFF"
+  }
+ ],
+ "focus": {
+  "initial": "board",
+  "overrides": [
+   {
+    "from": "board",
+    "dir": "down",
+    "to": "gates"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "black"
+   },
+   "widgets": [
+    {
+     "id": "bullet",
+     "type": "shape",
+     "rect": {
+      "x": 96,
+      "y": 64,
+      "w": 84,
+      "h": 84
+     },
+     "z": 10,
+     "props": {
+      "kind": "circle",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "bullet-letter",
+     "type": "text",
+     "rect": {
+      "x": 96,
+      "y": 64,
+      "w": 84,
+      "h": 84
+     },
+     "z": 11,
+     "props": {
+      "text": "R"
+     },
+     "style": {
+      "font": "station",
+      "size": 56,
+      "color": "ink",
+      "align": "center",
+      "valign": "center"
+     }
+    },
+    {
+     "id": "station",
+     "type": "text",
+     "rect": {
+      "x": 204,
+      "y": 60,
+      "w": 900,
+      "h": 64
+     },
+     "z": 10,
+     "props": {
+      "text": "Remotif Central"
+     },
+     "style": {
+      "font": "station",
+      "color": "text"
+     }
+    },
+    {
+     "id": "station-sub",
+     "type": "greeting",
+     "rect": {
+      "x": 204,
+      "y": 124,
+      "w": 900,
+      "h": 28
+     },
+     "z": 10,
+     "style": {
+      "font": "label",
+      "color": "muted"
+     }
+    },
+    {
+     "id": "flip",
+     "type": "clock",
+     "rect": {
+      "x": 1300,
+      "y": 56,
+      "w": 524,
+      "h": 128
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "flip"
+     },
+     "style": {
+      "font": "display",
+      "size": 118,
+      "color": "text",
+      "background": "slat",
+      "radius": "flap"
+     }
+    },
+    {
+     "id": "cities",
+     "type": "worldclock",
+     "rect": {
+      "x": 96,
+      "y": 200,
+      "w": 1728,
+      "h": 60
+     },
+     "z": 10,
+     "props": {
+      "zones": [
+       "London=Europe/London",
+       "Paris=Europe/Paris",
+       "Tokyo=Asia/Tokyo",
+       "Sydney=Australia/Sydney",
+       "Los Angeles=America/Los_Angeles"
+      ],
+      "style": "board",
+      "format": "24h"
+     },
+     "style": {
+      "font": "body",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent",
+      "background": "board",
+      "radius": "flap",
+      "padding": 14
+     }
+    },
+    {
+     "id": "board-head",
+     "type": "text",
+     "rect": {
+      "x": 96,
+      "y": 288,
+      "w": 1728,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "No. · Destination · Status"
+     },
+     "style": {
+      "font": "label",
+      "color": "muted"
+     }
+    },
+    {
+     "id": "board",
+     "type": "applist",
+     "rect": {
+      "x": 96,
+      "y": 320,
+      "w": 1728,
+      "h": 528
+     },
+     "z": 20,
+     "props": {
+      "tileStyle": "row",
+      "columns": 1,
+      "rows": 5,
+      "spacing": 8,
+      "showLabels": true,
+      "palette": [
+       "go",
+       "stop",
+       "blue",
+       "accent"
+      ]
+     },
+     "style": {
+      "font": "board",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent",
+      "background": "board",
+      "radius": "flap"
+     },
+     "focusable": true,
+     "focusScope": true
+    },
+    {
+     "id": "conditions",
+     "type": "weather",
+     "rect": {
+      "x": 96,
+      "y": 872,
+      "w": 520,
+      "h": 56
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "showHighLow": true,
+      "showPlace": true
+     },
+     "style": {
+      "font": "body",
+      "color": "text",
+      "muted": "muted"
+     }
+    },
+    {
+     "id": "daylight",
+     "type": "sun",
+     "rect": {
+      "x": 640,
+      "y": 872,
+      "w": 520,
+      "h": 56
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "format": "24h"
+     },
+     "style": {
+      "font": "body",
+      "color": "text",
+      "muted": "muted"
+     }
+    },
+    {
+     "id": "gates",
+     "type": "system",
+     "rect": { "x": 1224, "y": 868, "w": 600, "h": 64 },
+     "z": 10,
+     "props": {
+      "items": [
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "style": "pill"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "background": "slat",
+      "radius": "flap",
+      "accent": "accent"
+     },
+     "focusable": true,
+     "focusScope": true
+    },
+    {
+     "id": "alerts-band",
+     "type": "shape",
+     "rect": {
+      "x": 0,
+      "y": 960,
+      "w": 1920,
+      "h": 120
+     },
+     "z": 29,
+     "props": {
+      "kind": "square",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "alerts",
+     "type": "quakes",
+     "rect": {
+      "x": 96,
+      "y": 960,
+      "w": 1728,
+      "h": 64
+     },
+     "z": 30,
+     "props": {
+      "minMagnitude": 2.5,
+      "count": 10,
+      "style": "ticker",
+      "label": "Service alerts"
+     },
+     "style": {
+      "font": "body",
+      "font2": "label",
+      "color": "ink",
+      "background": "accent",
+      "padding": 12
+     },
+     "motion": {
+      "loop": "none"
+     }
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "black"
+   },
+   "widgets": [
+    {
+     "id": "ss-flip",
+     "type": "clock",
+     "rect": {
+      "x": 460,
+      "y": 300,
+      "w": 1000,
+      "h": 280
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "flip"
+     },
+     "style": {
+      "font": "display",
+      "size": 250,
+      "color": "text",
+      "background": "slat",
+      "radius": "flap"
+     }
+    },
+    {
+     "id": "ss-cities",
+     "type": "worldclock",
+     "rect": {
+      "x": 260,
+      "y": 640,
+      "w": 1400,
+      "h": 64
+     },
+     "z": 10,
+     "props": {
+      "zones": [
+       "London=Europe/London",
+       "Tokyo=Asia/Tokyo",
+       "Los Angeles=America/Los_Angeles"
+      ],
+      "style": "board",
+      "format": "24h"
+     },
+     "style": {
+      "font": "body",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "background": "board",
+      "radius": "flap",
+      "padding": 14,
+      "align": "center"
+     }
+    },
+    {
+     "id": "ss-alerts-band",
+     "type": "shape",
+     "rect": {
+      "x": 0,
+      "y": 960,
+      "w": 1920,
+      "h": 120
+     },
+     "z": 9,
+     "props": {
+      "kind": "square",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ss-alerts",
+     "type": "quakes",
+     "rect": {
+      "x": 96,
+      "y": 960,
+      "w": 1728,
+      "h": 64
+     },
+     "z": 10,
+     "props": {
+      "minMagnitude": 4.0,
+      "count": 8,
+      "style": "ticker",
+      "label": "Service alerts"
+     },
+     "style": {
+      "font": "body",
+      "font2": "label",
+      "color": "ink",
+      "background": "accent",
+      "padding": 12
+     },
+     "motion": {
+      "loop": "none"
+     }
+    }
+   ]
+  }
+ }
+}

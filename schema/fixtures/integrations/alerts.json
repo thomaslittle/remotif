@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "provider": "twitch",
+  "account_id": "synthetic-account",
+  "source_id": "follow_alerts",
+  "revision": 1,
+  "observed_at": 1793232000000,
+  "fetched_at": 1793232000000,
+  "stale_after": 1793232060000,
+  "status": "ready",
+  "data": {
+    "events": [
+      {
+        "id": "synthetic-event",
+        "user_id": "synthetic-follower",
+        "display_name": "Synthetic viewer",
+        "followed_at": 1793232000000
+      }
+    ]
+  }
+}

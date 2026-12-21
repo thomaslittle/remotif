@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title><![CDATA[BBC News]]></title>
+        <description><![CDATA[BBC News - News Front Page]]></description>
+        <link>https://www.bbc.co.uk/news</link>
+        <image>
+            <url>https://news.bbcimg.co.uk/nol/shared/img/bbc_news_120x60.gif</url>
+            <title>BBC News</title>
+            <link>https://www.bbc.co.uk/news</link>
+        </image>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Tue, 20 Oct 2026 18:07:02 GMT</lastBuildDate>
+        <atom:link href="https://feeds.bbci.co.uk/news/rss.xml" rel="self" type="application/rss+xml"/>
+        <copyright><![CDATA[Copyright: (C) British Broadcasting Corporation, see https://www.bbc.co.uk/usingthebbc/terms-of-use/#15metadataandrssfeeds for terms and conditions of reuse.]]></copyright>
+        <language><![CDATA[en-gb]]></language>
+        <ttl>15</ttl>
+        <item>
+            <title><![CDATA[Two re-arrested on suspicion of assisting Iran intelligence after RAF Fairford incident]]></title>
+            <description><![CDATA[The head of UK Counter Terrorism Policing said they consider Iranian state involvement "highly likely".]]></description>
+            <link>https://www.bbc.co.uk/news/articles/cqm26z110vzko?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/cqm26z110vzko#1</guid>
+            <pubDate>Tue, 20 Oct 2026 17:44:00 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/de9d/live/8c042fe0-cca9-11f1-8789-fd6bb060c3f9.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Government failings allowed Covid 'to spread like wildfire' in care homes, inquiry finds]]></title>
+            <description><![CDATA[The sixth report from Covid inquiry criticises the lack of PPE and the way patients were discharged from hospital.]]></description>
+            <link>https://www.bbc.co.uk/news/articles/ck1l38z0v3v6o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/ck1l38z0v3v6o#1</guid>
+            <pubDate>Tue, 20 Oct 2026 15:32:36 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d71d/live/3ebd08e0-cc97-11f1-94e6-edd4c60b2e1d.png"/>
+        </item>
+        <item>
+            <title><![CDATA[Google resolves cloud outage affecting UK banks and websites]]></title>
+            <description><![CDATA[Revolut was one of the hardest hit, with banking services going down for many customers.]]></description>
+            <link>https://www.bbc.co.uk/news/articles/cxdd8mm6qy4mo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/cxdd8mm6qy4mo#1</guid>
+            <pubDate>Tue, 20 Oct 2026 18:03:19 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f03a/live/ea64c5b0-ccac-11f1-8789-fd6bb060c3f9.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[BBC Three, BBC Scotland and Radio 4 Extra broadcast channels to close]]></title>
+            <description><![CDATA[The closures are announced as the corporation continues to try to save £500m over two years.]]></description>
+            <link>https://www.bbc.co.uk/news/articles/cqx2v800nnr2o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/cqx2v800nnr2o#1</guid>
+            <pubDate>Tue, 20 Oct 2026 13:10:43 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6148/live/a1deed10-c172-11f1-b328-ff5d39da8090.jpg"/>
+        </item>
+</channel></rss>

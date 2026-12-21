@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "sunroom",
+    "name": "Sunroom",
+    "designer": "Remotif",
+    "version": 2,
+    "inspiration": "Warm modernist interiors, Sunday-morning light and the printed pages of Terence Conran",
+    "description": "A bright, quiet room: a generous serif clock over warm paper, the day's weather and a photograph, with your apps gathered on a soft shelf."
+  },
+  "theme": {
+    "fonts": {
+      "display": { "family": "Fraunces", "weight": 500, "size": 196, "lineHeight": 1.0, "tracking": -0.02, "axes": { "opsz": 144, "SOFT": 50 } },
+      "title": { "family": "Fraunces", "weight": 480, "size": 40, "lineHeight": 1.1, "axes": { "opsz": 48, "SOFT": 50 } },
+      "body": { "family": "Outfit", "weight": 400, "size": 24, "lineHeight": 1.4 },
+      "label": { "family": "Outfit", "weight": 500, "size": 14, "tracking": 0.16, "case": "upper" }
+    },
+    "colors": {
+      "paper": "#F4EEE2FF",
+      "text": "#2A2419FF",
+      "muted": "#2A2419A6",
+      "faint": "#2A24194D",
+      "accent": "#C4553AFF",
+      "sage": "#6B7F5EFF",
+      "photoDark": "#3A3426FF",
+      "photoLight": "#F4EEE2FF"
+    },
+    "motion": {
+      "launch": {"type": "iris", "durationMs": 520},
+      "entrance": { "type": "rise", "durationMs": 900, "staggerMs": 80, "delayMs": 120 },
+      "focus": { "type": "glow", "color": "accent", "scale": 1.08, "durationMs": 220 },
+      "ambient": { "type": "drift", "speed": 0.5, "intensity": 0.35, "colors": ["paper", "sage"] }
+    }
+  },
+  "sources": [
+    { "id": "paper", "type": "solid", "color": "#F4EEE2FF" },
+    { "id": "photo", "type": "wikimedia", "intervalSeconds": 3600 }
+  ],
+  "focus": {
+    "initial": "shelf",
+    "overrides": [
+      { "from": "shelf", "dir": "up", "to": "window" },
+      { "from": "window", "dir": "down", "to": "shelf" }
+    ]
+  },
+  "surfaces": {
+    "home": {
+      "background": { "source": "paper" },
+      "widgets": [
+        {
+          "id": "greeting",
+          "type": "greeting",
+          "rect": { "x": 96, "y": 64, "w": 720, "h": 44 },
+          "z": 10,
+          "props": {
+            "morning": "Good morning",
+            "afternoon": "Good afternoon",
+            "evening": "Good evening",
+            "night": "Good night"
+          },
+          "style": { "font": "title", "color": "text" }
+        },
+        {
+          "id": "place",
+          "type": "text",
+          "rect": { "x": 96, "y": 116, "w": 720, "h": 24 },
+          "z": 10,
+          "props": { "text": "{weekday} · {place}" },
+          "style": { "font": "label", "color": "muted" }
+        },
+        {
+          "id": "prompt",
+          "type": "system",
+          "rect": { "x": 1320, "y": 64, "w": 504, "h": 28 },
+          "z": 10,
+          "props": { "items": ["inputs", "network", "settings"], "style": "text" },
+          "style": { "font": "label", "color": "text", "accent": "accent", "align": "end" },
+          "focusable": true,
+          "focusScope": true
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "rect": { "x": 96, "y": 176, "w": 900, "h": 230 },
+          "z": 10,
+          "props": { "format": "12h", "face": "digital", "showMeridiem": true },
+          "style": { "font": "display", "color": "text" }
+        },
+        {
+          "id": "rule",
+          "type": "divider",
+          "rect": { "x": 96, "y": 430, "w": 860, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "faint" }
+        },
+        {
+          "id": "air",
+          "type": "weather",
+          "rect": { "x": 96, "y": 452, "w": 380, "h": 96 },
+          "z": 10,
+          "props": { "style": "large", "showHighLow": true, "showPlace": false },
+          "style": { "font": "title", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" }
+        },
+        {
+          "id": "week",
+          "type": "forecast",
+          "rect": { "x": 520, "y": 462, "w": 436, "h": 84 },
+          "z": 10,
+          "props": { "days": 4, "style": "columns" },
+          "style": { "font": "body", "font2": "label", "color": "text", "muted": "muted" }
+        },
+        {
+          "id": "sun",
+          "type": "sun",
+          "rect": { "x": 96, "y": 572, "w": 380, "h": 30 },
+          "z": 10,
+          "props": { "style": "line", "format": "12h" },
+          "style": { "font": "label", "color": "muted", "accent": "accent" }
+        },
+        {
+          "id": "window",
+          "type": "image",
+          "rect": { "x": 1040, "y": 176, "w": 784, "h": 420 },
+          "z": 10,
+          "props": { "src": "photo", "fit": "cover", "scrim": 0.08 },
+          "style": { "radius": 18 }
+        },
+        {
+          "id": "caption",
+          "type": "caption",
+          "rect": { "x": 1040, "y": 606, "w": 784, "h": 54 },
+          "z": 10,
+          "props": { "source": "photo", "showCredit": true },
+          "style": { "font": "body", "font2": "label", "color": "text", "muted": "muted" }
+        },
+        {
+          "id": "words",
+          "type": "quote",
+          "rect": { "x": 96, "y": 660, "w": 860, "h": 150 },
+          "z": 10,
+          "props": {
+            "text": "The sun, with all those planets revolving around it, can still ripen a bunch of grapes as if it had nothing else in the universe to do.",
+            "attribution": "Galileo Galilei"
+          },
+          "style": { "font": "body", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" }
+        },
+        {
+          "id": "rule-shelf",
+          "type": "divider",
+          "rect": { "x": 96, "y": 884, "w": 1728, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "faint" }
+        },
+        {
+          "id": "shelf",
+          "type": "dock",
+          "rect": { "x": 96, "y": 860, "w": 1728, "h": 160 },
+          "z": 20,
+          "props": { "iconSize": 96, "apps": [], "tileStyle": "circle", "columns": 0, "spacing": 40, "showLabels": true },
+          "style": { "font": "label", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" },
+          "focusable": true,
+          "focusScope": true
+        }
+      ]
+    },
+    "screensaver": {
+      "background": { "source": "paper" },
+      "motion": {
+        "entrance": { "type": "fade", "durationMs": 2000 },
+        "ambient": { "type": "drift", "speed": 0.35, "intensity": 0.3, "colors": ["paper", "sage"] }
+      },
+      "widgets": [
+        {
+          "id": "ss-clock",
+          "type": "clock",
+          "rect": { "x": 360, "y": 380, "w": 1200, "h": 260 },
+          "z": 10,
+          "props": { "format": "12h", "face": "digital", "showMeridiem": true },
+          "style": { "font": "display", "size": 220, "color": "#2A2419D9", "align": "center" }
+        },
+        {
+          "id": "ss-date",
+          "type": "date",
+          "rect": { "x": 360, "y": 690, "w": 1200, "h": 30 },
+          "z": 10,
+          "props": { "pattern": "EEEE, d MMMM" },
+          "style": { "font": "label", "color": "#2A241980", "align": "center" }
+        }
+      ]
+    }
+  }
+}

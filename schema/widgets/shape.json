@@ -1,0 +1,38 @@
+{
+  "type": "shape",
+  "title": "Shape",
+  "minSize": {
+    "w": 8,
+    "h": 8
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "kind",
+      "kind": "enum",
+      "values": [
+        "circle",
+        "square",
+        "semicircle",
+        "quarter",
+        "triangle",
+        "ring",
+        "line",
+        "arc"
+      ],
+      "default": "circle"
+    },
+    {
+      "name": "rotation",
+      "kind": "double",
+      "default": 0.0
+    },
+    {
+      "name": "fill",
+      "kind": "colorToken",
+      "default": "accent"
+    }
+  ]
+}

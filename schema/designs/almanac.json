@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "almanac",
+    "name": "Almanac",
+    "designer": "Remotif",
+    "inspiration": "An observatory almanac and the layered skies of modern console menus",
+    "description": "Every useful thing about today at a glance: time, live weather, five days of ranges, sunrise and sunset, the moon, the month and three cities, over a living sky that rains, snows and storms when it really does outside.",
+    "version": 2
+  },
+  "shader": {
+    "name": "atmos",
+    "speed": 1.0,
+    "softness": 0.3,
+    "deformation": 0.6,
+    "intensity": 0.55,
+    "motes": 0.8,
+    "reducedMotion": false,
+    "colors": [
+      "#2C4560",
+      "#6E6656",
+      "#06080D",
+      "#1A1814",
+      "#F0B45C"
+    ],
+    "background": [
+      "#141A22",
+      "#0B0D10"
+    ]
+  },
+  "theme": {
+    "fonts": {
+      "brand": {
+        "family": "Outfit",
+        "weight": 600,
+        "size": 40,
+        "tracking": -0.02
+      },
+      "eyebrow": {
+        "family": "Outfit",
+        "weight": 500,
+        "size": 28
+      },
+      "display": {
+        "family": "Outfit",
+        "weight": 600,
+        "size": 144,
+        "tracking": -0.045,
+        "lineHeight": 0.9
+      },
+      "headline": {
+        "family": "Outfit",
+        "weight": 500,
+        "size": 40,
+        "tracking": -0.02
+      },
+      "temp": {
+        "family": "Outfit",
+        "weight": 600,
+        "size": 132,
+        "tracking": -0.04,
+        "lineHeight": 0.9
+      },
+      "data": {
+        "family": "Outfit",
+        "weight": 500,
+        "size": 30
+      },
+      "title": {
+        "family": "Outfit",
+        "weight": 500,
+        "size": 34
+      },
+      "label": {
+        "family": "JetBrains Mono",
+        "weight": 500,
+        "size": 23,
+        "tracking": 0.08,
+        "case": "upper"
+      },
+      "tile": {
+        "family": "Outfit",
+        "weight": 500,
+        "size": 24
+      }
+    },
+    "colors": {
+      "text": "#F4ECDFFF",
+      "soft": "#D8CBB8FF",
+      "muted": "#C8BBA8FF",
+      "accent": "#F0B45CFF",
+      "line": "#F4ECDF26",
+      "glow": "#F0B45CFF",
+      "shade": "#0000008C"
+    },
+    "radii": {
+      "tile": 16,
+      "panel": 24
+    },
+    "motion": {
+      "entrance": {
+        "type": "rise",
+        "durationMs": 620,
+        "staggerMs": 45,
+        "delayMs": 150
+      },
+      "focus": {
+        "type": "glow",
+        "scale": 1.06,
+        "color": "glow",
+        "durationMs": 220
+      },
+      "ambient": {
+        "type": "none"
+      },
+      "launch": {
+        "type": "iris",
+        "durationMs": 460,
+        "mark": true
+      }
+    }
+  },
+  "focus": {
+    "initial": "dock",
+    "overrides": [
+      {
+        "from": "dock",
+        "dir": "up",
+        "to": "system"
+      },
+      {
+        "from": "system",
+        "dir": "down",
+        "to": "dock"
+      },
+      {
+        "from": "dock",
+        "dir": "down",
+        "to": "dock"
+      },
+      {
+        "from": "system",
+        "dir": "up",
+        "to": "system"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ground",
+      "type": "gradient",
+      "colors": [
+        "#1B2430FF",
+        "#0B0D10FF"
+      ],
+      "angle": 170
+    }
+  ],
+  "surfaces": {
+    "home": {
+      "background": {
+        "source": "ground",
+        "scrim": 0.16,
+        "scrimColor": "#000000FF"
+      },
+      "widgets": [
+        {
+          "id": "mark",
+          "type": "image",
+          "rect": {
+            "x": 120,
+            "y": 60,
+            "w": 52,
+            "h": 52
+          },
+          "z": 2,
+          "style": {},
+          "props": {
+            "src": "brand:mark",
+            "fit": "contain"
+          }
+        },
+        {
+          "id": "brand",
+          "type": "text",
+          "rect": {
+            "x": 186,
+            "y": 60,
+            "w": 400,
+            "h": 52
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "brand",
+            "valign": "center"
+          },
+          "props": {
+            "text": "Remotif"
+          }
+        },
+        {
+          "id": "system",
+          "type": "system",
+          "rect": {
+            "x": 1380,
+            "y": 56,
+            "w": 420,
+            "h": 60
+          },
+          "z": 2,
+          "style": {
+            "color": "soft",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "#00000000",
+            "font": "label",
+            "align": "end"
+          },
+          "props": {
+            "items": [
+              "search",
+              "inputs",
+              "network",
+              "settings"
+            ],
+            "facts": [],
+            "style": "icon"
+          },
+          "focusable": true,
+          "focusScope": true,
+          "axis": "horizontal"
+        },
+        {
+          "id": "greeting",
+          "type": "greeting",
+          "rect": {
+            "x": 124,
+            "y": 150,
+            "w": 540,
+            "h": 40
+          },
+          "z": 2,
+          "style": {
+            "color": "accent",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "eyebrow"
+          }
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "rect": {
+            "x": 120,
+            "y": 196,
+            "w": 560,
+            "h": 144
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "display"
+          },
+          "props": {
+            "format": "12h",
+            "face": "digital",
+            "showSeconds": false,
+            "showMeridiem": false
+          },
+          "motion": {
+            "entrance": "blur"
+          }
+        },
+        {
+          "id": "date",
+          "type": "date",
+          "rect": {
+            "x": 124,
+            "y": 350,
+            "w": 540,
+            "h": 50
+          },
+          "z": 2,
+          "style": {
+            "color": "soft",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "headline"
+          },
+          "props": {
+            "pattern": "EEEE, MMMM d"
+          }
+        },
+        {
+          "id": "forecast",
+          "type": "forecast",
+          "rect": {
+            "x": 120,
+            "y": 450,
+            "w": 540,
+            "h": 210
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "data",
+            "font2": "label"
+          },
+          "props": {
+            "days": 5,
+            "style": "bars",
+            "icons": "meteocons-fill"
+          }
+        },
+        {
+          "id": "sun",
+          "type": "sun",
+          "rect": {
+            "x": 120,
+            "y": 682,
+            "w": 540,
+            "h": 164
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "data",
+            "font2": "label"
+          },
+          "props": {
+            "style": "arc",
+            "format": "12h"
+          }
+        },
+        {
+          "id": "weather",
+          "type": "weather",
+          "rect": {
+            "x": 720,
+            "y": 150,
+            "w": 500,
+            "h": 220
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "temp",
+            "font2": "label"
+          },
+          "props": {
+            "style": "glyph",
+            "showHighLow": true,
+            "showPlace": true,
+            "icons": "meteocons-fill"
+          }
+        },
+        {
+          "id": "moon",
+          "type": "moon",
+          "rect": {
+            "x": 720,
+            "y": 450,
+            "w": 240,
+            "h": 260
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "title",
+            "font2": "label"
+          },
+          "props": {
+            "style": "disc",
+            "showName": true,
+            "showIllumination": true
+          }
+        },
+        {
+          "id": "zones",
+          "type": "worldclock",
+          "rect": {
+            "x": 720,
+            "y": 730,
+            "w": 500,
+            "h": 130
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "data",
+            "font2": "label"
+          },
+          "props": {
+            "zones": [
+              "London=Europe/London",
+              "Tokyo=Asia/Tokyo",
+              "Los Angeles=America/Los_Angeles"
+            ],
+            "style": "stack",
+            "format": "h:mm a"
+          }
+        },
+        {
+          "id": "calendar",
+          "type": "calendar",
+          "rect": {
+            "x": 1280,
+            "y": 150,
+            "w": 520,
+            "h": 420
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "data",
+            "font2": "label"
+          },
+          "props": {
+            "startOfWeek": "sunday"
+          }
+        },
+        {
+          "id": "days",
+          "type": "forecast",
+          "rect": {
+            "x": 1280,
+            "y": 600,
+            "w": 520,
+            "h": 250
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "data",
+            "font2": "label"
+          },
+          "props": {
+            "days": 4,
+            "style": "rows",
+            "icons": "meteocons-fill"
+          }
+        },
+        {
+          "id": "dock",
+          "type": "dock",
+          "rect": {
+            "x": 120,
+            "y": 900,
+            "w": 1680,
+            "h": 120
+          },
+          "z": 3,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "#00000000",
+            "font": "tile",
+            "radius": "tile"
+          },
+          "props": {
+            "apps": [],
+            "tileStyle": "banner",
+            "columns": 0,
+            "spacing": 32,
+            "showLabels": false
+          },
+          "focusable": true,
+          "focusScope": true,
+          "axis": "horizontal"
+        },
+        {
+          "id": "forecast-label",
+          "type": "text",
+          "rect": {
+            "x": 1280,
+            "y": 562,
+            "w": 520,
+            "h": 30
+          },
+          "z": 2,
+          "style": {
+            "color": "muted",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "label"
+          },
+          "props": {
+            "text": "FORECAST \u00b7 NEXT DAYS"
+          }
+        }
+      ]
+    },
+    "screensaver": {
+      "background": {
+        "source": "ground",
+        "scrim": 0.15,
+        "scrimColor": "#000000FF"
+      },
+      "widgets": [
+        {
+          "id": "ss-mark",
+          "type": "image",
+          "rect": {
+            "x": 120,
+            "y": 60,
+            "w": 52,
+            "h": 52
+          },
+          "z": 2,
+          "style": {},
+          "props": {
+            "src": "brand:mark",
+            "fit": "contain"
+          }
+        },
+        {
+          "id": "ss-brand",
+          "type": "text",
+          "rect": {
+            "x": 186,
+            "y": 60,
+            "w": 400,
+            "h": 52
+          },
+          "z": 2,
+          "style": {
+            "color": "soft",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "brand",
+            "valign": "center"
+          },
+          "props": {
+            "text": "Remotif"
+          }
+        },
+        {
+          "id": "ss-clock",
+          "type": "clock",
+          "rect": {
+            "x": 110,
+            "y": 700,
+            "w": 800,
+            "h": 170
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "display"
+          },
+          "props": {
+            "format": "12h",
+            "face": "digital",
+            "showSeconds": false,
+            "showMeridiem": false
+          }
+        },
+        {
+          "id": "ss-date",
+          "type": "date",
+          "rect": {
+            "x": 124,
+            "y": 880,
+            "w": 800,
+            "h": 50
+          },
+          "z": 2,
+          "style": {
+            "color": "soft",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "headline"
+          },
+          "props": {
+            "pattern": "EEEE, MMMM d"
+          }
+        },
+        {
+          "id": "ss-weather",
+          "type": "weather",
+          "rect": {
+            "x": 1300,
+            "y": 700,
+            "w": 500,
+            "h": 220
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "shadow": "shade",
+            "font": "temp",
+            "font2": "label",
+            "align": "end"
+          },
+          "props": {
+            "style": "large",
+            "showHighLow": true,
+            "showPlace": true
+          }
+        }
+      ],
+      "motion": {
+        "entrance": {
+          "type": "fade",
+          "durationMs": 1200,
+          "staggerMs": 120,
+          "delayMs": 300
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1407 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "helios",
+  "name": "Helios",
+  "designer": "Remotif",
+  "version": 1,
+  "inspiration": "AAA game main menus: Destiny's director, Halo's HUD, Cyberpunk 2077's menus and Apex's lobby",
+  "description": "A full game-lobby menu over a baked 3D reactor hall: a loadout list for your apps, operator card with level and season XP, live orbital track, atmospherics, intel feed and seismic ticker, with a reactive shader HUD whose hex lattice and parallax follow the d-pad. Needs the staged video 'reactor-hall'."
+ },
+ "theme": {
+  "fonts": {
+   "logo": {
+    "family": "Unbounded",
+    "weight": 700,
+    "size": 40,
+    "tracking": 0.16,
+    "lineHeight": 1.0
+   },
+   "bignum": {
+    "family": "Bebas Neue",
+    "weight": 400,
+    "size": 96,
+    "tracking": 0.03,
+    "lineHeight": 0.9
+   },
+   "menu": {
+    "family": "Barlow Condensed",
+    "weight": 600,
+    "size": 34,
+    "tracking": 0.1,
+    "case": "upper"
+   },
+   "hud": {
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "size": 24,
+    "tracking": 0.08,
+    "case": "upper"
+   },
+   "hudsm": {
+    "family": "JetBrains Mono",
+    "weight": 500,
+    "size": 15,
+    "tracking": 0.12,
+    "case": "upper"
+   },
+   "data": {
+    "family": "Barlow Condensed",
+    "weight": 500,
+    "size": 26,
+    "tracking": 0.04
+   }
+  },
+  "colors": {
+   "text": "#EAF2FFFF",
+   "steel": "#8FA3B5FF",
+   "amber": "#FFB020FF",
+   "cyan": "#2DE2E6FF",
+   "red": "#FF3D3DFF",
+   "green": "#4DFF88FF",
+   "glass": "#070B12D0",
+   "edge": "#2DE2E64D",
+   "amberedge": "#FFB02066",
+   "amberglow": "#FFB02099"
+  },
+  "radii": {
+   "panel": 6
+  },
+  "motion": {
+   "entrance": {
+    "type": "wipe",
+    "durationMs": 700,
+    "staggerMs": 45,
+    "delayMs": 200
+   },
+   "focus": {
+    "type": "fill",
+    "color": "amber",
+    "durationMs": 180
+   },
+   "ambient": {
+    "type": "none"
+   },
+   "launch": {
+    "type": "iris",
+    "durationMs": 520,
+    "mark": true,
+    "color": "amber"
+   }
+  }
+ },
+ "shader": {
+  "name": "custom",
+  "video": "reactor-hall",
+  "source": "// Helios HUD: the grade and heads-up display drawn over the baked Reactor Hall video.\n// A `custom` shader with shader.video: videoAt() is the footage, everything else is live.\n//   params: uP0 HUD strength 0..1, uP1 chromatic aberration 0..2, uP2 film grain 0..1,\n//           uP3 reticle x, uP4 reticle y (screen fractions, y up)\n//   colors: A1 amber, A2 cyan, B1 alert red, B2 deep navy, highlight white\n// Everything animated is periodic in uLoop, so the overlay loops with the footage. uFocus (the\n// d-pad) shifts the parallax and steers a hex ripple, so navigating visibly disturbs the scene.\n\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n\nfloat line(float d, float w) { return smoothstep(w, 0.0, abs(d)); }\n\n// Hex lattice: x = distance to the nearest edge (0 on an edge), y = a stable id for the cell.\nvec2 hexCell(vec2 p) {\n    vec2 s = vec2(1.0, 1.7320508);\n    vec2 a = mod(p, s) - s * 0.5;\n    vec2 b = mod(p - s * 0.5, s) - s * 0.5;\n    vec2 g = dot(a, a) < dot(b, b) ? a : b;\n    vec2 q = abs(g);\n    float d = max(dot(q, vec2(0.5, 0.8660254)), q.x);\n    return vec2(0.5 - d, hash(floor(p - g + 0.5)));\n}\n\nvoid main() {\n    vec2 uv = vUV;\n    float ph = uTime / uLoop;\n    float turn = ph * 6.2831853;\n    vec2 d = uv - 0.5;\n\n    // Parallax: the footage slides against the HUD as focus moves.\n    vec2 c = d / 1.04 + 0.5 - uFocus * 0.014;\n    float ab = (0.0012 + 0.0075 * dot(d, d) + 0.004 * length(uFocus)) * uP1;\n    vec3 col = vec3(videoAt(c + d * ab).r, videoAt(c).g, videoAt(c - d * ab).b);\n\n    // Grade: a little contrast, teal in the shadows, warm in the lights.\n    float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    col = mix(vec3(luma), col, 1.12);\n    col = mix(col * vec3(0.92, 1.0, 1.08), col * vec3(1.08, 1.0, 0.92), smoothstep(0.15, 0.7, luma));\n\n    vec2 p = d * vec2(uAspect, 1.0);\n    vec3 hud = vec3(0.0);\n\n    // Corner brackets, breathing.\n    vec2 ap = abs(p);\n    vec2 corner = vec2(uAspect * 0.5 - 0.035, 0.5 - 0.05);\n    float lx = step(ap.x, corner.x) * step(corner.x - 0.075, ap.x) * line(ap.y - corner.y, 0.0016);\n    float ly = step(ap.y, corner.y) * step(corner.y - 0.075, ap.y) * line(ap.x - corner.x, 0.0016);\n    hud += uColA1 * (lx + ly) * (0.7 + 0.3 * sin(turn * 2.0));\n\n    // Reticle around the core: three counter-rotating dashed rings and a sweeping arc. Only the\n    // pixels near it pay for the angle and ring maths.\n    vec2 rp = (uv - vec2(uP3, uP4)) * vec2(uAspect, 1.0);\n    float r = length(rp);\n    if (r < 0.40) {\n        float a = atan(rp.y, rp.x) / 6.2831853;\n        float dash1 = step(0.5, fract((a + ph) * 48.0));\n        float dash2 = step(0.35, fract((a - ph * 2.0) * 12.0));\n        float tick = step(0.82, fract(a * 96.0));\n        hud += uColA1 * line(r - 0.30, 0.0016) * dash1 * 0.9;\n        hud += uColA2 * line(r - 0.335, 0.0014) * dash2 * 0.8;\n        hud += uColA2 * line(r - 0.265, 0.004) * tick * 0.5;\n        float sweep = fract(a - ph * 2.0);\n        hud += uHighlight * line(r - 0.28, 0.0035) * smoothstep(0.35, 0.0, sweep) * 0.9;\n        float pip = line(r - 0.365, 0.006) * step(0.96, fract(a * 4.0 + 0.02));\n        hud += uColB1 * pip * (0.6 + 0.4 * sin(turn * 3.0));\n    }\n\n    // Hex lattice that wakes under the focus, on the menu side only: a ripple spreads from where\n    // the d-pad points.\n    if (uv.x < 0.62) {\n        vec2 hp = uv * vec2(uAspect, 1.0) * 9.0;\n        vec2 hc = hexCell(hp);\n        vec2 origin = (vec2(0.28, 0.5) + uFocus * vec2(0.6, 0.9)) * vec2(uAspect, 1.0) * 9.0;\n        float wave = 0.5 + 0.5 * sin(length(hp - origin) * 1.6 - turn * 4.0);\n        float lattice = line(hc.x, 0.05) * (0.08 + 0.55 * wave * wave) * (0.4 + 0.6 * step(0.8, hc.y));\n        hud += uColA2 * lattice * smoothstep(0.62, 0.0, uv.x) * 0.55;\n    }\n\n    // A scan line that sweeps down once per loop.\n    float sy = 1.0 - fract(ph * 2.0);\n    hud += uColA1 * exp(-abs(uv.y - sy) * 70.0) * 0.12;\n\n    col += hud * uP0;\n\n    // CRT-ish finish: faint scanlines, grain, vignette and a darker left edge for the menu.\n    col *= 0.965 + 0.035 * sin(uv.y * 1620.0);\n    col += (hash(uv * vec2(1920.0, 1080.0) + uTime) - 0.5) * 0.035 * uP2;\n    col *= mix(0.62, 1.0, smoothstep(0.0, 0.5, uv.x));\n    col *= smoothstep(1.25, 0.4, length(d * vec2(1.0, 1.15)));\n    col *= smoothstep(0.0, 0.7, uIntro);\n    FRAGCOLOR = vec4(max(col, 0.0), 1.0);\n}\n",
+  "speed": 1.0,
+  "loopSeconds": 8,
+  "size": [
+   1280,
+   720
+  ],
+  "adaptive": true,
+  "colors": [
+   "#FFB020",
+   "#2DE2E6",
+   "#FF3D3D",
+   "#05070B",
+   "#FFFFFF"
+  ],
+  "background": [
+   "#0B1018",
+   "#05070B"
+  ],
+  "params": [
+   0.9,
+   1.0,
+   0.8,
+   0.672,
+   0.548
+  ]
+ },
+ "sources": [
+  {
+   "id": "night",
+   "type": "gradient",
+   "colors": [
+    "#0B1018FF",
+    "#05070BFF"
+   ],
+   "angle": 180
+  },
+  {
+   "id": "apod",
+   "type": "nasa",
+   "queries": [
+    "nebula",
+    "galaxy",
+    "hubble deep field",
+    "aurora from space"
+   ],
+   "intervalSeconds": 3600
+  }
+ ],
+ "focus": {
+  "initial": "menu",
+  "overrides": [
+   {
+    "from": "menu",
+    "dir": "up",
+    "to": "sys"
+   },
+   {
+    "from": "sys",
+    "dir": "down",
+    "to": "menu"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "night",
+    "scrim": 0.0
+   },
+   "widgets": [
+    {
+     "id": "logo",
+     "type": "text",
+     "rect": {
+      "x": 72,
+      "y": 26,
+      "w": 420,
+      "h": 60
+     },
+     "z": 10,
+     "props": {
+      "text": "HELIOS"
+     },
+     "style": {
+      "font": "logo",
+      "color": "amber",
+      "shadow": "amberglow"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "logo-sub",
+     "type": "text",
+     "rect": {
+      "x": 74,
+      "y": 84,
+      "w": 560,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "REMOTIF OS  //  SEASON {year}  //  BUILD {dayOfYear}"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "steel"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "led1",
+     "type": "shape",
+     "rect": {
+      "x": 500,
+      "y": 44,
+      "w": 12,
+      "h": 12
+     },
+     "z": 10,
+     "props": {
+      "kind": "square",
+      "fill": "green"
+     },
+     "motion": {
+      "loop": "pulse"
+     }
+    },
+    {
+     "id": "led2",
+     "type": "shape",
+     "rect": {
+      "x": 522,
+      "y": 44,
+      "w": 12,
+      "h": 12
+     },
+     "z": 10,
+     "props": {
+      "kind": "square",
+      "fill": "amber"
+     },
+     "motion": {
+      "loop": "pulse",
+      "delayMs": 200
+     }
+    },
+    {
+     "id": "led3",
+     "type": "shape",
+     "rect": {
+      "x": 544,
+      "y": 44,
+      "w": 12,
+      "h": 12
+     },
+     "z": 10,
+     "props": {
+      "kind": "square",
+      "fill": "red"
+     },
+     "motion": {
+      "loop": "pulse",
+      "delayMs": 400
+     }
+    },
+    {
+     "id": "top-rule",
+     "type": "divider",
+     "rect": {
+      "x": 72,
+      "y": 118,
+      "w": 1776,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "edge"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700
+     }
+    },
+    {
+     "id": "zones",
+     "type": "worldclock",
+     "rect": {
+      "x": 880,
+      "y": 34,
+      "w": 520,
+      "h": 56
+     },
+     "z": 10,
+     "props": {
+      "zones": [
+       "NYC=America/New_York",
+       "LDN=Europe/London",
+       "TYO=Asia/Tokyo"
+      ],
+      "style": "row",
+      "format": "HH:mm"
+     },
+     "style": {
+      "font": "hud",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "cyan"
+     }
+    },
+    {
+     "id": "sys",
+     "type": "system",
+     "rect": {
+      "x": 1440,
+      "y": 28,
+      "w": 408,
+      "h": 62
+     },
+     "z": 20,
+     "props": {
+      "items": [
+       "search",
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "facts": [],
+      "style": "icon"
+     },
+     "style": {
+      "font": "hud",
+      "color": "text",
+      "accent": "amber",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    },
+    {
+     "id": "quake-tag",
+     "type": "text",
+     "rect": {
+      "x": 640,
+      "y": 130,
+      "w": 160,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "SEISMIC FEED"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "red"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "quakes",
+     "type": "quakes",
+     "rect": {
+      "x": 800,
+      "y": 126,
+      "w": 1048,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "style": "ticker",
+      "minMagnitude": 4.5,
+      "count": 8
+     },
+     "style": {
+      "font": "hud",
+      "color": "text",
+      "muted": "steel",
+      "accent": "red"
+     }
+    },
+    {
+     "id": "profile-panel",
+     "type": "text",
+     "rect": {
+      "x": 72,
+      "y": 150,
+      "w": 520,
+      "h": 222
+     },
+     "z": 4,
+     "props": {
+      "text": ""
+     },
+     "style": {
+      "background": "glass",
+      "border": "amberedge",
+      "borderWidth": 1,
+      "radius": "panel"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700,
+      "delayMs": 0
+     }
+    },
+    {
+     "id": "hello",
+     "type": "text",
+     "rect": {
+      "x": 96,
+      "y": 164,
+      "w": 300,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "OPERATOR"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "amber"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "hello-g",
+     "type": "greeting",
+     "rect": {
+      "x": 96,
+      "y": 186,
+      "w": 300,
+      "h": 26
+     },
+     "z": 10,
+     "style": {
+      "font": "hud",
+      "color": "text"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "time",
+     "type": "clock",
+     "rect": {
+      "x": 88,
+      "y": 208,
+      "w": 340,
+      "h": 92
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital",
+      "showSeconds": true
+     },
+     "style": {
+      "font": "bignum",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "cyan",
+      "shadow": "amberglow"
+     },
+     "motion": {
+      "entrance": "flap",
+      "durationMs": 1100
+     }
+    },
+    {
+     "id": "date",
+     "type": "date",
+     "rect": {
+      "x": 96,
+      "y": 304,
+      "w": 330,
+      "h": 26
+     },
+     "z": 10,
+     "props": {
+      "pattern": "EEE dd MMM yyyy"
+     },
+     "style": {
+      "font": "hud",
+      "color": "steel",
+      "case": "upper"
+     }
+    },
+    {
+     "id": "lv-tag",
+     "type": "text",
+     "rect": {
+      "x": 440,
+      "y": 162,
+      "w": 130,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "LEVEL"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan",
+      "align": "end"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "lv",
+     "type": "text",
+     "rect": {
+      "x": 440,
+      "y": 184,
+      "w": 130,
+      "h": 70
+     },
+     "z": 10,
+     "props": {
+      "text": "{dayOfYear}"
+     },
+     "style": {
+      "font": "bignum",
+      "size": 64,
+      "color": "amber",
+      "align": "end",
+      "shadow": "amberglow"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "ring-a",
+     "type": "shape",
+     "rect": {
+      "x": 436,
+      "y": 176,
+      "w": 96,
+      "h": 96
+     },
+     "z": 9,
+     "props": {
+      "kind": "arc",
+      "fill": "amber"
+     },
+     "motion": {
+      "loop": "spin"
+     }
+    },
+    {
+     "id": "ring-b",
+     "type": "shape",
+     "rect": {
+      "x": 444,
+      "y": 184,
+      "w": 80,
+      "h": 80
+     },
+     "z": 9,
+     "props": {
+      "kind": "arc",
+      "fill": "cyan",
+      "rotation": 90
+     },
+     "motion": {
+      "loop": "spin"
+     }
+    },
+    {
+     "id": "week",
+     "type": "progress",
+     "rect": {
+      "x": 440,
+      "y": 262,
+      "w": 130,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "kind": "week",
+      "style": "dots",
+      "label": ""
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "cyan"
+     }
+    },
+    {
+     "id": "xp",
+     "type": "progress",
+     "rect": {
+      "x": 96,
+      "y": 332,
+      "w": 472,
+      "h": 30
+     },
+     "z": 10,
+     "props": {
+      "kind": "year",
+      "style": "bar",
+      "label": "SEASON XP"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "amber"
+     }
+    },
+    {
+     "id": "menu-tag",
+     "type": "text",
+     "rect": {
+      "x": 72,
+      "y": 392,
+      "w": 300,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "// LOADOUT"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "menu-rule",
+     "type": "divider",
+     "rect": {
+      "x": 72,
+      "y": 420,
+      "w": 520,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "amberedge"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700
+     }
+    },
+    {
+     "id": "menu",
+     "type": "applist",
+     "rect": {
+      "x": 72,
+      "y": 430,
+      "w": 520,
+      "h": 470
+     },
+     "z": 20,
+     "props": {
+      "tileStyle": "row",
+      "columns": 1,
+      "rows": 7,
+      "spacing": 8,
+      "showLabels": true,
+      "exclude": []
+     },
+     "style": {
+      "font": "menu",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "amber"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "vertical"
+    },
+    {
+     "id": "hint",
+     "type": "text",
+     "rect": {
+      "x": 72,
+      "y": 912,
+      "w": 520,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "UP DOWN  SELECT      OK  LAUNCH"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "steel"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "net",
+     "type": "text",
+     "rect": {
+      "x": 72,
+      "y": 944,
+      "w": 520,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "NET ONLINE  //  TV LINK STABLE  //  {place}"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "sun",
+     "type": "sun",
+     "rect": {
+      "x": 72,
+      "y": 980,
+      "w": 520,
+      "h": 28
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "format": "24h"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "steel",
+      "muted": "steel",
+      "accent": "amber"
+     }
+    },
+    {
+     "id": "tri1",
+     "type": "shape",
+     "rect": {
+      "x": 1760,
+      "y": 640,
+      "w": 22,
+      "h": 20
+     },
+     "z": 10,
+     "props": {
+      "kind": "triangle",
+      "fill": "amber"
+     },
+     "motion": {
+      "loop": "float"
+     }
+    },
+    {
+     "id": "tri2",
+     "type": "shape",
+     "rect": {
+      "x": 1800,
+      "y": 690,
+      "w": 14,
+      "h": 12
+     },
+     "z": 10,
+     "props": {
+      "kind": "triangle",
+      "fill": "cyan"
+     },
+     "motion": {
+      "loop": "float",
+      "delayMs": 300
+     }
+    },
+    {
+     "id": "sq1",
+     "type": "shape",
+     "rect": {
+      "x": 640,
+      "y": 640,
+      "w": 10,
+      "h": 10
+     },
+     "z": 10,
+     "props": {
+      "kind": "square",
+      "fill": "cyan"
+     },
+     "motion": {
+      "loop": "pulse"
+     }
+    },
+    {
+     "id": "ring-hero",
+     "type": "shape",
+     "rect": {
+      "x": 1556,
+      "y": 190,
+      "w": 70,
+      "h": 70
+     },
+     "z": 9,
+     "props": {
+      "kind": "arc",
+      "fill": "red",
+      "rotation": 200
+     },
+     "motion": {
+      "loop": "spin"
+     }
+    },
+    {
+     "id": "brief-panel",
+     "type": "text",
+     "rect": {
+      "x": 1568,
+      "y": 170,
+      "w": 282,
+      "h": 190
+     },
+     "z": 4,
+     "props": {
+      "text": ""
+     },
+     "style": {
+      "background": "glass",
+      "border": "amberedge",
+      "borderWidth": 1,
+      "radius": "panel"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700,
+      "delayMs": 200
+     }
+    },
+    {
+     "id": "brief-tag",
+     "type": "text",
+     "rect": {
+      "x": 1584,
+      "y": 180,
+      "w": 180,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "// BRIEFING"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "amber"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "brief",
+     "type": "image",
+     "rect": {
+      "x": 1584,
+      "y": 208,
+      "w": 250,
+      "h": 112
+     },
+     "z": 10,
+     "props": {
+      "src": "apod",
+      "fit": "cover",
+      "duotone": [
+       "#05070B",
+       "#FFB020"
+      ]
+     },
+     "style": {
+      "radius": 4
+     },
+     "motion": {
+      "entrance": "blur",
+      "durationMs": 1200
+     }
+    },
+    {
+     "id": "brief-cap",
+     "type": "caption",
+     "rect": {
+      "x": 1584,
+      "y": 326,
+      "w": 250,
+      "h": 28
+     },
+     "z": 10,
+     "props": {
+      "source": "apod",
+      "showCredit": false
+     },
+     "style": {
+      "font": "hudsm",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel"
+     }
+    },
+    {
+     "id": "call1",
+     "type": "text",
+     "rect": {
+      "x": 880,
+      "y": 176,
+      "w": 420,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "CORE STABILITY  98.7%"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "amber"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "call1-l",
+     "type": "divider",
+     "rect": {
+      "x": 880,
+      "y": 204,
+      "w": 260,
+      "h": 1
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 1
+     },
+     "style": {
+      "color": "amberedge"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700
+     }
+    },
+    {
+     "id": "call2",
+     "type": "text",
+     "rect": {
+      "x": 880,
+      "y": 214,
+      "w": 420,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "RING VELOCITY  x3"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "day",
+     "type": "progress",
+     "rect": {
+      "x": 880,
+      "y": 246,
+      "w": 300,
+      "h": 30
+     },
+     "z": 10,
+     "props": {
+      "kind": "day",
+      "style": "bar",
+      "label": "DAY CYCLE"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "cyan"
+     }
+    },
+    {
+     "id": "chron-panel",
+     "type": "text",
+     "rect": {
+      "x": 1392,
+      "y": 590,
+      "w": 458,
+      "h": 190
+     },
+     "z": 4,
+     "props": {
+      "text": ""
+     },
+     "style": {
+      "background": "glass",
+      "border": "edge",
+      "borderWidth": 1,
+      "radius": "panel"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700,
+      "delayMs": 0
+     }
+    },
+    {
+     "id": "chron-tag",
+     "type": "text",
+     "rect": {
+      "x": 1408,
+      "y": 598,
+      "w": 300,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "// CHRONICLE"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "chron",
+     "type": "onthisday",
+     "rect": {
+      "x": 1408,
+      "y": 626,
+      "w": 426,
+      "h": 146
+     },
+     "z": 10,
+     "props": {
+      "count": 3,
+      "rotateSeconds": 12,
+      "showYear": true,
+      "style": "lead"
+     },
+     "style": {
+      "font": "data",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "amber"
+     }
+    },
+    {
+     "id": "iss-panel",
+     "type": "text",
+     "rect": {
+      "x": 640,
+      "y": 800,
+      "w": 360,
+      "h": 236
+     },
+     "z": 4,
+     "props": {
+      "text": ""
+     },
+     "style": {
+      "background": "glass",
+      "border": "edge",
+      "borderWidth": 1,
+      "radius": "panel"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700,
+      "delayMs": 300
+     }
+    },
+    {
+     "id": "iss-tag",
+     "type": "text",
+     "rect": {
+      "x": 656,
+      "y": 808,
+      "w": 300,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "// ORBITAL TRACK"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "iss",
+     "type": "iss",
+     "rect": {
+      "x": 652,
+      "y": 834,
+      "w": 336,
+      "h": 194
+     },
+     "z": 10,
+     "props": {
+      "style": "map",
+      "trail": 90
+     },
+     "style": {
+      "font": "hudsm",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "amber"
+     }
+    },
+    {
+     "id": "wx-panel",
+     "type": "text",
+     "rect": {
+      "x": 1016,
+      "y": 800,
+      "w": 360,
+      "h": 236
+     },
+     "z": 4,
+     "props": {
+      "text": ""
+     },
+     "style": {
+      "background": "glass",
+      "border": "edge",
+      "borderWidth": 1,
+      "radius": "panel"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700,
+      "delayMs": 400
+     }
+    },
+    {
+     "id": "wx-tag",
+     "type": "text",
+     "rect": {
+      "x": 1032,
+      "y": 808,
+      "w": 300,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "// ATMOSPHERICS"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "wx",
+     "type": "weather",
+     "rect": {
+      "x": 1028,
+      "y": 832,
+      "w": 336,
+      "h": 80
+     },
+     "z": 10,
+     "props": {
+      "style": "compact",
+      "showHighLow": true,
+      "showPlace": true,
+      "icons": "meteocons-fill"
+     },
+     "style": {
+      "font": "data",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "amber"
+     }
+    },
+    {
+     "id": "fc",
+     "type": "forecast",
+     "rect": {
+      "x": 1028,
+      "y": 914,
+      "w": 336,
+      "h": 120
+     },
+     "z": 10,
+     "props": {
+      "days": 4,
+      "style": "columns",
+      "icons": "meteocons-fill"
+     },
+     "style": {
+      "font": "hud",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "cyan"
+     }
+    },
+    {
+     "id": "intel-panel",
+     "type": "text",
+     "rect": {
+      "x": 1392,
+      "y": 800,
+      "w": 458,
+      "h": 236
+     },
+     "z": 4,
+     "props": {
+      "text": ""
+     },
+     "style": {
+      "background": "glass",
+      "border": "edge",
+      "borderWidth": 1,
+      "radius": "panel"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700,
+      "delayMs": 500
+     }
+    },
+    {
+     "id": "intel-tag",
+     "type": "text",
+     "rect": {
+      "x": 1408,
+      "y": 808,
+      "w": 300,
+      "h": 24
+     },
+     "z": 10,
+     "props": {
+      "text": "// INTEL FEED"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "cyan"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "intel",
+     "type": "headlines",
+     "rect": {
+      "x": 1408,
+      "y": 836,
+      "w": 430,
+      "h": 194
+     },
+     "z": 10,
+     "props": {
+      "source": "hackernews",
+      "style": "list",
+      "count": 5,
+      "rotateSeconds": 14
+     },
+     "style": {
+      "font": "hud",
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "amber"
+     }
+    },
+    {
+     "id": "moon",
+     "type": "moon",
+     "rect": {
+      "x": 640,
+      "y": 748,
+      "w": 360,
+      "h": 32
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "showName": true,
+      "showIllumination": true
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "steel",
+      "muted": "steel",
+      "accent": "cyan"
+     }
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "night"
+   },
+   "widgets": [
+    {
+     "id": "ss-time",
+     "type": "clock",
+     "rect": {
+      "x": 96,
+      "y": 700,
+      "w": 900,
+      "h": 260
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital",
+      "showSeconds": true
+     },
+     "style": {
+      "font": "bignum",
+      "size": 240,
+      "font2": "hudsm",
+      "color": "text",
+      "muted": "steel",
+      "accent": "cyan",
+      "shadow": "amberglow"
+     }
+    },
+    {
+     "id": "ss-logo",
+     "type": "text",
+     "rect": {
+      "x": 100,
+      "y": 664,
+      "w": 400,
+      "h": 36
+     },
+     "z": 10,
+     "props": {
+      "text": "HELIOS  //  STANDBY"
+     },
+     "style": {
+      "font": "hudsm",
+      "color": "amber"
+     }
+    }
+   ]
+  }
+ }
+}

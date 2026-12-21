@@ -1,0 +1,28 @@
+# Offline sound authoring
+
+`author.py` is a local authoring worker embedded into the desktop app. It does not install packages, download models, contact a service, stage files on a TV or change a design. Native file import is a separate user-file-picker action; no arbitrary-path import tool is exposed to an agent.
+
+Inputs (one JSON object on stdin):
+
+- `{ "engine": "remotif", "recipe": { "wave": "noise", "ms": 1400, "bright": 0.1 } }`: validates and returns a recipe for the current launcher synth. See `remotif-thunder.json` for a complete thunder approximation.
+- `{ "engine": "earshot", "sound": "thunder", "duration_ms": 1644, "seed": 94 }`: creates a short procedural rumble in the native staging directory. Aliases `focus`, `select`, `open` use shipped bank cues; a shipped `category/member` forge-bank id is also accepted. Fit/sample entries are excluded. Requested durations are bounded (thunder 160–2800 ms; other bank cues 40–2800 ms); output is rejected above 3 seconds.
+
+Outputs are either inert recipe metadata or a content-addressed PCM16 mono 44.1 kHz WAV under 512 KiB plus its settings, seed, hash and measured authoring latency. Rendering uses gain-only matching to −28 LUFS-M max when possible, with at least 3 dB sample headroom. This does not establish perceptual quality or equal perceived loudness. No semantic model evaluates whether a cue matches the requested words.
+
+Earshot is optional. The native Configure Earshot file picker stores a selected interpreter in application settings; MCP cannot write this executable path. For controlled launches/tests, `REMOTIF_EARSHOT_PYTHON` overrides that selection. Both select: an absolute path to a Python executable in a separately installed Earshot 0.4.0 procedural environment. There is no temporary-directory default, auto-installer or model fallback. The app embeds this worker source, so it does not depend on a checkout-relative runtime script. The tested official source commit is `591fa3e028032e6dce56620a20e932e35667e8d8`. Runtime checks verify package version 0.4.0; they do not independently attest a Git commit. Use the approved pinned installation rather than an arbitrary same-version fork. Required DSP imports are NumPy, SciPy, SoXR; the bank's normal packaging also uses SoundFile. Model imports are blocked and network connections are refused by a Python audit hook. The installed package's full declared dependencies include model libraries; those are intentionally unnecessary for this procedural entry point.
+
+For a separately approved installation, install only the procedural dependencies and install the pinned official Earshot source with `--no-deps`; do not run an unqualified full dependency install. This repo does not automatically provision an environment. Preserve the official MIT notice with redistributed Earshot code/substantial portions. No Earshot code or recordings are vendored here.
+
+Command-line use: run the configured Python with this script and `--staging-dir <the native staging directory>`, with the JSON object on stdin. The directory is supplied by the app, never by a model request. Unit checks: run `python -m unittest discover -s tools/sound-authoring -v` in that procedural environment.
+
+## Binding contract
+
+`/sounds/widgets/<widget-id>/<event>` overrides `/sounds/events/<event>`, then the default set. Widget ids are opaque JSON keys; escape `~` as `~0` and `/` as `~1` if building a JSON pointer. An explicit `"none"` or JSON null silences the action; removing the override inherits. Supported runtime actions remain focus, select, open, close, launch and global panel toggle. The Designer exposes the five actions that have widget context.
+
+A card with an explicit open binding suppresses the implicit global select sound when its card slot opens; an explicit widget select opts into both cues. Inner controls that do not open the card retain their select cue. Existing mute, volume and focus-throttle policies stay in the launcher. Preview ignores the UI-sounds enable switch as before, while TV volume/mute determine audibility.
+
+The first widget binding in a previously soundless document uses `sounds.set: "inherit"`. This new policy preserves the earlier implicit behavior for unbound events: silent in design mode, built-in defaults when the TV's UI sounds option is On, silent with TV Off. Existing `default` and `none` sets retain their meanings. Existing sound-enabled designs retain all global recipes and flags.
+
+Assignments stay in the Editor draft, use its exact Undo/Redo, and follow existing design preview/apply/live Undo. Imports use a native user-selected file, validate format/size/duration, reject nonfinite float WAV data and inconsistent/truncated WAV chunks, and copy under a content hash without replacing a different local asset. Compressed imports require ffprobe and one mono/stereo audio stream at 8–48 kHz. The explicit Preview on TV action uploads a locally available asset to the selected device while holding the existing mutation/identity guard, then auditions it; it does not apply the draft. Imported media remains available locally after Undo, while the binding is reverted.
+
+MCP registration and native review are implemented: generate_sound is inert; preview_sound needs native Play once; preview_sound_assignment uses design preview/apply/Undo. Per-widget media discovery rejects missing uploads, apply rechecks assets, and scoped capabilities require launcher 19+. Upload using explicit native Preview or stage_media before Apply. The source has focused protocol/engine checks; no desktop deployment, APK install or actual TV audition has been performed for this change.

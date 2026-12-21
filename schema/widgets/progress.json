@@ -1,0 +1,40 @@
+{
+  "type": "progress",
+  "title": "Progress",
+  "minSize": {
+    "w": 120,
+    "h": 24
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "kind",
+      "kind": "enum",
+      "values": [
+        "day",
+        "week",
+        "month",
+        "year"
+      ],
+      "default": "day"
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "ring",
+        "bar",
+        "dots",
+        "percent"
+      ],
+      "default": "bar"
+    },
+    {
+      "name": "label",
+      "kind": "str",
+      "default": ""
+    }
+  ]
+}

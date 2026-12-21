@@ -1,0 +1,23 @@
+{
+  "type": "caption",
+  "title": "Image caption",
+  "minSize": {
+    "w": 240,
+    "h": 40
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "source",
+      "kind": "str",
+      "default": ""
+    },
+    {
+      "name": "showCredit",
+      "kind": "bool",
+      "default": true
+    }
+  ]
+}

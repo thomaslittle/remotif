@@ -1,0 +1,13 @@
+[package]
+name = "tvadb"
+version = "0.1.0"
+edition = "2024"
+description = "Remotif device connection, apply, and restore"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# Document order is meaningful (canvas vars are evaluated in order), so maps keep it.
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[build-dependencies]
+serde_json = "1"

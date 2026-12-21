@@ -1,0 +1,66 @@
+{
+  "name": "tie",
+  "device": {
+    "width": 1920,
+    "height": 1080
+  },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": {
+      "home": {
+        "widgets": [
+          {
+            "id": "p",
+            "type": "text",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "q",
+            "type": "text",
+            "rect": {
+              "x": 1320,
+              "y": 0,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "r",
+            "type": "text",
+            "rect": {
+              "x": 660,
+              "y": 500,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          }
+        ]
+      }
+    }
+  },
+  "expected": [
+    {
+      "from": "r",
+      "dir": "up",
+      "to": "p"
+    },
+    {
+      "from": "r",
+      "dir": "left",
+      "to": "p"
+    },
+    {
+      "from": "r",
+      "dir": "down",
+      "to": null
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "type": "radar",
+  "title": "Weather radar",
+  "group": "Live data",
+  "minSize": {
+    "w": 240,
+    "h": 160
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "mode",
+      "kind": "enum",
+      "values": [
+        "reflectivity",
+        "velocity"
+      ],
+      "default": "reflectivity",
+      "description": "reflectivity = LibreWXR observed radar raster tiles rendered by MapLibre Native (dBZ). velocity = measured IEM single-station NEXRAD N0S storm-relative radial velocity, a separate measured path; optical-flow motion is never labelled velocity. Detail Up/Down switches product, Left/Right scrubs observed frames, OK pauses/plays. Uses the TV weather location; there is no per-widget latitude/longitude prop. Timestamps are observation times, never fetch times; a latest observation older than 20 minutes is labelled STALE. Lightning is approximate GOES GLM optical centroids from about the past five minutes. NWS active alerts are for the TV location. Requires launcher 23+, network access and native review. Attribution: LibreWXR (CC BY 4.0; Italy DPC data CC BY-SA 4.0), MapLibre/OpenFreeMap/OpenMapTiles/OpenStreetMap and NOAA GLM."
+    },
+    {
+      "name": "overlays",
+      "kind": "strList",
+      "values": [
+        "cells",
+        "lightning",
+        "alerts"
+      ],
+      "default": [
+        "cells",
+        "lightning"
+      ],
+      "description": "Independent reflectivity overlays in draw order: cells = detected storm cells with motion arrows derived from optical flow (not Doppler radar), lightning = approximate GOES GLM optical flash centroids from about the past five minutes, alerts = active NWS alert areas. Empty hides all overlays. Velocity uses its measured IEM N0S layer and ignores these overlays."
+    },
+    {
+      "name": "basemap",
+      "kind": "enum",
+      "values": [
+        "dark",
+        "positron"
+      ],
+      "default": "dark",
+      "description": "MapLibre Native basemap style: dark = dark cartography, positron = light cartography. Both use OpenFreeMap vector tiles; required attribution is shown on the card and in detail."
+    },
+    {
+      "name": "timelineSeconds",
+      "kind": "int",
+      "min": 1,
+      "max": 3,
+      "default": 1,
+      "description": "Playback speed in detail: 1, 2 or 3 seconds per observed frame. 1 advances fastest, 3 slowest. The compact card rests on the newest observation."
+    },
+    {
+      "name": "fullBleed",
+      "kind": "bool",
+      "default": false,
+      "description": "Compact card only: draw the map across the full card beneath overlay text, clipped by the authored card path. No reserved header or footer strip; attribution and observation time remain as overlays."
+    },
+    {
+      "name": "showHeader",
+      "kind": "bool",
+      "default": true,
+      "description": "Compact card only: show the built-in RADAR/time header when not full-bleed. Hide it when the design carries its own label."
+    },
+    {
+      "name": "showLegend",
+      "kind": "bool",
+      "default": true,
+      "description": "Compact card only: show the dBZ legend overlay. Attribution and freshness timestamp remain in every mode."
+    }
+  ]
+}

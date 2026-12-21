@@ -1,0 +1,12 @@
+{
+  "type": "usage",
+  "title": "Usage",
+  "minSize": { "w": 480, "h": 200 },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    { "name": "providers", "kind": "strList", "default": ["anthropic", "openai"] },
+    { "name": "showCosts", "kind": "bool", "default": true }
+  ]
+}

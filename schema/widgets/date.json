@@ -1,0 +1,18 @@
+{
+  "type": "date",
+  "title": "Date",
+  "minSize": {
+    "w": 200,
+    "h": 40
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "pattern",
+      "kind": "str",
+      "default": "EEEE d MMMM"
+    }
+  ]
+}

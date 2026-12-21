@@ -1,0 +1,35 @@
+Remotif portable preview for Windows x64
+
+Extract the entire ZIP to a local folder, then open Remotif.exe. Keep tvctl.exe,
+platform-tools and the launcher APK beside it. No Android SDK, Rust, Java or
+developer checkout is required on the receiving computer.
+
+This is an unsigned preview. Windows may display an unknown-publisher warning.
+The default launcher APK uses development/debug signing. Do not replace an
+existing Home installation until its signing compatibility and recovery have
+been checked. Production signing keys are not included or generated.
+
+Connect the TV and PC to the same trusted network. On Google TV, open Settings >
+System > About and press Android TV OS build seven times. Open Developer options
+and enable debugging. Choose your TV in Remotif and approve this PC on the TV.
+Save the first backup before changing Home. Try Live view and the remote first.
+If discovery fails, use Look for my TV and follow the pairing instructions.
+
+Keep remotifd.exe and web/dist with the app for the optional phone bridge.
+Motif needs a separately configured model connection. Community sharing
+requires sign-in. No accounts, credentials or AI models are bundled.
+Live video additionally needs
+the pinned scrcpy 3.3.4 server and an appropriate FFmpeg build. Their absence
+leaves screenshot preview available.
+
+Updates are manual: close Remotif, extract a complete newer package to a new
+folder, and launch its Remotif.exe. Keep matching app and CLI files together.
+Saved data and Undo records live under %APPDATA%\Remotif and are not removed by
+deleting the portable folder. There is no automatic updater or installer.
+
+PACKAGE.json identifies the package inputs; SHA256.json lists relative file
+paths and hashes. The adjacent ZIP.sha256 covers the archive. Checksums detect
+changes but do not establish publisher identity. Review the licenses directory
+and any dependencyNoticesNeedingReview before public distribution.
+
+No real-TV behavior is established by generating this package.

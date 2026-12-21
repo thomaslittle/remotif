@@ -1,0 +1,2046 @@
+/*
+ * Remotif phone/web app — 2026-10-24 surfaces layer.
+ *
+ * Loaded after styles.css. It owns: the responsive shell (sidebar at ≥1024px), the shared state
+ * language (state chips, notices), sentence-case labels, and the redesigned Home, Designs,
+ * design editor and Connect compositions. Values come from design/tokens.css only.
+ */
+
+/* Type and labels ---------------------------------------------------------- */
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+.section-head {
+  align-items: center;
+  margin: 28px 2px 12px;
+}
+
+.section-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.tab-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chrome-title strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.screen-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6.4vw, 34px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.screen-head {
+  margin: 4px 0 20px;
+}
+
+.screen-head > .screen-title {
+  display: none;
+}
+
+.screen-head .sub,
+.home-intro .sub {
+  max-width: 62ch;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--amber);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--amber) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* State language ----------------------------------------------------------- */
+
+.state-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.state-chip i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.state-chip.is-tv {
+  border-color: color-mix(in srgb, var(--sage) 40%, transparent);
+  color: var(--ink);
+}
+
+.state-chip.is-tv i {
+  background: var(--sage);
+}
+
+.state-chip.is-saved i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink-muted);
+}
+
+.state-chip.is-draft,
+.state-chip.is-tvdraft {
+  border-color: color-mix(in srgb, var(--amber) 45%, transparent);
+  color: var(--amber);
+}
+
+.state-chip.is-draft i {
+  background: var(--amber);
+}
+
+.state-chip.is-tvdraft i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--amber);
+}
+
+.state-chip.is-demo {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--amber) 55%, transparent);
+  color: var(--ink-soft);
+}
+
+.state-chip.is-demo i {
+  background: var(--amber);
+}
+
+.state-chip.is-warn {
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  color: var(--danger);
+}
+
+.state-chip.is-warn i {
+  background: var(--danger);
+}
+
+.chip-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notice {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.notice > svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice.is-warn {
+  border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+  background: color-mix(in srgb, var(--amber) 7%, var(--surface));
+}
+
+.notice.is-warn > svg {
+  color: var(--amber);
+}
+
+.skeleton-block {
+  display: block;
+  min-height: 150px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2));
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+.skeleton-block.is-tall {
+  min-height: 340px;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Chrome ------------------------------------------------------------------- */
+
+.chrome-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.chrome-status {
+  min-height: 32px;
+  letter-spacing: 0;
+}
+
+.chrome-status span {
+  max-width: 60px;
+}
+
+.chrome-status.is-on i {
+  background: var(--sage);
+}
+
+.chrome-status.is-off i {
+  background: var(--danger);
+}
+
+.chrome-status.is-demo {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--amber) 55%, transparent);
+}
+
+.chrome-status.is-demo i {
+  background: var(--amber);
+}
+
+.app-ambient {
+  display: none;
+}
+
+.sidebar {
+  display: none;
+}
+
+/* Desktop shell ------------------------------------------------------------ */
+
+@media (min-width: 1024px) {
+  .app {
+    grid-template-columns: 252px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* The sidebar carries navigation, the TV state, Remote and Motif on desktop. */
+  .app-chrome {
+    display: none;
+  }
+
+  .app-main {
+    grid-row: 1;
+    padding-top: 24px;
+  }
+
+  .sidebar {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    padding: 20px 14px 16px;
+    border-right: 1px solid var(--line);
+    background: var(--bg-deep);
+    overflow-y: auto;
+  }
+
+  .app-chrome,
+  .app-main {
+    grid-column: 2;
+  }
+
+  .tabbar {
+    display: none;
+  }
+
+  .app-chrome {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+
+  .app-chrome-inner {
+    max-width: none;
+    height: 60px;
+    padding: 0 28px;
+  }
+
+  .chrome-brand,
+  .chrome-more,
+  .chrome-status {
+    display: none;
+  }
+
+  .app-chrome .chrome-title {
+    display: none;
+  }
+
+  .app-main {
+    max-width: none;
+  }
+
+  .screen {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 8px 40px 56px;
+  }
+
+  .screen.is-wide {
+    max-width: 1240px;
+  }
+
+  .screen-head > .screen-title {
+    display: block;
+  }
+
+  .screen-title {
+    font-size: 36px;
+  }
+
+  .screen-motif {
+    max-width: 860px;
+  }
+
+  .toasts {
+    bottom: 28px;
+  }
+}
+
+.sidebar-brand {
+  padding: 0 8px 4px;
+}
+
+.side-tv {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.side-tv:hover {
+  border-color: var(--line-strong);
+}
+
+.side-tv-name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-tv-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.side-tv-state i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.side-tv.is-on .side-tv-state i {
+  background: var(--sage);
+}
+
+.side-tv.is-demo {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--amber) 55%, transparent);
+}
+
+.side-tv.is-demo .side-tv-state i {
+  background: var(--amber);
+}
+
+.side-nav {
+  display: grid;
+  gap: 2px;
+}
+
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.side-item:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.side-item.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.side-item.is-active svg {
+  color: var(--amber);
+}
+
+.side-group {
+  margin: 16px 12px 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.side-note {
+  margin: 10px 12px 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.side-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* Home --------------------------------------------------------------------- */
+
+.home-intro {
+  margin: 6px 0 18px;
+}
+
+.state-line {
+  margin: 0 0 10px;
+}
+
+.home-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.home-main,
+.home-side {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.home-grid .preview-shell {
+  margin: 0;
+}
+
+.home-grid .undo-banner {
+  margin-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    gap: 22px;
+  }
+}
+
+.shortcut-list {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.shortcut {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+}
+
+.shortcut:last-child {
+  border-bottom: 0;
+}
+
+.shortcut:hover {
+  background: var(--surface-2);
+}
+
+.shortcut > svg:first-child {
+  color: var(--amber);
+}
+
+.shortcut > svg:last-child {
+  color: var(--ink-muted);
+}
+
+.shortcut strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shortcut em {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.no-tv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Current design card (Home and Designs) ------------------------------------ */
+
+.tv-design-card {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.tv-design-card.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.tv-design-thumb {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.tv-live-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.tv-design-live,
+.tv-design-live > .tv-live-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.tv-live-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.tv-live-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.tv-live-media canvas,
+.tv-live-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tv-live-caption {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 7px 2px 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tv-live-caption i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.tv-live-waiting,
+.tv-live-error,
+.tv-design-nocapture {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.tv-live-error button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tv-design-copy {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tv-design-copy h2 {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.tv-design-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.tv-design-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tv-design-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1023px) {
+  .tv-design-card,
+  .tv-design-card.is-stacked {
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+
+  .tv-design-copy h2 {
+    font-size: 19px;
+  }
+}
+
+/* Miniatures ---------------------------------------------------------------- */
+
+.layout-preview,
+.design-mini {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  container-type: inline-size;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.layout-preview-image {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 2.2cqw;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, currentColor 7%, transparent) 0 1.2cqw,
+    transparent 1.2cqw 2.4cqw
+  );
+}
+
+/* A small, quiet badge instead of sentence text over the widgets. The design
+   miniature is honest about the TV-only image without crowding the layout. */
+.layout-preview-image em {
+  max-width: 60%;
+  padding: 0.5cqw 1.1cqw;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #000 42%, transparent);
+  font-family: var(--font-ui);
+  font-size: max(8px, 1.9cqw);
+  font-style: normal;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.layout-preview-scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.layout-preview-label {
+  position: absolute;
+  right: 2cqw;
+  bottom: 2cqw;
+  font-size: max(9px, 2cqw);
+  opacity: 0.7;
+}
+
+.lp-widget {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  line-height: 1.05;
+  white-space: pre-line;
+}
+
+.lp-widget.is-dock,
+.lp-widget.is-applist {
+  align-items: stretch;
+}
+
+.lp-widget.is-selected {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.lp-divider {
+  display: block;
+  width: 100%;
+  height: max(1px, 0.12cqw);
+}
+
+.lp-progress {
+  display: block;
+  width: 100%;
+  height: 0.5cqw;
+  border-radius: 99px;
+}
+
+.lp-progress span {
+  display: block;
+  width: 58%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.lp-image {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed currentColor;
+  font-size: max(8px, 1.6cqw);
+  opacity: 0.6;
+}
+
+.lp-tiles {
+  display: grid;
+  gap: 0.8cqw;
+  width: 100%;
+  height: 100%;
+  grid-auto-rows: 1fr;
+}
+
+.lp-tile {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  padding: 0.5cqw;
+  border: 1px solid;
+  border-radius: 0.8cqw;
+}
+
+.lp-tile em {
+  overflow: hidden;
+  font-size: max(6px, 1.1cqw);
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.design-mini {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  /* Percent padding: cqw on a container itself resolves against the viewport. */
+  padding: 6% 7%;
+}
+
+.design-mini-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 4cqw;
+  font-size: max(8px, 4.6cqw);
+  letter-spacing: 0.04em;
+}
+
+.design-mini-top span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.design-mini-time {
+  align-self: end;
+  font-size: 19cqw;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.design-mini-rule {
+  width: 16cqw;
+  height: max(1px, 0.8cqw);
+  margin: 4cqw 0 5cqw;
+  border-radius: 9px;
+}
+
+.design-mini-dock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.4cqw;
+}
+
+.design-mini-dock span {
+  height: 7cqw;
+  border-radius: 1.6cqw;
+}
+
+.design-mini.is-empty,
+.design-mini.is-classic {
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.design-mini.is-classic {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+/* Designs ------------------------------------------------------------------- */
+
+.journey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.journey li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.journey span {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.designs-layout {
+  display: grid;
+  gap: 8px;
+}
+
+.designs-aside,
+.designs-main {
+  min-width: 0;
+}
+
+.designs-main > section:first-child .section-head {
+  margin-top: 22px;
+}
+
+@media (min-width: 1024px) {
+  .designs-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 32px;
+  }
+
+  .designs-aside {
+    position: sticky;
+    top: 8px;
+    order: 2;
+  }
+
+  .designs-main > section:first-child .section-head {
+    margin-top: 0;
+  }
+}
+
+.aside-meta {
+  margin: 12px 4px 0;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+
+.design-grid.is-templates {
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr));
+}
+
+.design-tile {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: inherit;
+  text-align: left;
+}
+
+.design-tile-main {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 8px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+button.design-tile {
+  padding: 8px 8px 12px;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+button.design-tile:hover,
+.design-tile:hover {
+  border-color: var(--line-strong);
+}
+
+button.design-tile:active {
+  transform: scale(0.99);
+}
+
+.design-tile.is-active {
+  border-color: color-mix(in srgb, var(--sage) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sage) 35%, transparent);
+}
+
+.design-tile .layout-preview,
+.design-tile .design-mini {
+  border-radius: 11px;
+}
+
+.design-tile-meta {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 0 4px;
+  min-width: 0;
+}
+
+.design-tile-meta strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.design-tile-meta em {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.design-tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 8px 10px;
+}
+
+.tile-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tile-action:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.tile-action.is-danger {
+  color: var(--danger);
+}
+
+.design-tile.is-new {
+  align-content: space-between;
+  gap: 14px;
+  min-height: 180px;
+  padding: 16px;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+.design-tile.is-new p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.design-tile.is-new strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.design-tile.is-new .design-tile-actions {
+  padding: 0;
+  gap: 8px;
+}
+
+.sheet-figure {
+  margin: 0 0 14px;
+}
+
+.sheet-figure figcaption {
+  margin-top: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+/* Design editor ------------------------------------------------------------- */
+
+.screen-editor {
+  padding-bottom: 0;
+}
+
+.editor-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.editor-stage {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.editor-titlebar .screen-title {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.editor-canvas {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface-2);
+}
+
+.editor-canvas .layout-preview {
+  border-radius: 10px;
+}
+
+.editor-canvas figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 4px 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.editor-inspector {
+  min-width: 0;
+}
+
+.editor-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  display: flex;
+  gap: 4px;
+  margin: 0 -16px 12px;
+  padding: 6px 16px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.editor-tabs [data-slot='tabs-trigger'] {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.editor-tabs [data-slot='tabs-trigger'][data-state='active'] {
+  border-bottom-color: var(--amber);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.editor-tabs [data-slot='tabs-trigger']:active {
+  opacity: 0.75;
+}
+
+/* Keyboard focus stays obvious without the boxed inset look: a thick
+   underline instead of a ring around the label. */
+.editor-tabs [data-slot='tabs-trigger']:focus-visible {
+  outline: none;
+  border-bottom-width: 3px;
+  border-bottom-color: var(--ink);
+}
+
+/* Widget order and visibility controls: separate, icon-led targets. */
+.editor-widget-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.editor-icon-action:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.editor-icon-action:disabled {
+  opacity: 0.35;
+}
+
+.editor-icon-action.is-danger {
+  color: var(--danger);
+}
+
+.editor-icon-action .is-up {
+  display: inline-flex;
+  transform: rotate(-90deg);
+}
+
+.editor-icon-action .is-down {
+  display: inline-flex;
+  transform: rotate(90deg);
+}
+
+.editor-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editor-range input[type='range'] {
+  flex: 1;
+  min-height: 32px;
+  accent-color: var(--amber);
+}
+
+.editor-range output {
+  min-width: 42px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.editor-pane {
+  display: grid;
+  gap: 12px;
+}
+
+/* Keep the last control clear of the sticky Save/Preview bar. */
+.screen-editor {
+  padding-bottom: calc(84px + var(--safe-b));
+}
+
+.editor-span-2 {
+  grid-column: 1 / -1;
+}
+
+.editor-pane .editor-card {
+  margin: 0;
+}
+
+.editor-pane .editor-advanced {
+  margin: 0;
+}
+
+.editor-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px -16px 0;
+  padding: 9px 16px calc(9px + var(--safe-b));
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.editor-bar-status {
+  flex: 1 1 220px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.editor-bar-actions {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .editor-bar-actions > * {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editor-layout {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: 28px;
+  }
+
+  .editor-stage {
+    position: sticky;
+    top: 8px;
+  }
+
+  .editor-tabs {
+    margin: 0 0 12px;
+    padding: 0;
+  }
+
+  .editor-bar {
+    margin: 24px -40px 0;
+    padding: 14px 40px;
+  }
+}
+
+/* Connect ------------------------------------------------------------------- */
+
+.connect {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.connect-intro {
+  display: grid;
+  gap: 14px;
+}
+
+.connect-intro h1 {
+  margin-top: 18px;
+  font-size: clamp(34px, 9vw, 52px);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.connect-intro .lede {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.connect-paths {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.connect-paths > div {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.connect-paths > div.is-current {
+  border-color: color-mix(in srgb, var(--amber) 45%, transparent);
+  background: color-mix(in srgb, var(--amber) 6%, transparent);
+}
+
+.connect-paths strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.connect-paths strong svg {
+  color: var(--amber);
+}
+
+.connect-paths p {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.connect-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.connect-panel .connect-mode,
+.connect-panel .connect-form {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .connect {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    column-gap: 64px;
+    align-items: center;
+    max-width: 1080px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 48px 48px 32px;
+  }
+
+  .connect-panel {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .connect-foot {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Phones: brand, promise, then the form; the two-path explanation follows it. */
+  .connect-intro {
+    display: contents;
+  }
+
+  .connect-intro h1 {
+    margin-top: 8px;
+  }
+
+  .connect-panel {
+    order: 1;
+  }
+
+  .connect-paths {
+    order: 2;
+  }
+
+  .connect-foot {
+    order: 3;
+  }
+}
+
+.editor-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.editor-font strong {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+.preview-eyebrow,
+.live-pill {
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+.side-actions {
+  display: grid;
+  gap: 2px;
+}
+
+@media (min-width: 900px) {
+  .connect {
+    align-content: center;
+  }
+}
+
+/* Sentence-case labels everywhere --------------------------------------------
+ * The earlier screens used letter-spaced uppercase labels on every section. The design system
+ * keeps context in sentence-case muted ink; weight and size carry hierarchy. The TV-design
+ * miniatures (.design-thumb-top) are drawings of a design and keep that design's own casing. */
+
+.input-action,
+.live-pill,
+.preview-eyebrow,
+.power-hold,
+.rocker-key span,
+.cleanup-summary span,
+.tag,
+.section-label,
+.metric-label,
+.inline-action,
+.capability em,
+.design-card-meta em,
+.design-active-badge,
+.routine-badge,
+.more-card-tail em,
+.motif-role,
+.thread-settled,
+.provider-head strong,
+.chrome-eyebrow,
+.editor-preview-meta,
+.editor-font > strong,
+.motif-dock-model label > span {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.section-label,
+.settings-head h2,
+.editor-card h3 {
+  letter-spacing: -0.005em;
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.metric-label,
+.rocker-key span,
+.cleanup-summary span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.power-hold,
+.inline-action,
+.input-action {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* On-screen keyboard -----------------------------------------------------------
+ * watchKeyboard() (lib/platform.ts) sets `is-keyboard` while a field is focused on a touch device.
+ * The tab bar steps aside so the field and the sticky save bar keep the visible height, and the
+ * scroll container leaves room for that bar when a field is scrolled into view. */
+
+.app-main {
+  scroll-padding-top: 16px;
+  scroll-padding-bottom: 96px;
+}
+
+html.is-keyboard .tabbar {
+  display: none;
+}
+
+html.is-keyboard .toasts {
+  bottom: calc(12px + var(--kb, 0px));
+}
+
+/* Touch targets ------------------------------------------------------------------ */
+
+@media (pointer: coarse) {
+  .chrome-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .link-button,
+  .inline-action,
+  .input-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.side-kbd {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+/* Screen heads ------------------------------------------------------------------ */
+
+.page-head {
+  margin: 4px 0 18px;
+}
+
+.page-head .screen-title {
+  display: block;
+}
+
+.page-head .sub {
+  max-width: 62ch;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.head-meta {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+/* Motif chat ---------------------------------------------------------------------- */
+
+.motif-head {
+  align-items: flex-start;
+  margin: 4px 0 16px;
+}
+
+.motif-head .sub {
+  max-width: 56ch;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.motif-role {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.motif-design-context {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  font-size: 13px;
+}
+
+.motif-design-context em {
+  flex-basis: 100%;
+  padding-left: 23px;
+}
+
+@media (pointer: coarse) {
+  .motif-shortcut {
+    display: none;
+  }
+}
+
+.chrome-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-left: -8px;
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chrome-back-link:hover {
+  background: var(--surface-2);
+}
+
+.chrome-back-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.page-head .screen-title,
+.motif-head .screen-title {
+  font-size: clamp(26px, 6.4vw, 34px);
+  line-height: 1.08;
+}
+
+/* Home preview: the frame is the content; labels stay small and out of the way. */
+.preview-shade {
+  background: linear-gradient(180deg, rgba(10, 8, 5, 0.36) 0%, rgba(10, 8, 5, 0) 26%);
+}
+
+.preview-top .live-pill {
+  backdrop-filter: blur(10px);
+}
+
+.preview-bottom {
+  justify-content: flex-end;
+}
+
+.preview-expand {
+  backdrop-filter: blur(10px);
+}
+
+/* Design state track (editor) ----------------------------------------------------- */
+
+.state-track {
+  display: grid;
+  gap: 0;
+  margin: 14px 0 0;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.state-track li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  color: var(--ink-muted);
+}
+
+.state-track li + li {
+  border-top: 1px solid var(--line);
+}
+
+.state-track i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+
+.state-track li.is-done i {
+  background: var(--ink-muted);
+  box-shadow: none;
+}
+
+.state-track li.is-current i {
+  background: var(--amber);
+  box-shadow: 0 0 0 4px var(--amber-soft);
+}
+
+.state-track li:last-child.is-current i {
+  background: var(--sage);
+}
+
+.state-track span {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.state-track strong {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.state-track em {
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.state-track li.is-current {
+  color: var(--ink);
+}
+
+.state-track li.is-current em {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .state-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .state-track li {
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .state-track li + li {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  /* On phones only the current place and the next one are listed; the bar below says the rest. */
+  .state-track li:not(.is-current):not(.is-current + li) {
+    display: none;
+  }
+
+  .state-track li + li {
+    border-top: 0;
+  }
+
+  .state-track li.is-current + li {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.editor-card .editor-font [data-slot="field"].editor-mini {
+  align-self: start;
+  margin: 0;
+}
+
+.home-side > *,
+.home-main > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Designs on phones: the page names itself (the chrome shows the brand), the journey reads as a
+ * 2 x 2 grid instead of wrapping mid-sequence, and the TV card gives the miniature the full width. */
+.screen-head > .screen-title {
+  display: block;
+}
+
+@media (max-width: 639px) {
+  .journey {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+}
+
+@media (max-width: 639px) {
+  .tv-design-card.is-stacked {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .tv-design-card.is-stacked,
+  .tv-design-card {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+/* Error and empty panels: icon inline with a heading, body in readable ink. */
+.error-panel,
+.empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.error-panel {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--line));
+}
+
+.error-panel h3,
+.empty-state h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.error-panel h3 svg {
+  color: var(--danger);
+}
+
+.empty-state h3 svg {
+  color: var(--amber);
+}
+
+.error-panel p,
+.empty-state p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error-panel > button,
+.empty-state > button {
+  margin-top: 4px;
+}
+
+.chip-row {
+  margin: 0;
+  padding: 2px 0 13px;
+}
+
+.capability em {
+  color: var(--ink-muted);
+  font-style: normal;
+}
+
+.capability em::before {
+  content: '· ';
+}
+
+.card .notice {
+  border-color: transparent;
+  background: var(--surface-2);
+}
+
+.sheet:focus {
+  outline: none;
+}
+
+@media (max-width: 639px) {
+  .sheet-head .sheet-title {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+}
+
+.connect-runtime {
+  max-width: 52ch;
+  margin: 14px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .editor-tabs {
+    margin-inline: 0;
+  }
+}
+
+/* Real TV captures of built-in templates, and the photographic city behind atmos layouts. */
+.design-mini.is-render {
+  padding: 0;
+  background: #0b0907;
+}
+.design-mini.is-render img,
+.layout-preview-city {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp-rows {
+  display: grid;
+  gap: 0.6em;
+  font-size: 0.6em;
+}
+
+/* Picture status sits under the image, never over the clock or calendar. */
+.preview-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 2px 0;
+}
+
+.preview-status .live-pill {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.preview-status .live-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.preview-status .preview-latency {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

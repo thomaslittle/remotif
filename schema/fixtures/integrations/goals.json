@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "provider": "twitch",
+  "account_id": "synthetic-account",
+  "source_id": "creator_goals",
+  "revision": 1,
+  "observed_at": 1793232000000,
+  "fetched_at": 1793232000000,
+  "stale_after": 1793232060000,
+  "status": "ready",
+  "data": {
+    "goals": [
+      {
+        "id": "synthetic-goal",
+        "description": "Synthetic goal",
+        "type": "follower",
+        "current": 0,
+        "target": 10
+      }
+    ]
+  }
+}

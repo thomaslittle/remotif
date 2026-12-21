@@ -1,0 +1,207 @@
+/*
+ * Remotif web design tokens.
+ *
+ * Single source of truth for the phone app (web/src) and the marketing landing
+ * (web/landing). The phone app loads this through web/src/tailwind.css; the
+ * landing loads it through web/landing/src/tailwind.css.
+ *
+ * Change a value here only after checking both surfaces. The shadcn semantic
+ * variables and Tailwind theme aliases below are part of the same contract.
+ */
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.ttf') format('truetype');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --font-ui: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+
+  /* Light mirrors the desktop's warm light palette (tvapp shell_theme.rs LIGHT). */
+  --bg: #f2ede5;
+  --bg-deep: #e9e3d9;
+  --surface: #fbf9f5;
+  --surface-2: #f2ece3;
+  --surface-3: #e5ddd0;
+  --ink: #1f1a14;
+  --ink-soft: #544a3f;
+  --ink-muted: #615648;
+  --line: rgba(84, 66, 42, 0.16);
+  --line-strong: rgba(84, 66, 42, 0.32);
+  --amber: #9a5f00;
+  --amber-bright: #c47a14;
+  --amber-fill: #b06a0a;
+  --on-amber: #fff8ee;
+  --amber-soft: rgba(196, 122, 20, 0.14);
+  --sage: #1a6b2f;
+  --danger: #b42318;
+  --danger-soft: rgba(180, 35, 24, 0.1);
+  --shadow: 0 24px 60px -34px rgba(59, 40, 18, 0.5);
+  --shadow-soft: 0 10px 30px -24px rgba(59, 40, 18, 0.5);
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+
+  /* shadcn semantic tokens, derived from the palette above. */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--amber-fill);
+  --primary-foreground: var(--on-amber);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--amber-soft);
+  --accent-foreground: var(--amber);
+  --destructive: var(--danger);
+  --destructive-foreground: #fff8f4;
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--amber);
+  --radius: 18px;
+  --field-border: var(--line);
+  --field-border-focus: color-mix(in srgb, var(--amber) 55%, var(--line));
+  --field-ring: var(--amber-soft);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110d;
+    --bg-deep: #0e0b08;
+    --surface: #1c1712;
+    --surface-2: #251e17;
+    --surface-3: #30271d;
+    --ink: #f4ecdf;
+    --ink-soft: #d8cbb8;
+    --ink-muted: #a3917c;
+    --line: rgba(244, 236, 223, 0.09);
+    --line-strong: rgba(244, 236, 223, 0.2);
+    --amber: #f0b45c;
+    --amber-bright: #ffc978;
+    --amber-fill: #f0b45c;
+    --on-amber: #1b1206;
+    --amber-soft: rgba(240, 180, 92, 0.14);
+    --sage: #a3b295;
+    --danger: #e39377;
+    --danger-soft: rgba(227, 147, 119, 0.14);
+    --shadow: 0 28px 70px -38px rgba(0, 0, 0, 0.95);
+    --shadow-soft: 0 12px 34px -26px rgba(0, 0, 0, 0.9);
+  }
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  /* Light mirrors the desktop's warm light palette (tvapp shell_theme.rs LIGHT). */
+  --bg: #f2ede5;
+  --bg-deep: #e9e3d9;
+  --surface: #fbf9f5;
+  --surface-2: #f2ece3;
+  --surface-3: #e5ddd0;
+  --ink: #1f1a14;
+  --ink-soft: #544a3f;
+  --ink-muted: #615648;
+  --line: rgba(84, 66, 42, 0.16);
+  --line-strong: rgba(84, 66, 42, 0.32);
+  --amber: #9a5f00;
+  --amber-bright: #c47a14;
+  --amber-fill: #b06a0a;
+  --on-amber: #fff8ee;
+  --amber-soft: rgba(196, 122, 20, 0.14);
+  --sage: #1a6b2f;
+  --danger: #b42318;
+  --danger-soft: rgba(180, 35, 24, 0.1);
+  --shadow: 0 24px 60px -34px rgba(59, 40, 18, 0.5);
+  --shadow-soft: 0 10px 30px -24px rgba(59, 40, 18, 0.5);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #14110d;
+  --bg-deep: #0e0b08;
+  --surface: #1c1712;
+  --surface-2: #251e17;
+  --surface-3: #30271d;
+  --ink: #f4ecdf;
+  --ink-soft: #d8cbb8;
+  --ink-muted: #a3917c;
+  --line: rgba(244, 236, 223, 0.09);
+  --line-strong: rgba(244, 236, 223, 0.2);
+  --amber: #f0b45c;
+  --amber-bright: #ffc978;
+  --amber-fill: #f0b45c;
+  --on-amber: #1b1206;
+  --amber-soft: rgba(240, 180, 92, 0.14);
+  --sage: #a3b295;
+  --danger: #e39377;
+  --danger-soft: rgba(227, 147, 119, 0.14);
+  --shadow: 0 28px 70px -38px rgba(0, 0, 0, 0.95);
+  --shadow-soft: 0 12px 34px -26px rgba(0, 0, 0, 0.9);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-amber: var(--amber);
+  --color-amber-bright: var(--amber-bright);
+  --color-amber-fill: var(--amber-fill);
+  --color-on-amber: var(--on-amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-sage: var(--sage);
+  --color-danger: var(--danger);
+
+  --font-sans: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 26px;
+  --radius-2xl: 28px;
+}

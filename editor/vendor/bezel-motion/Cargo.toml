@@ -1,0 +1,16 @@
+# Vendored from bezel-motion 0.2.17 (MIT).
+[package]
+name = "bezel-motion"
+version = "0.2.17+vendored"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "A named animation catalog for gpui"
+publish = false
+
+[lib]
+name = "motion"
+
+[dependencies]
+gpui = { package = "gpui-fast", version = "=0.1.13" }
+web-time = "1"

@@ -1,0 +1,341 @@
+{
+ "description": "Canvas expression functions: the single source for tvadb::canvas validation, the agent reference and the Java parity test.",
+ "functions": [
+  {
+   "name": "abs",
+   "min": 1,
+   "max": 1,
+   "signature": "abs(x)",
+   "doc": "Absolute value."
+  },
+  {
+   "name": "floor",
+   "min": 1,
+   "max": 1,
+   "signature": "floor(x)",
+   "doc": "Round down."
+  },
+  {
+   "name": "ceil",
+   "min": 1,
+   "max": 1,
+   "signature": "ceil(x)",
+   "doc": "Round up."
+  },
+  {
+   "name": "sqrt",
+   "min": 1,
+   "max": 1,
+   "signature": "sqrt(x)",
+   "doc": "Square root (0 for negatives)."
+  },
+  {
+   "name": "exp",
+   "min": 1,
+   "max": 1,
+   "signature": "exp(x)",
+   "doc": "e to the power x."
+  },
+  {
+   "name": "log",
+   "min": 1,
+   "max": 1,
+   "signature": "log(x)",
+   "doc": "Natural log (0 for x <= 0)."
+  },
+  {
+   "name": "sin",
+   "min": 1,
+   "max": 1,
+   "signature": "sin(radians)",
+   "doc": "Sine."
+  },
+  {
+   "name": "cos",
+   "min": 1,
+   "max": 1,
+   "signature": "cos(radians)",
+   "doc": "Cosine."
+  },
+  {
+   "name": "tan",
+   "min": 1,
+   "max": 1,
+   "signature": "tan(radians)",
+   "doc": "Tangent."
+  },
+  {
+   "name": "asin",
+   "min": 1,
+   "max": 1,
+   "signature": "asin(x)",
+   "doc": "Arc sine, x clamped to -1..1."
+  },
+  {
+   "name": "acos",
+   "min": 1,
+   "max": 1,
+   "signature": "acos(x)",
+   "doc": "Arc cosine, x clamped to -1..1."
+  },
+  {
+   "name": "atan",
+   "min": 1,
+   "max": 1,
+   "signature": "atan(x)",
+   "doc": "Arc tangent."
+  },
+  {
+   "name": "sign",
+   "min": 1,
+   "max": 1,
+   "signature": "sign(x)",
+   "doc": "-1, 0 or 1."
+  },
+  {
+   "name": "fract",
+   "min": 1,
+   "max": 1,
+   "signature": "fract(x)",
+   "doc": "Fractional part, x - floor(x)."
+  },
+  {
+   "name": "rad",
+   "min": 1,
+   "max": 1,
+   "signature": "rad(degrees)",
+   "doc": "Degrees to radians."
+  },
+  {
+   "name": "deg",
+   "min": 1,
+   "max": 1,
+   "signature": "deg(radians)",
+   "doc": "Radians to degrees."
+  },
+  {
+   "name": "round",
+   "min": 1,
+   "max": 2,
+   "signature": "round(x[, decimals])",
+   "doc": "Round to an integer or to a number of decimals (0..8)."
+  },
+  {
+   "name": "atan2",
+   "min": 2,
+   "max": 2,
+   "signature": "atan2(y, x)",
+   "doc": "Angle of the vector (x, y) in radians."
+  },
+  {
+   "name": "pow",
+   "min": 2,
+   "max": 2,
+   "signature": "pow(x, y)",
+   "doc": "x to the power y."
+  },
+  {
+   "name": "min",
+   "min": 2,
+   "max": 6,
+   "signature": "min(a, b, ...)",
+   "doc": "Smallest of 2 to 6 numbers."
+  },
+  {
+   "name": "max",
+   "min": 2,
+   "max": 6,
+   "signature": "max(a, b, ...)",
+   "doc": "Largest of 2 to 6 numbers."
+  },
+  {
+   "name": "clamp",
+   "min": 3,
+   "max": 3,
+   "signature": "clamp(x, lo, hi)",
+   "doc": "x limited to lo..hi."
+  },
+  {
+   "name": "lerp",
+   "min": 3,
+   "max": 3,
+   "signature": "lerp(a, b, t)",
+   "doc": "a + (b - a) * t."
+  },
+  {
+   "name": "map",
+   "min": 5,
+   "max": 5,
+   "signature": "map(x, inLo, inHi, outLo, outHi)",
+   "doc": "Linearly remap x from one range to another (not clamped)."
+  },
+  {
+   "name": "smoothstep",
+   "min": 3,
+   "max": 3,
+   "signature": "smoothstep(edge0, edge1, x)",
+   "doc": "Smooth 0..1 ramp between two edges."
+  },
+  {
+   "name": "mod",
+   "min": 2,
+   "max": 2,
+   "signature": "mod(x, m)",
+   "doc": "Positive modulo (result is always 0..m)."
+  },
+  {
+   "name": "hash",
+   "min": 1,
+   "max": 2,
+   "signature": "hash(a[, b])",
+   "doc": "Deterministic pseudo-random 0..1."
+  },
+  {
+   "name": "noise",
+   "min": 1,
+   "max": 2,
+   "signature": "noise(x[, y])",
+   "doc": "Smooth value noise 0..1."
+  },
+  {
+   "name": "str",
+   "min": 1,
+   "max": 1,
+   "signature": "str(x)",
+   "doc": "Text of a value (integers without a decimal point)."
+  },
+  {
+   "name": "num",
+   "min": 1,
+   "max": 1,
+   "signature": "num(x)",
+   "doc": "Number from text (0 when it is not one)."
+  },
+  {
+   "name": "len",
+   "min": 1,
+   "max": 1,
+   "signature": "len(x)",
+   "doc": "Length of text, an array or an object."
+  },
+  {
+   "name": "upper",
+   "min": 1,
+   "max": 1,
+   "signature": "upper(s)",
+   "doc": "Upper case."
+  },
+  {
+   "name": "lower",
+   "min": 1,
+   "max": 1,
+   "signature": "lower(s)",
+   "doc": "Lower case."
+  },
+  {
+   "name": "has",
+   "min": 1,
+   "max": 1,
+   "signature": "has(x)",
+   "doc": "True when x is not null and not empty text."
+  },
+  {
+   "name": "substr",
+   "min": 2,
+   "max": 3,
+   "signature": "substr(s, from[, to])",
+   "doc": "Part of a string."
+  },
+  {
+   "name": "fmt",
+   "min": 2,
+   "max": 2,
+   "signature": "fmt(x, decimals)",
+   "doc": "Number with a fixed number of decimals (0..8)."
+  },
+  {
+   "name": "pad",
+   "min": 2,
+   "max": 3,
+   "signature": "pad(x, width[, ch])",
+   "doc": "Left-pad text to a width with a character (default 0)."
+  },
+  {
+   "name": "shorten",
+   "min": 2,
+   "max": 2,
+   "signature": "shorten(s, max)",
+   "doc": "Truncate to a length with an ellipsis."
+  },
+  {
+   "name": "clock",
+   "min": 1,
+   "max": 2,
+   "signature": "clock(pattern[, epochSeconds])",
+   "doc": "Format a time (now by default) with a java.time pattern such as 'HH:mm' or 'EEE d MMM'."
+  },
+  {
+   "name": "sum",
+   "min": 1,
+   "max": 2,
+   "signature": "sum(array[, key])",
+   "doc": "Sum of numbers, or of one member of each object."
+  },
+  {
+   "name": "avg",
+   "min": 1,
+   "max": 2,
+   "signature": "avg(array[, key])",
+   "doc": "Average of numbers."
+  },
+  {
+   "name": "maxOf",
+   "min": 1,
+   "max": 2,
+   "signature": "maxOf(array[, key])",
+   "doc": "Largest number in an array (0 when empty)."
+  },
+  {
+   "name": "minOf",
+   "min": 1,
+   "max": 2,
+   "signature": "minOf(array[, key])",
+   "doc": "Smallest number in an array (0 when empty)."
+  },
+  {
+   "name": "at",
+   "min": 2,
+   "max": 2,
+   "signature": "at(array, index)",
+   "doc": "Element by index; negative counts from the end."
+  },
+  {
+   "name": "rgba",
+   "min": 3,
+   "max": 4,
+   "signature": "rgba(r, g, b[, a])",
+   "doc": "Colour string from r, g, b in 0..255 and alpha 0..1."
+  },
+  {
+   "name": "hsl",
+   "min": 3,
+   "max": 4,
+   "signature": "hsl(h, s, l[, a])",
+   "doc": "Colour string from hue degrees, saturation and lightness 0..1."
+  },
+  {
+   "name": "mixc",
+   "min": 3,
+   "max": 3,
+   "signature": "mixc(colorA, colorB, t)",
+   "doc": "Blend two #RRGGBB[AA] colours."
+  },
+  {
+   "name": "alpha",
+   "min": 2,
+   "max": 2,
+   "signature": "alpha(color, a)",
+   "doc": "Set the alpha (0..1) of a #RRGGBB[AA] colour."
+  }
+ ]
+}

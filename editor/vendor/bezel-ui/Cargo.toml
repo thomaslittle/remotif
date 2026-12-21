@@ -1,0 +1,41 @@
+# Vendored from bezel-ui 0.2.17 (MIT). Geist fonts are SIL OFL 1.1.
+[package]
+name = "bezel-ui"
+version = "0.2.17+vendored"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "SwiftUI-flavored components for gpui"
+publish = false
+
+[lib]
+name = "ui"
+
+[features]
+default = []
+geist-sans = []
+geist-mono = []
+geist-weights = ["geist-sans"]
+
+[dependencies]
+theme = { package = "bezel-theme", path = "../bezel-theme" }
+icons = { package = "bezel-icons", path = "../bezel-icons", features = [
+    "arrows",
+    "layout",
+    "notifications",
+    "shapes",
+    "text",
+] }
+motion = { package = "bezel-motion", path = "../bezel-motion" }
+gpui = { package = "gpui-fast", version = "=0.1.13" }
+unicode-segmentation = "1"
+web-time = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }

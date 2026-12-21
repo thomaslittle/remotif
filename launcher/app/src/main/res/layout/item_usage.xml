@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Baseline-aligned label, quiet reset time, and protected percentage above a full-width meter. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/usage_row_padding"
+    android:paddingBottom="@dimen/usage_row_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="true">
+
+        <TextView
+            android:id="@+id/usageLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/theme_color_text"
+            android:textSize="@dimen/usage_label_size"
+            android:fontFamily="@font/shared_ui"
+            android:fontVariationSettings="@string/theme_type_label_weight"
+            android:letterSpacing="@dimen/theme_type_pill_tracking"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/usageReset"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/usage_reset_gap"
+            android:maxWidth="@dimen/usage_reset_max_width"
+            android:gravity="end"
+            android:textColor="@color/theme_color_muted"
+            android:textSize="@dimen/usage_reset_size"
+            android:fontFamily="@font/shared_ui"
+            android:fontVariationSettings="@string/theme_type_body_weight"
+            android:letterSpacing="@dimen/theme_type_pill_tracking"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/usagePct"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/usage_header_gap"
+            android:minWidth="@dimen/usage_percent_min_width"
+            android:gravity="end"
+            android:textColor="@color/theme_color_focus"
+            android:textSize="@dimen/usage_percent_size"
+            android:fontFamily="@font/shared_ui"
+            android:fontVariationSettings="@string/theme_type_label_weight"
+            android:fontFeatureSettings="tnum"
+            android:letterSpacing="@dimen/theme_type_hero_tracking"
+            android:singleLine="true"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+    <com.gathin.tvhome.UsageBar
+        android:id="@+id/usageBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/usage_meter_height"
+        android:layout_marginTop="@dimen/usage_meter_gap" />
+</LinearLayout>

@@ -1,0 +1,27 @@
+[package]
+name = "remotifd"
+version = "0.1.0"
+edition = "2024"
+description = "Remotif LAN bridge for phones and other local clients"
+
+[lib]
+name = "remotifd"
+path = "src/lib.rs"
+
+[[bin]]
+name = "remotifd"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "signal", "fs"] }
+tvadb = { path = "../tvadb" }
+remotif-live = { path = "../remotif-live" }
+remotif-kit = { path = "../remotif-kit" }
+
+[dev-dependencies]
+tempfile = "3"

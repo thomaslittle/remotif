@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "surfaces": { "home": { "widgets": [
+    { "id": "c", "type": "clock", "rect": { "x": 0, "y": 0, "w": 900, "h": 300 },
+      "props": { "format": "12h", "futureKnob": true },
+      "style": { "font": "display", "shadow": "hard" } }
+  ] } }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inputs">Inputs</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="settings">Settings</string>
+    <string name="phone_companion">Phone</string>
+    <string name="choose_input">Inputs</string>
+    <string name="connected">Connected</string>
+    <string name="standby">Standby</string>
+    <string name="not_connected">No device</string>
+    <string name="live_tv">Live TV</string>
+    <string name="no_inputs">No inputs found</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="good_night">Good night</string>
+    <string name="ethernet">Ethernet</string>
+    <string name="offline">Offline</string>
+    <string name="accessibility_description">Keeps the Home button on this launcher. The BRAVIA framework sends the Home key to the stock Google TV launcher, so this service catches the key and brings the custom home screen back to the front.</string>
+    <string name="home_button_off">Heads up: the Home button may go back to Google TV. To fix it, connect to this TV from Remotif on your computer, or turn on Remotif in Settings &gt; Accessibility.</string>
+    <string name="dream_label">Home panels</string>
+</resources>

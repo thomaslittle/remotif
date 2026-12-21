@@ -1,0 +1,323 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "overview",
+  "name": "Overview",
+  "designer": "Remotif",
+  "version": 1,
+  "inspiration": "The overview effect, ISS Earth-observation footage and the Blue Marble photograph",
+  "description": "A living world in orbit. Continents turn under their own clouds, the sun sweeps the terminator across the planet into city-lit night, the atmosphere scatters at the limb and a moon crosses in front, while the real space station's position reads out beside it."
+ },
+ "theme": {
+  "fonts": {
+   "time": {
+    "family": "Inter",
+    "weight": 200,
+    "size": 220,
+    "tracking": -0.05,
+    "lineHeight": 0.9,
+    "axes": {
+     "opsz": 32
+    }
+   },
+   "data": {
+    "family": "Inter",
+    "weight": 400,
+    "size": 26
+   },
+   "label": {
+    "family": "Inter",
+    "weight": 600,
+    "size": 17,
+    "tracking": 0.26,
+    "case": "upper"
+   },
+   "tile": {
+    "family": "Inter",
+    "weight": 600,
+    "size": 21
+   }
+  },
+  "colors": {
+   "text": "#F4F8FFFF",
+   "soft": "#BFD0E8FF",
+   "muted": "#7F93B0FF",
+   "accent": "#6EB6FFFF"
+  },
+  "motion": {
+   "entrance": {
+    "type": "rise",
+    "durationMs": 1100,
+    "staggerMs": 140,
+    "delayMs": 400
+   },
+   "focus": {
+    "type": "spotlight",
+    "color": "accent",
+    "durationMs": 300
+   },
+   "ambient": {
+    "type": "none"
+   },
+   "launch": {
+    "type": "iris",
+    "durationMs": 520,
+    "mark": true,
+    "color": "accent"
+   }
+  }
+ },
+ "shader": {
+  "name": "planet",
+  "speed": 1.0,
+  "softness": 0.5,
+  "deformation": 0.5,
+  "intensity": 0.8,
+  "reducedMotion": false,
+  "colors": [
+   "#3F7A3A",
+   "#1B4F8F",
+   "#6EB6FF",
+   "#02030A",
+   "#FFF6E2"
+  ],
+  "background": [
+   "#04060E",
+   "#080C18"
+  ]
+ },
+ "sources": [
+  {
+   "id": "space",
+   "type": "gradient",
+   "colors": [
+    "#04060EFF",
+    "#080C18FF"
+   ],
+   "angle": 180
+  }
+ ],
+ "focus": {
+  "initial": "dock",
+  "overrides": [
+   {
+    "from": "dock",
+    "dir": "up",
+    "to": "sys"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "space",
+    "scrim": 0.0
+   },
+   "widgets": [
+    {
+     "id": "kicker",
+     "type": "greeting",
+     "rect": {
+      "x": 116,
+      "y": 88,
+      "w": 700,
+      "h": 30
+     },
+     "z": 10,
+     "style": {
+      "font": "label",
+      "color": "accent"
+     }
+    },
+    {
+     "id": "sys",
+     "type": "system",
+     "rect": {
+      "x": 1380,
+      "y": 72,
+      "w": 444,
+      "h": 56
+     },
+     "z": 20,
+     "props": {
+      "items": [
+       "search",
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "facts": [],
+      "style": "icon"
+     },
+     "style": {
+      "font": "label",
+      "color": "soft",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    },
+    {
+     "id": "clock",
+     "type": "clock",
+     "rect": {
+      "x": 108,
+      "y": 140,
+      "w": 860,
+      "h": 250
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital",
+      "showSeconds": false
+     },
+     "style": {
+      "font": "time",
+      "color": "text",
+      "align": "start"
+     }
+    },
+    {
+     "id": "date",
+     "type": "date",
+     "rect": {
+      "x": 120,
+      "y": 396,
+      "w": 800,
+      "h": 44
+     },
+     "z": 10,
+     "props": {
+      "pattern": "EEEE d MMMM"
+     },
+     "style": {
+      "font": "label",
+      "color": "soft"
+     }
+    },
+    {
+     "id": "rule",
+     "type": "divider",
+     "rect": {
+      "x": 120,
+      "y": 470,
+      "w": 120,
+      "h": 2
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 2
+     },
+     "style": {
+      "color": "accent"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 900,
+      "delayMs": 900
+     }
+    },
+    {
+     "id": "station",
+     "type": "iss",
+     "rect": {
+      "x": 120,
+      "y": 500,
+      "w": 760,
+      "h": 130
+     },
+     "z": 10,
+     "props": {
+      "style": "readout"
+     },
+     "style": {
+      "font": "data",
+      "font2": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent"
+     }
+    },
+    {
+     "id": "air",
+     "type": "weather",
+     "rect": {
+      "x": 120,
+      "y": 650,
+      "w": 760,
+      "h": 60
+     },
+     "z": 10,
+     "props": {
+      "style": "line",
+      "showHighLow": true,
+      "showPlace": true
+     },
+     "style": {
+      "font": "data",
+      "font2": "label",
+      "color": "soft",
+      "muted": "muted"
+     }
+    },
+    {
+     "id": "dock",
+     "type": "dock",
+     "rect": {
+      "x": 112,
+      "y": 868,
+      "w": 1100,
+      "h": 130
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "circle",
+      "columns": 0,
+      "spacing": 28,
+      "showLabels": false
+     },
+     "style": {
+      "font": "tile",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "space"
+   },
+   "widgets": [
+    {
+     "id": "ss-clock",
+     "type": "clock",
+     "rect": {
+      "x": 108,
+      "y": 780,
+      "w": 900,
+      "h": 220
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital"
+     },
+     "style": {
+      "font": "time",
+      "size": 190,
+      "color": "text"
+     }
+    }
+   ]
+  }
+ }
+}

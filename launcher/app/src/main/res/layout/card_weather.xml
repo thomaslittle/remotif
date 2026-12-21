@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Current conditions. Included by both the home screen and the screensaver so the two stay in
+  step; WeatherPanel looks these ids up inside whichever container it is handed.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/ModuleCard">
+
+    <TextView
+        android:id="@+id/weatherTemp"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:text="—"
+        android:textColor="@color/theme_color_focus"
+        android:textSize="46sp"
+        android:fontFamily="@font/shared_ui"
+        android:fontVariationSettings="@string/theme_type_hero_weight"
+        android:letterSpacing="@dimen/theme_type_hero_tracking"
+        android:includeFontPadding="false"
+        android:singleLine="true" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="14dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/weatherCond"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="—"
+            android:textColor="#F2FFFFFF"
+            android:textSize="16sp"
+            android:fontFamily="@font/shared_ui"
+            android:fontVariationSettings="@string/theme_type_label_weight"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/weatherRange"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#99FFFFFF"
+            android:textSize="12sp"
+            android:fontFamily="@font/shared_ui"
+            android:fontVariationSettings="@string/theme_type_body_weight"
+            android:letterSpacing="0.02"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/weatherPlace"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textColor="@color/theme_type_label"
+            android:textSize="10sp"
+            android:fontFamily="@font/shared_ui"
+            android:fontVariationSettings="@string/theme_type_label_weight"
+            android:letterSpacing="@dimen/theme_type_label_tracking"
+            android:textAllCaps="true"
+            android:singleLine="true" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Open-Meteo"
+            android:textColor="#99FFFFFF"
+            android:textSize="9sp"
+            android:fontFamily="@font/shared_ui"
+            android:singleLine="true" />
+    </LinearLayout>
+</LinearLayout>

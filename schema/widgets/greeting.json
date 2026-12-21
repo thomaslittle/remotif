@@ -1,0 +1,38 @@
+{
+  "type": "greeting",
+  "title": "Greeting",
+  "minSize": {
+    "w": 200,
+    "h": 40
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "morning",
+      "kind": "str",
+      "default": "Good morning"
+    },
+    {
+      "name": "afternoon",
+      "kind": "str",
+      "default": "Good afternoon"
+    },
+    {
+      "name": "evening",
+      "kind": "str",
+      "default": "Good evening"
+    },
+    {
+      "name": "night",
+      "kind": "str",
+      "default": "Good night"
+    },
+    {
+      "name": "name",
+      "kind": "str",
+      "default": ""
+    }
+  ]
+}

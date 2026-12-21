@@ -1,0 +1,9 @@
+{
+  "name": "remotif-render-kit",
+  "private": true,
+  "type": "module",
+  "description": "Bake Remotif shaders and edit renders into TV-ready looping video, and stage them on the TV.",
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

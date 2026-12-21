@@ -1,0 +1,58 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Android / Gradle
+.gradle/
+.gradle-user-home/
+.gradle-user/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Staged runtime files (scripts/stage.ps1 and scripts/stage.sh)
+platform-tools/
+ffmpeg.exe
+ffmpeg
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and local env
+*.log
+.env
+.env.*
+
+# Brand export scratch
+brand/.export/
+
+# Visual smoke artifacts (default output; pass --out elsewhere to keep them)
+web/smoke-output/
+tools/render-kit/node_modules/
+tools/fframes-scenes/*/target/
+tools/fframes-scenes/*/frames/
+tools/fframes-scenes/*/*.mkv
+tools/fframes-scenes/*/*.mp4
+
+# InsForge project link (contains the admin API key)
+.insforge/
+
+# Community dev session tokens
+.community-session.json
+.community-oauth.json
+community-auth.log
+community-auth.err.log

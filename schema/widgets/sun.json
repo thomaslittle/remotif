@@ -1,0 +1,45 @@
+{
+  "type": "sun",
+  "title": "Sunrise and sunset",
+  "minSize": {
+    "w": 240,
+    "h": 40
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "arc",
+        "line"
+      ],
+      "default": "arc"
+    },
+    {
+      "name": "format",
+      "kind": "enum",
+      "values": [
+        "12h",
+        "24h"
+      ],
+      "default": "24h"
+    },
+    {
+      "name": "progressStart",
+      "kind": "colorToken",
+      "description": "Optional sunrise-end colour of the daylight progress line; defaults to accent. Launcher 17+.",
+      "minLauncherVersion": 17,
+      "default": ""
+    },
+    {
+      "name": "progressEnd",
+      "kind": "colorToken",
+      "description": "Optional sunset-end colour of the fixed horizontal daylight gradient; defaults to accent. Launcher 17+.",
+      "minLauncherVersion": 17,
+      "default": ""
+    }
+  ]
+}

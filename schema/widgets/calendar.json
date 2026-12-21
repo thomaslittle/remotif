@@ -1,0 +1,27 @@
+{
+  "type": "calendar",
+  "title": "Calendar",
+  "minSize": {
+    "w": 280,
+    "h": 240
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "startOfWeek",
+      "kind": "enum",
+      "values": [
+        "monday",
+        "sunday"
+      ],
+      "default": "monday"
+    },
+    {
+      "name": "showWeekNumbers",
+      "kind": "bool",
+      "default": false
+    }
+  ]
+}

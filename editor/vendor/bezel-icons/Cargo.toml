@@ -1,0 +1,93 @@
+# Vendored from bezel-icons 0.2.17 (MIT). Glyph bytes are Lucide 1.45.0 (ISC).
+[package]
+name = "bezel-icons"
+version = "0.2.17+vendored"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "The Lucide icon set, ported into typed gpui-ready SVG constants"
+publish = false
+build = "build.rs"
+
+[lib]
+name = "icons"
+
+[features]
+default = []
+full = [
+    "accessibility",
+    "account",
+    "animals",
+    "arrows",
+    "buildings",
+    "communication",
+    "connectivity",
+    "cursors",
+    "design",
+    "development",
+    "devices",
+    "files",
+    "finance",
+    "food-beverage",
+    "gaming",
+    "home",
+    "layout",
+    "mail",
+    "math",
+    "medical",
+    "multimedia",
+    "nature",
+    "navigation",
+    "notifications",
+    "photography",
+    "science",
+    "security",
+    "shapes",
+    "shopping",
+    "social",
+    "sports",
+    "text",
+    "time",
+    "tools",
+    "transportation",
+    "travel",
+]
+accessibility = []
+account = []
+animals = []
+arrows = []
+buildings = []
+communication = []
+connectivity = []
+cursors = []
+design = []
+development = []
+devices = []
+files = []
+finance = []
+food-beverage = []
+gaming = []
+home = []
+layout = []
+mail = []
+math = []
+medical = []
+multimedia = []
+nature = []
+navigation = []
+notifications = []
+photography = []
+science = []
+security = []
+shapes = []
+shopping = []
+social = []
+sports = []
+text = []
+time = []
+tools = []
+transportation = []
+travel = []
+
+[dependencies]
+gpui = { package = "gpui-fast", version = "=0.1.13" }

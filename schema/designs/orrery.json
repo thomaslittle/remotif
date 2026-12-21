@@ -1,0 +1,316 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "orrery",
+  "name": "Orrery",
+  "designer": "Remotif",
+  "version": 1,
+  "inspiration": "Brass armillary spheres, astrolabes and the clockwork cosmos of Renaissance instrument makers",
+  "description": "A polished-brass armillary sphere turns on the right: four gimballed rings swing on their own axes, engraved with degree ticks, each carrying a glowing bead around a burning core. Real ray-marched metal, over the real sun and moon for your sky."
+ },
+ "theme": {
+  "fonts": {
+   "time": {
+    "family": "Cormorant Garamond",
+    "weight": 300,
+    "size": 250,
+    "tracking": -0.02,
+    "lineHeight": 0.9
+   },
+   "label": {
+    "family": "Cormorant Garamond",
+    "weight": 600,
+    "size": 22,
+    "tracking": 0.28,
+    "case": "upper"
+   },
+   "tile": {
+    "family": "Cormorant Garamond",
+    "weight": 600,
+    "size": 22
+   }
+  },
+  "colors": {
+   "text": "#FFF6E2FF",
+   "soft": "#E2CDA0FF",
+   "muted": "#A8916AFF",
+   "accent": "#F2C46BFF"
+  },
+  "motion": {
+   "entrance": {
+    "type": "rise",
+    "durationMs": 1100,
+    "staggerMs": 140,
+    "delayMs": 400
+   },
+   "focus": {
+    "type": "glow",
+    "scale": 1.08,
+    "color": "accent",
+    "durationMs": 260
+   },
+   "ambient": {
+    "type": "none"
+   },
+   "launch": {
+    "type": "iris",
+    "durationMs": 520,
+    "mark": true,
+    "color": "accent"
+   }
+  }
+ },
+ "shader": {
+  "name": "orrery",
+  "speed": 1.0,
+  "softness": 0.5,
+  "deformation": 0.5,
+  "intensity": 0.8,
+  "reducedMotion": false,
+  "colors": [
+   "#F2C46B",
+   "#6B3E12",
+   "#FF9A3C",
+   "#07050A",
+   "#FFF4D6"
+  ],
+  "background": [
+   "#0C0A14",
+   "#050408"
+  ]
+ },
+ "sources": [
+  {
+   "id": "void",
+   "type": "gradient",
+   "colors": [
+    "#0C0A14FF",
+    "#050408FF"
+   ],
+   "angle": 180
+  }
+ ],
+ "focus": {
+  "initial": "dock",
+  "overrides": [
+   {
+    "from": "dock",
+    "dir": "up",
+    "to": "sys"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "void",
+    "scrim": 0.0
+   },
+   "widgets": [
+    {
+     "id": "kicker",
+     "type": "greeting",
+     "rect": {
+      "x": 116,
+      "y": 88,
+      "w": 700,
+      "h": 30
+     },
+     "z": 10,
+     "style": {
+      "font": "label",
+      "color": "accent"
+     }
+    },
+    {
+     "id": "sys",
+     "type": "system",
+     "rect": {
+      "x": 1380,
+      "y": 72,
+      "w": 444,
+      "h": 56
+     },
+     "z": 20,
+     "props": {
+      "items": [
+       "search",
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "facts": [],
+      "style": "icon"
+     },
+     "style": {
+      "font": "label",
+      "color": "soft",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    },
+    {
+     "id": "clock",
+     "type": "clock",
+     "rect": {
+      "x": 108,
+      "y": 140,
+      "w": 860,
+      "h": 250
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital",
+      "showSeconds": false
+     },
+     "style": {
+      "font": "time",
+      "color": "text",
+      "align": "start"
+     }
+    },
+    {
+     "id": "date",
+     "type": "date",
+     "rect": {
+      "x": 120,
+      "y": 398,
+      "w": 800,
+      "h": 44
+     },
+     "z": 10,
+     "props": {
+      "pattern": "EEEE d MMMM"
+     },
+     "style": {
+      "font": "label",
+      "color": "soft"
+     }
+    },
+    {
+     "id": "rule",
+     "type": "divider",
+     "rect": {
+      "x": 120,
+      "y": 470,
+      "w": 120,
+      "h": 2
+     },
+     "z": 10,
+     "props": {
+      "orientation": "horizontal",
+      "thickness": 2
+     },
+     "style": {
+      "color": "accent"
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 900,
+      "delayMs": 900
+     }
+    },
+    {
+     "id": "sun",
+     "type": "sun",
+     "rect": {
+      "x": 112,
+      "y": 510,
+      "w": 440,
+      "h": 170
+     },
+     "z": 10,
+     "props": {
+      "style": "arc",
+      "format": "24h"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "muted": "soft",
+      "accent": "accent"
+     }
+    },
+    {
+     "id": "moon",
+     "type": "moon",
+     "rect": {
+      "x": 592,
+      "y": 510,
+      "w": 330,
+      "h": 170
+     },
+     "z": 10,
+     "props": {
+      "style": "disc",
+      "showName": true,
+      "showIllumination": true
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "muted": "soft",
+      "accent": "accent"
+     }
+    },
+    {
+     "id": "dock",
+     "type": "dock",
+     "rect": {
+      "x": 112,
+      "y": 868,
+      "w": 1100,
+      "h": 130
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "circle",
+      "columns": 0,
+      "spacing": 28,
+      "showLabels": false
+     },
+     "style": {
+      "font": "tile",
+      "color": "text",
+      "muted": "muted",
+      "accent": "accent"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "void"
+   },
+   "widgets": [
+    {
+     "id": "ss-clock",
+     "type": "clock",
+     "rect": {
+      "x": 108,
+      "y": 780,
+      "w": 900,
+      "h": 220
+     },
+     "z": 10,
+     "props": {
+      "format": "24h",
+      "face": "digital"
+     },
+     "style": {
+      "font": "time",
+      "size": 190,
+      "color": "text"
+     }
+    }
+   ]
+  }
+ }
+}

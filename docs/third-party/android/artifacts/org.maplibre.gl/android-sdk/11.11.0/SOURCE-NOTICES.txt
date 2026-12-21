@@ -1,0 +1,17 @@
+main/org/maplibre/android/attribution/AttributionParser.java
+/**
+   * Utility to strip the copyright sign from an attribution
+   *
+   * @param anchor the attribution string to strip
+   * @return the stripped attribution string without the copyright sign
+   */
+
+main/org/maplibre/android/attribution/AttributionParser.java
+/**
+   * Builder to configure using an AttributionParser.
+   * <p>
+   * AttributionData, set with {@link #withAttributionData(String...)}, is the only required property to build
+   * the underlying AttributionParser. Other properties include trimming the copyright sign, hiding
+   * attribution as improve this map and MapLibre.
+   * </p>
+   */

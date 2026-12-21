@@ -1,0 +1,1 @@
+GOES-19 GLM-L2-LCFA sample: NOAA/NESDIS open data, 2026-10-29 05:00 UTC, downloaded from https://noaa-goes19.s3.amazonaws.com/GLM-L2-LCFA/2026/302/05/OR_GLM-L2-LCFA_G19_s20263020500000_e20263020500200_c20263020500219.nc . NOAA data are publicly available; attribution: NOAA/NESDIS GOES-R Series. Used solely as a bounded parser regression fixture.

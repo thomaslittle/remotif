@@ -1,0 +1,22 @@
+[package]
+name="tvctl"
+version="0.1.0"
+edition="2024"
+description = "Remotif command-line apply and restore"
+
+[dependencies]
+tvadb={path="../tvadb"}
+serde_json="1"
+image={version="0.25",default-features=false,features=["png"]}
+fontdue="0.9"
+getrandom="0.3"
+remotif-remote={path="../remotif-remote"}
+
+[target.'cfg(windows)'.dependencies]
+windows-sys={version="0.61",features=["Win32_Foundation","Win32_System_DataExchange","Win32_System_Memory"]}
+
+[target.'cfg(target_os = "macos")'.dependencies]
+clipboard-rs = "0.3.5"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+clipboard-rs = { version = "0.3.5", features = ["wayland"] }

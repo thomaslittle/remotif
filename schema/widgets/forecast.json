@@ -1,0 +1,38 @@
+{
+  "type": "forecast",
+  "title": "Forecast",
+  "minSize": {
+    "w": 320,
+    "h": 120
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "days",
+      "kind": "int",
+      "default": 5
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "columns",
+        "rows",
+        "bars"
+      ],
+      "default": "columns"
+    },
+    {
+      "name": "icons",
+      "kind": "enum",
+      "values": [
+        "glyph",
+        "meteocons-fill",
+        "meteocons-line"
+      ],
+      "default": "glyph"
+    }
+  ]
+}

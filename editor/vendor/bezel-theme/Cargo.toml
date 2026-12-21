@@ -1,0 +1,26 @@
+# Vendored from bezel-theme 0.2.17 (MIT).
+[package]
+name = "bezel-theme"
+version = "0.2.17+vendored"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "Design tokens for gpui"
+publish = false
+
+[lib]
+name = "theme"
+
+[dependencies]
+gpui = { package = "gpui-fast", version = "=0.1.13" }
+serde = { version = "1", features = ["derive"] }
+tracing = "0.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc = "0.2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Wdk_System_SystemServices",
+    "Win32_System_SystemInformation",
+] }

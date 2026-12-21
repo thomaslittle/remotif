@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "surfaces": { "home": { "widgets": [
+    { "id": "x", "type": "hologram", "rect": { "x": 100, "y": 200, "w": 300, "h": 300 },
+      "props": { "beamWidth": 42, "colour": "chartreuse" } },
+    { "id": "y", "type": "hologram" }
+  ] } }
+}

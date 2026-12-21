@@ -1,0 +1,1876 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "shakedown",
+  "name": "Shakedown",
+  "designer": "Remotif",
+  "version": 1,
+  "inspiration": "Rally game career menus: slanted event cards on a mirror floor, a graffiti trophy, stage HUDs and shattering transitions",
+  "description": "A rally-game career menu: your apps are slanted event cards gliding along a mirror floor with live reflections, a cyan frame that follows the d-pad, a shattering launch, a graffiti trophy, stage timer, telemetry, stage conditions and career XP."
+ },
+ "theme": {
+  "fonts": {
+   "logo": {
+    "family": "Montserrat",
+    "weight": 900,
+    "size": 30,
+    "tracking": 0.04,
+    "case": "upper"
+   },
+   "card": {
+    "family": "Montserrat",
+    "weight": 900,
+    "size": 52,
+    "tracking": 0.0,
+    "case": "upper",
+    "lineHeight": 0.92
+   },
+   "cap": {
+    "family": "Barlow Condensed",
+    "weight": 600,
+    "size": 22,
+    "tracking": 0.14,
+    "case": "upper"
+   },
+   "hud": {
+    "family": "Barlow Condensed",
+    "weight": 600,
+    "size": 24,
+    "tracking": 0.12,
+    "case": "upper"
+   },
+   "num": {
+    "family": "Barlow Condensed",
+    "weight": 600,
+    "size": 40,
+    "tracking": 0.02
+   },
+   "big": {
+    "family": "Montserrat",
+    "weight": 900,
+    "size": 54,
+    "tracking": 0.0
+   },
+   "tag": {
+    "family": "Lilita One",
+    "weight": 400,
+    "size": 96,
+    "tracking": 0.0
+   }
+  },
+  "colors": {
+   "text": "#F4F7F2FF",
+   "muted": "#A8C2BAFF",
+   "cyan": "#3DF5D6FF",
+   "yellow": "#F2E229FF",
+   "ink": "#071311FF",
+   "glass": "#0A1C1BD9",
+   "teal1": "#0F4040FF",
+   "teal2": "#123736FF",
+   "teal3": "#12304AFF",
+   "teal4": "#1B3A2CFF",
+   "glowc": "#3DF5D680"
+  },
+  "radii": {
+   "card": 0
+  },
+  "motion": {
+   "entrance": {
+    "type": "slide",
+    "durationMs": 900,
+    "staggerMs": 55,
+    "delayMs": 150
+   },
+   "focus": {
+    "type": "glow",
+    "color": "cyan",
+    "scale": 1.06,
+    "durationMs": 300
+   },
+   "ambient": {
+    "type": "none"
+   },
+   "launch": {
+    "type": "shatter",
+    "durationMs": 860,
+    "color": "cyan"
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "dawn",
+   "type": "gradient",
+   "colors": [
+    "#1F4A45FF",
+    "#0C2422FF",
+    "#050B0BFF"
+   ],
+   "angle": 160
+  }
+ ],
+ "focus": {
+  "initial": "events",
+  "overrides": [
+   {
+    "from": "events",
+    "dir": "up",
+    "to": "sys"
+   },
+   {
+    "from": "sys",
+    "dir": "down",
+    "to": "events"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "dawn",
+    "scrim": 0.0
+   },
+   "widgets": [
+    {
+     "id": "logo",
+     "type": "canvas",
+     "rect": {
+      "x": 64,
+      "y": 14,
+      "w": 380,
+      "h": 56
+     },
+     "z": 20,
+     "props": {
+      "fps": 0,
+      "draw": [
+       {
+        "op": "path",
+        "fill": "yellow",
+        "do": [
+         {
+          "op": "M",
+          "x": 0,
+          "y": 6
+         },
+         {
+          "op": "L",
+          "x": 50,
+          "y": 6
+         },
+         {
+          "op": "L",
+          "x": 62,
+          "y": "=h-6"
+         },
+         {
+          "op": "L",
+          "x": 12,
+          "y": "=h-6"
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "repeat",
+        "n": 2,
+        "as": "i",
+        "do": [
+         {
+          "op": "path",
+          "stroke": "ink",
+          "sw": 5,
+          "do": [
+           {
+            "op": "M",
+            "x": "=16+i*14",
+            "y": 16
+           },
+           {
+            "op": "L",
+            "x": "=28+i*14",
+            "y": "=h/2"
+           },
+           {
+            "op": "L",
+            "x": "=16+i*14",
+            "y": "=h-16"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "SHAKEDOWN",
+        "x": 78,
+        "y": "=h/2+12",
+        "size": 34,
+        "font": "logo",
+        "fill": "text"
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 700
+     }
+    },
+    {
+     "id": "crumbs",
+     "type": "text",
+     "rect": {
+      "x": 470,
+      "y": 30,
+      "w": 660,
+      "h": 30
+     },
+     "z": 20,
+     "props": {
+      "text": "WORLD TOUR  ›  SEASON {year}  ›  ROUND {week}"
+     },
+     "style": {
+      "font": "hud",
+      "color": "muted"
+     },
+     "motion": {
+      "entrance": "typewriter",
+      "durationMs": 900
+     }
+    },
+    {
+     "id": "time",
+     "type": "clock",
+     "rect": {
+      "x": 1240,
+      "y": 16,
+      "w": 260,
+      "h": 56
+     },
+     "z": 20,
+     "props": {
+      "format": "12h",
+      "face": "digital",
+      "showSeconds": false,
+      "showMeridiem": true
+     },
+     "style": {
+      "font": "num",
+      "font2": "cap",
+      "color": "text",
+      "muted": "muted",
+      "accent": "yellow",
+      "align": "end"
+     }
+    },
+    {
+     "id": "sys",
+     "type": "system",
+     "rect": {
+      "x": 1530,
+      "y": 14,
+      "w": 330,
+      "h": 60
+     },
+     "z": 22,
+     "props": {
+      "items": [
+       "search",
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "facts": [],
+      "style": "icon"
+     },
+     "style": {
+      "font": "hud",
+      "color": "text",
+      "accent": "cyan",
+      "align": "end"
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal"
+    },
+    {
+     "id": "emblem",
+     "type": "canvas",
+     "rect": {
+      "x": 40,
+      "y": 150,
+      "w": 450,
+      "h": 600
+     },
+     "z": 6,
+     "props": {
+      "fps": 0,
+      "draw": [
+       {
+        "op": "group",
+        "do": [
+         {
+          "op": "path",
+          "fill": "#05100F",
+          "do": [
+           {
+            "op": "M",
+            "x": "=w/2",
+            "y": 0
+           },
+           {
+            "op": "L",
+            "x": "w",
+            "y": "h"
+           },
+           {
+            "op": "L",
+            "x": 0,
+            "y": "h"
+           },
+           {
+            "op": "Z"
+           }
+          ]
+         },
+         {
+          "op": "path",
+          "fill": {
+           "linear": [
+            0,
+            "h",
+            "w",
+            0
+           ],
+           "stops": [
+            [
+             0,
+             "#D7F03A"
+            ],
+            [
+             0.55,
+             "#F2E229"
+            ],
+            [
+             1,
+             "#E8F57A"
+            ]
+           ]
+          },
+          "do": [
+           {
+            "op": "M",
+            "x": "=w/2",
+            "y": 26
+           },
+           {
+            "op": "L",
+            "x": "=w-22",
+            "y": "=h-12"
+           },
+           {
+            "op": "L",
+            "x": 22,
+            "y": "=h-12"
+           },
+           {
+            "op": "Z"
+           }
+          ]
+         },
+         {
+          "op": "repeat",
+          "n": 9,
+          "as": "k",
+          "do": [
+           {
+            "op": "let",
+            "name": "sx",
+            "value": "=w*(0.22+0.56*hash(k,3))"
+           },
+           {
+            "op": "let",
+            "name": "sy",
+            "value": "=h*(0.48+0.42*hash(k,4))"
+           },
+           {
+            "op": "circle",
+            "cx": "sx",
+            "cy": "sy",
+            "r": "=14+30*hash(k,5)",
+            "fill": "=k%3==0?'#FFFFFF':'#FF2D8A'",
+            "alpha": 0.9
+           },
+           {
+            "op": "rect",
+            "x": "=sx-4",
+            "y": "sy",
+            "w": 8,
+            "h": "=40+60*hash(k,6)",
+            "r": 4,
+            "fill": "=k%3==0?'#FFFFFF':'#FF2D8A'",
+            "alpha": 0.9
+           }
+          ]
+         },
+         {
+          "op": "group",
+          "tx": "=w/2",
+          "ty": "=h*0.7",
+          "rot": 8,
+          "do": [
+           {
+            "op": "path",
+            "fill": "#FFFFFF",
+            "alpha": 0.55,
+            "do": [
+             {
+              "op": "repeat",
+              "n": 24,
+              "as": "i",
+              "do": [
+               {
+                "op": "let",
+                "name": "a",
+                "value": "=i*pi/12"
+               },
+               {
+                "op": "let",
+                "name": "rr",
+                "value": "=i%2==0?150:70"
+               },
+               {
+                "op": "if",
+                "when": "i==0",
+                "do": [
+                 {
+                  "op": "M",
+                  "x": "=cos(a)*rr",
+                  "y": "=sin(a)*rr"
+                 }
+                ],
+                "else": [
+                 {
+                  "op": "L",
+                  "x": "=cos(a)*rr",
+                  "y": "=sin(a)*rr"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "op": "Z"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "group",
+          "tx": "=w/2+14",
+          "ty": "=h*0.68",
+          "rot": -9,
+          "do": [
+           {
+            "op": "text",
+            "text": "SHAKE",
+            "x": 7,
+            "y": 7,
+            "size": 92,
+            "font": "tag",
+            "fill": "#05100F",
+            "align": "center",
+            "maxw": 250
+           },
+           {
+            "op": "text",
+            "text": "SHAKE",
+            "x": 0,
+            "y": 0,
+            "size": 92,
+            "font": "tag",
+            "fill": "#FF2D8A",
+            "align": "center",
+            "maxw": 250
+           },
+           {
+            "op": "text",
+            "text": "DOWN",
+            "x": 13,
+            "y": 92,
+            "size": 100,
+            "font": "tag",
+            "fill": "#FF2D8A",
+            "align": "center",
+            "maxw": 290
+           },
+           {
+            "op": "text",
+            "text": "DOWN",
+            "x": 6,
+            "y": 85,
+            "size": 100,
+            "font": "tag",
+            "fill": "#FFFFFF",
+            "align": "center",
+            "maxw": 290
+           }
+          ]
+         },
+         {
+          "op": "text",
+          "text": "=str(365-doy)",
+          "x": "=w/2",
+          "y": "=h*0.36",
+          "size": 64,
+          "font": "big",
+          "fill": "#05100F",
+          "align": "center"
+         },
+         {
+          "op": "text",
+          "text": "DAYS TO",
+          "x": "=w/2",
+          "y": "=h*0.36+24",
+          "size": 17,
+          "font": "cap",
+          "fill": "#05100F",
+          "align": "center"
+         },
+         {
+          "op": "text",
+          "text": "UNLOCK",
+          "x": "=w/2",
+          "y": "=h*0.36+44",
+          "size": 17,
+          "font": "cap",
+          "fill": "#05100F",
+          "align": "center"
+         },
+         {
+          "op": "path",
+          "sw": 4,
+          "stroke": "#E8FFFB",
+          "alpha": 0.7,
+          "do": [
+           {
+            "op": "M",
+            "x": "=w/2",
+            "y": 4
+           },
+           {
+            "op": "L",
+            "x": "=w-4",
+            "y": "=h-2"
+           },
+           {
+            "op": "L",
+            "x": 4,
+            "y": "=h-2"
+           },
+           {
+            "op": "Z"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "drop",
+      "durationMs": 1000,
+      "delayMs": 250
+     },
+     "transform": {
+      "rotateY": 16,
+      "pivotX": 0.0,
+      "perspective": 1500
+     }
+    },
+    {
+     "id": "rail",
+     "type": "canvas",
+     "rect": {
+      "x": 452,
+      "y": 88,
+      "w": 1420,
+      "h": 60
+     },
+     "z": 12,
+     "props": {
+      "fps": 0,
+      "draw": [
+       {
+        "op": "text",
+        "text": "CHOOSE YOUR EVENT",
+        "x": 0,
+        "y": 40,
+        "size": 32,
+        "font": "logo",
+        "fill": "text"
+       },
+       {
+        "op": "rect",
+        "x": 0,
+        "y": 52,
+        "w": 140,
+        "h": 5,
+        "fill": "yellow"
+       },
+       {
+        "op": "line",
+        "x1": 420,
+        "y1": 28,
+        "x2": "=w-120",
+        "y2": 28,
+        "stroke": "=alpha('#F4F7F2',0.22)",
+        "sw": 1.5
+       },
+       {
+        "op": "repeat",
+        "n": 6,
+        "as": "i",
+        "do": [
+         {
+          "op": "let",
+          "name": "x",
+          "value": "=440+i*((w-580)/6)"
+         },
+         {
+          "op": "rect",
+          "x": "x",
+          "y": 26,
+          "w": 26,
+          "h": 4,
+          "fill": "cyan",
+          "alpha": "=0.3+0.5*sin(pi*(x-440)/(w-580))"
+         }
+        ]
+       },
+       {
+        "op": "repeat",
+        "n": 3,
+        "as": "i",
+        "do": [
+         {
+          "op": "let",
+          "name": "a",
+          "value": "=0.35+0.3*i"
+         },
+         {
+          "op": "path",
+          "stroke": "yellow",
+          "sw": 4,
+          "alpha": "a",
+          "do": [
+           {
+            "op": "M",
+            "x": "=w-96+i*20",
+            "y": 14
+           },
+           {
+            "op": "L",
+            "x": "=w-82+i*20",
+            "y": 28
+           },
+           {
+            "op": "L",
+            "x": "=w-96+i*20",
+            "y": 42
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "wipe",
+      "durationMs": 800
+     }
+    },
+    {
+     "id": "events",
+     "type": "applist",
+     "rect": {
+      "x": 452,
+      "y": 206,
+      "w": 1540,
+      "h": 616
+     },
+     "z": 18,
+     "props": {
+      "tileStyle": "shard",
+      "orientation": "horizontal",
+      "columns": 3,
+      "rows": 1,
+      "spacing": 34,
+      "showLabels": true,
+      "exclude": [],
+      "palette": [
+       "teal1",
+       "teal2",
+       "teal3",
+       "teal4"
+      ],
+      "tileCaption": "STAGE {n}  ·  READY"
+     },
+     "style": {
+      "font": "card",
+      "font2": "cap",
+      "color": "text",
+      "muted": "muted",
+      "accent": "yellow"
+     },
+     "motion": {
+      "entrance": "slide",
+      "durationMs": 1100,
+      "delayMs": 300
+     },
+     "focusable": true,
+     "focusScope": true,
+     "axis": "horizontal",
+     "transform": {
+      "rotateY": -9,
+      "pivotX": 0.0,
+      "pivotY": 0.45,
+      "perspective": 1800
+     }
+    },
+    {
+     "id": "dash",
+     "type": "canvas",
+     "rect": {
+      "x": 60,
+      "y": 836,
+      "w": 1800,
+      "h": 164
+     },
+     "z": 8,
+     "props": {
+      "fps": 0,
+      "draw": [
+       {
+        "op": "path",
+        "fill": {
+         "linear": [
+          0,
+          0,
+          0,
+          "h"
+         ],
+         "stops": [
+          [
+           0,
+           "#0B2321E6"
+          ],
+          [
+           1,
+           "#050E0DF2"
+          ]
+         ]
+        },
+        "do": [
+         {
+          "op": "M",
+          "x": 0,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 404,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 430,
+          "y": "h"
+         },
+         {
+          "op": "L",
+          "x": 26,
+          "y": "h"
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "line",
+        "x1": 0,
+        "y1": 1,
+        "x2": 404,
+        "y2": 1,
+        "stroke": "cyan",
+        "sw": 2,
+        "alpha": 0.7
+       },
+       {
+        "op": "path",
+        "fill": {
+         "linear": [
+          0,
+          0,
+          0,
+          "h"
+         ],
+         "stops": [
+          [
+           0,
+           "#0B2321E6"
+          ],
+          [
+           1,
+           "#050E0DF2"
+          ]
+         ]
+        },
+        "do": [
+         {
+          "op": "M",
+          "x": 456,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 904,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 930,
+          "y": "h"
+         },
+         {
+          "op": "L",
+          "x": 482,
+          "y": "h"
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "line",
+        "x1": 456,
+        "y1": 1,
+        "x2": 904,
+        "y2": 1,
+        "stroke": "cyan",
+        "sw": 2,
+        "alpha": 0.7
+       },
+       {
+        "op": "path",
+        "fill": {
+         "linear": [
+          0,
+          0,
+          0,
+          "h"
+         ],
+         "stops": [
+          [
+           0,
+           "#0B2321E6"
+          ],
+          [
+           1,
+           "#050E0DF2"
+          ]
+         ]
+        },
+        "do": [
+         {
+          "op": "M",
+          "x": 956,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 1334,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 1360,
+          "y": "h"
+         },
+         {
+          "op": "L",
+          "x": 982,
+          "y": "h"
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "line",
+        "x1": 956,
+        "y1": 1,
+        "x2": 1334,
+        "y2": 1,
+        "stroke": "cyan",
+        "sw": 2,
+        "alpha": 0.7
+       },
+       {
+        "op": "path",
+        "fill": {
+         "linear": [
+          0,
+          0,
+          0,
+          "h"
+         ],
+         "stops": [
+          [
+           0,
+           "#0B2321E6"
+          ],
+          [
+           1,
+           "#050E0DF2"
+          ]
+         ]
+        },
+        "do": [
+         {
+          "op": "M",
+          "x": 1386,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 1774,
+          "y": 0
+         },
+         {
+          "op": "L",
+          "x": 1800,
+          "y": "h"
+         },
+         {
+          "op": "L",
+          "x": 1412,
+          "y": "h"
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "line",
+        "x1": 1386,
+        "y1": 1,
+        "x2": 1774,
+        "y2": 1,
+        "stroke": "cyan",
+        "sw": 2,
+        "alpha": 0.7
+       },
+       {
+        "op": "path",
+        "fill": "yellow",
+        "do": [
+         {
+          "op": "M",
+          "x": 20,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 226.0,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 232.0,
+          "y": 36
+         },
+         {
+          "op": "L",
+          "x": 26,
+          "y": 36
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "STAGE CONDITIONS",
+        "x": 34,
+        "y": 30,
+        "size": 19,
+        "font": "cap",
+        "fill": "ink"
+       },
+       {
+        "op": "path",
+        "fill": "yellow",
+        "do": [
+         {
+          "op": "M",
+          "x": 476,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 613.0,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 619.0,
+          "y": 36
+         },
+         {
+          "op": "L",
+          "x": 482,
+          "y": 36
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "STAGE TIME",
+        "x": 490,
+        "y": 30,
+        "size": 19,
+        "font": "cap",
+        "fill": "ink"
+       },
+       {
+        "op": "path",
+        "fill": "yellow",
+        "do": [
+         {
+          "op": "M",
+          "x": 976,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 1101.5,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 1107.5,
+          "y": 36
+         },
+         {
+          "op": "L",
+          "x": 982,
+          "y": 36
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "TELEMETRY",
+        "x": 990,
+        "y": 30,
+        "size": 19,
+        "font": "cap",
+        "fill": "ink"
+       },
+       {
+        "op": "path",
+        "fill": "yellow",
+        "do": [
+         {
+          "op": "M",
+          "x": 1406,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 1497.0,
+          "y": 10
+         },
+         {
+          "op": "L",
+          "x": 1503.0,
+          "y": 36
+         },
+         {
+          "op": "L",
+          "x": 1412,
+          "y": 36
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "CAREER",
+        "x": 1420,
+        "y": 30,
+        "size": 19,
+        "font": "cap",
+        "fill": "ink"
+       },
+       {
+        "op": "text",
+        "text": "=clock('HH:mm:ss')",
+        "x": 500,
+        "y": 104,
+        "size": 66,
+        "font": "num",
+        "fill": "text"
+       },
+       {
+        "op": "let",
+        "name": "sec",
+        "value": "=floor(second/20)"
+       },
+       {
+        "op": "repeat",
+        "n": 3,
+        "as": "k",
+        "do": [
+         {
+          "op": "let",
+          "name": "sx",
+          "value": "=508+k*124"
+         },
+         {
+          "op": "let",
+          "name": "fill",
+          "value": "=k<sec?1:(k==sec?((second%20)+1)/20:0)"
+         },
+         {
+          "op": "path",
+          "fill": "=alpha('#FFFFFF',0.08)",
+          "do": [
+           {
+            "op": "M",
+            "x": "sx",
+            "y": 122
+           },
+           {
+            "op": "L",
+            "x": "=sx+112",
+            "y": 122
+           },
+           {
+            "op": "L",
+            "x": "=sx+118",
+            "y": 136
+           },
+           {
+            "op": "L",
+            "x": "=sx+6",
+            "y": 136
+           },
+           {
+            "op": "Z"
+           }
+          ]
+         },
+         {
+          "op": "path",
+          "fill": "=k<sec?(k==1?'#B46BFF':'#3DF57A'):'yellow'",
+          "do": [
+           {
+            "op": "M",
+            "x": "sx",
+            "y": 122
+           },
+           {
+            "op": "L",
+            "x": "=sx+112*fill",
+            "y": 122
+           },
+           {
+            "op": "L",
+            "x": "=sx+112*fill+6",
+            "y": 136
+           },
+           {
+            "op": "L",
+            "x": "=sx+6",
+            "y": 136
+           },
+           {
+            "op": "Z"
+           }
+          ]
+         },
+         {
+          "op": "text",
+          "text": "='S'+(k+1)",
+          "x": "=sx+2",
+          "y": 154,
+          "size": 16,
+          "font": "cap",
+          "fill": "muted"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "=(second%20<10?'-':'+')+'0.'+pad(floor(hash(minute,floor(second/10))*99),2)",
+        "x": 896,
+        "y": 60,
+        "size": 30,
+        "font": "num",
+        "align": "end",
+        "fill": "=second%20<10?'#3DF57A':'#FF5A4A'"
+       },
+       {
+        "op": "text",
+        "text": "='LV '+(floor((doy-1)/7)+1)",
+        "x": 1430,
+        "y": 100,
+        "size": 54,
+        "font": "big",
+        "fill": "text"
+       },
+       {
+        "op": "text",
+        "text": "='SEASON '+year",
+        "x": 1774,
+        "y": 64,
+        "size": 20,
+        "font": "cap",
+        "fill": "muted",
+        "align": "end"
+       },
+       {
+        "op": "let",
+        "name": "xp",
+        "value": "=(((doy-1)%7)+dayProgress)/7"
+       },
+       {
+        "op": "path",
+        "fill": "=alpha('#FFFFFF',0.08)",
+        "do": [
+         {
+          "op": "M",
+          "x": 1432,
+          "y": 118
+         },
+         {
+          "op": "L",
+          "x": 1756,
+          "y": 118
+         },
+         {
+          "op": "L",
+          "x": 1762,
+          "y": 132
+         },
+         {
+          "op": "L",
+          "x": 1438,
+          "y": 132
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "path",
+        "fill": {
+         "linear": [
+          1432,
+          0,
+          1762,
+          0
+         ],
+         "stops": [
+          [
+           0,
+           "#3DF5D6"
+          ],
+          [
+           1,
+           "#F2E229"
+          ]
+         ]
+        },
+        "do": [
+         {
+          "op": "M",
+          "x": 1432,
+          "y": 118
+         },
+         {
+          "op": "L",
+          "x": "=1432+324*xp",
+          "y": 118
+         },
+         {
+          "op": "L",
+          "x": "=1438+324*xp",
+          "y": 132
+         },
+         {
+          "op": "L",
+          "x": 1438,
+          "y": 132
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "='XP '+fmt(xp*7000,0)+' / 7000'",
+        "x": 1440,
+        "y": 154,
+        "size": 17,
+        "font": "cap",
+        "fill": "muted"
+       },
+       {
+        "op": "text",
+        "text": "=(365-doy)+' DAYS TO SEASON END'",
+        "x": 1770,
+        "y": 154,
+        "size": 17,
+        "font": "cap",
+        "fill": "cyan",
+        "align": "end"
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "rise",
+      "durationMs": 800,
+      "delayMs": 450
+     }
+    },
+    {
+     "id": "tach",
+     "type": "canvas",
+     "rect": {
+      "x": 1016,
+      "y": 836,
+      "w": 404,
+      "h": 164
+     },
+     "z": 9,
+     "props": {
+      "fps": 30,
+      "draw": [
+       {
+        "op": "group",
+        "tx": -956,
+        "do": [
+         {
+          "op": "let",
+          "name": "cyc",
+          "value": "=fract(t/2.4)"
+         },
+         {
+          "op": "let",
+          "name": "rpm",
+          "value": "=0.28+0.66*pow(cyc,0.75)+0.015*noise(t*9,1)"
+         },
+         {
+          "op": "let",
+          "name": "gear",
+          "value": "=1+floor(t/2.4)%5"
+         },
+         {
+          "op": "let",
+          "name": "gx",
+          "value": 1078
+         },
+         {
+          "op": "let",
+          "name": "gy",
+          "value": 112
+         },
+         {
+          "op": "arc",
+          "cx": "gx",
+          "cy": "gy",
+          "r": 66,
+          "from": 150,
+          "to": 390,
+          "stroke": "=alpha('#FFFFFF',0.12)",
+          "sw": 10
+         },
+         {
+          "op": "arc",
+          "cx": "gx",
+          "cy": "gy",
+          "r": 66,
+          "from": 354,
+          "to": 390,
+          "stroke": "=alpha('#FF3B3B',0.55)",
+          "sw": 10
+         },
+         {
+          "op": "arc",
+          "cx": "gx",
+          "cy": "gy",
+          "r": 66,
+          "from": 150,
+          "to": "=150+240*rpm",
+          "cap": "butt",
+          "stroke": {
+           "linear": [
+            1010,
+            0,
+            1150,
+            0
+           ],
+           "stops": [
+            [
+             0,
+             "#3DF5D6"
+            ],
+            [
+             0.7,
+             "#F2E229"
+            ],
+            [
+             1,
+             "#FF3B3B"
+            ]
+           ]
+          },
+          "sw": 10
+         },
+         {
+          "op": "repeat",
+          "n": 13,
+          "as": "i",
+          "do": [
+           {
+            "op": "let",
+            "name": "a",
+            "value": "=rad(150+i*20)"
+           },
+           {
+            "op": "line",
+            "x1": "=gx+cos(a)*50",
+            "y1": "=gy+sin(a)*50",
+            "x2": "=gx+cos(a)*58",
+            "y2": "=gy+sin(a)*58",
+            "stroke": "=i>=11?'#FF5A4A':'muted'",
+            "sw": 2
+           }
+          ]
+         },
+         {
+          "op": "let",
+          "name": "na",
+          "value": "=rad(150+240*rpm)"
+         },
+         {
+          "op": "line",
+          "x1": "gx",
+          "y1": "gy",
+          "x2": "=gx+cos(na)*60",
+          "y2": "=gy+sin(na)*60",
+          "stroke": "#FFFFFF",
+          "sw": 3,
+          "cap": "round"
+         },
+         {
+          "op": "circle",
+          "cx": "gx",
+          "cy": "gy",
+          "r": 22,
+          "fill": "#071311"
+         },
+         {
+          "op": "text",
+          "text": "=str(gear)",
+          "x": "gx",
+          "y": "=gy+13",
+          "size": 38,
+          "font": "num",
+          "fill": "yellow",
+          "align": "center"
+         },
+         {
+          "op": "repeat",
+          "n": 10,
+          "as": "i",
+          "do": [
+           {
+            "op": "let",
+            "name": "on",
+            "value": "=rpm>0.3+i*0.064"
+           },
+           {
+            "op": "circle",
+            "cx": "=1168+i*17",
+            "cy": 58,
+            "r": 6,
+            "fill": "=on?(i<4?'#3DF57A':(i<7?'#F2E229':'#FF3B3B')):alpha('#FFFFFF',0.1)",
+            "alpha": "=rpm>0.9&&floor(t*14)%2==0?0.35:1"
+           }
+          ]
+         },
+         {
+          "op": "text",
+          "text": "=str(floor(38+rpm*96+gear*24))",
+          "x": 1330,
+          "y": 122,
+          "size": 58,
+          "font": "num",
+          "fill": "text",
+          "align": "end"
+         },
+         {
+          "op": "text",
+          "text": "KM/H",
+          "x": 1330,
+          "y": 146,
+          "size": 16,
+          "font": "cap",
+          "fill": "muted",
+          "align": "end"
+         }
+        ]
+       }
+      ]
+     },
+     "motion": {
+      "entrance": "rise",
+      "durationMs": 800,
+      "delayMs": 450
+     }
+    },
+    {
+     "id": "wx",
+     "type": "weather",
+     "rect": {
+      "x": 92,
+      "y": 882,
+      "w": 360,
+      "h": 104
+     },
+     "z": 12,
+     "props": {
+      "style": "compact",
+      "showHighLow": true,
+      "showPlace": true,
+      "icons": "meteocons-fill"
+     },
+     "style": {
+      "font": "num",
+      "font2": "cap",
+      "color": "text",
+      "muted": "muted",
+      "accent": "yellow"
+     },
+     "motion": {
+      "entrance": "rise",
+      "durationMs": 800,
+      "delayMs": 500
+     }
+    },
+    {
+     "id": "speaker",
+     "type": "canvas",
+     "rect": {
+      "x": 72,
+      "y": 1014,
+      "w": 130,
+      "h": 46
+     },
+     "z": 20,
+     "props": {
+      "fps": 15,
+      "draw": [
+       {
+        "op": "rect",
+        "x": 0,
+        "y": 6,
+        "w": 44,
+        "h": 32,
+        "r": 3,
+        "fill": "cyan"
+       },
+       {
+        "op": "path",
+        "fill": "ink",
+        "do": [
+         {
+          "op": "M",
+          "x": 9,
+          "y": 17
+         },
+         {
+          "op": "L",
+          "x": 15,
+          "y": 17
+         },
+         {
+          "op": "L",
+          "x": 23,
+          "y": 11
+         },
+         {
+          "op": "L",
+          "x": 23,
+          "y": 33
+         },
+         {
+          "op": "L",
+          "x": 15,
+          "y": 27
+         },
+         {
+          "op": "L",
+          "x": 9,
+          "y": 27
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "arc",
+        "cx": 25,
+        "cy": 22,
+        "r": 6,
+        "from": -50,
+        "to": 50,
+        "stroke": "ink",
+        "sw": 2.5
+       },
+       {
+        "op": "arc",
+        "cx": 25,
+        "cy": 22,
+        "r": 11,
+        "from": -50,
+        "to": 50,
+        "stroke": "ink",
+        "sw": 2.5
+       },
+       {
+        "op": "repeat",
+        "n": 7,
+        "as": "i",
+        "do": [
+         {
+          "op": "let",
+          "name": "v",
+          "value": "=0.2+0.8*noise(t*3.2+i*1.7,i)"
+         },
+         {
+          "op": "rect",
+          "x": "=56+i*9",
+          "y": "=38-28*v",
+          "w": 5,
+          "h": "=28*v",
+          "fill": "cyan",
+          "alpha": "=0.5+0.5*v"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "hint",
+     "type": "text",
+     "rect": {
+      "x": 230,
+      "y": 1024,
+      "w": 560,
+      "h": 30
+     },
+     "z": 20,
+     "props": {
+      "text": "◀ ▶  BROWSE      OK  START STAGE      ▲  SYSTEM"
+     },
+     "style": {
+      "font": "hud",
+      "color": "muted"
+     }
+    },
+    {
+     "id": "wire-tag",
+     "type": "text",
+     "rect": {
+      "x": 900,
+      "y": 1024,
+      "w": 90,
+      "h": 30
+     },
+     "z": 20,
+     "props": {
+      "text": "WIRE"
+     },
+     "style": {
+      "font": "hud",
+      "color": "yellow"
+     }
+    },
+    {
+     "id": "wire",
+     "type": "headlines",
+     "rect": {
+      "x": 990,
+      "y": 1020,
+      "w": 870,
+      "h": 36
+     },
+     "z": 20,
+     "props": {
+      "source": "hackernews",
+      "style": "ticker",
+      "count": 8,
+      "rotateSeconds": 14
+     },
+     "style": {
+      "font": "hud",
+      "font2": "cap",
+      "color": "text",
+      "muted": "muted",
+      "accent": "cyan"
+     }
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "dawn"
+   },
+   "widgets": [
+    {
+     "id": "ss-time",
+     "type": "clock",
+     "rect": {
+      "x": 96,
+      "y": 720,
+      "w": 900,
+      "h": 220
+     },
+     "z": 10,
+     "props": {
+      "format": "12h",
+      "face": "digital",
+      "showSeconds": false,
+      "showMeridiem": true
+     },
+     "style": {
+      "font": "big",
+      "size": 200,
+      "font2": "cap",
+      "color": "text",
+      "muted": "muted",
+      "accent": "yellow"
+     }
+    },
+    {
+     "id": "ss-logo",
+     "type": "canvas",
+     "rect": {
+      "x": 100,
+      "y": 650,
+      "w": 380,
+      "h": 56
+     },
+     "z": 10,
+     "props": {
+      "fps": 0,
+      "draw": [
+       {
+        "op": "path",
+        "fill": "yellow",
+        "do": [
+         {
+          "op": "M",
+          "x": 0,
+          "y": 6
+         },
+         {
+          "op": "L",
+          "x": 50,
+          "y": 6
+         },
+         {
+          "op": "L",
+          "x": 62,
+          "y": "=h-6"
+         },
+         {
+          "op": "L",
+          "x": 12,
+          "y": "=h-6"
+         },
+         {
+          "op": "Z"
+         }
+        ]
+       },
+       {
+        "op": "repeat",
+        "n": 2,
+        "as": "i",
+        "do": [
+         {
+          "op": "path",
+          "stroke": "ink",
+          "sw": 5,
+          "do": [
+           {
+            "op": "M",
+            "x": "=16+i*14",
+            "y": 16
+           },
+           {
+            "op": "L",
+            "x": "=28+i*14",
+            "y": "=h/2"
+           },
+           {
+            "op": "L",
+            "x": "=16+i*14",
+            "y": "=h-16"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "text",
+        "text": "SHAKEDOWN",
+        "x": 78,
+        "y": "=h/2+12",
+        "size": 34,
+        "font": "logo",
+        "fill": "text"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

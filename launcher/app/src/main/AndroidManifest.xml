@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- Android 11+ filters package discovery. Only expose TV launch targets and input services. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <!-- Inputs reads each TV input service's label and icon through PackageManager. -->
+        <intent>
+            <action android:name="android.media.tv.TvInputService" />
+        </intent>
+        <!-- The Remotif panel names the default Home app and says when an older Remotif-era
+             launcher (separate application ids from brand.json) is still installed. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- Home Back resolves only Android's existing screensaver entry activity; no new grant. -->
+        <package android:name="com.android.systemui" />
+        <package android:name="com.gathin.tvhome" />
+        <package android:name="dev.tvstudio.launcher" />
+    </queries>
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Needed on Android 10 to read the Wi-Fi network name; granted over adb at install time. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Weather location: requested at runtime only when the person taps "Use this TV's
+         approximate location". No IP lookup and no background reads. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Lets the launcher switch its own Home button service back on if Android drops it.
+         Only Remotif on the computer can grant this (adb pm grant during Apply); Restore revokes it. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- The Remotif panel asks Android to uninstall the old Remotif-era launcher; Android shows its own
+         confirmation and the person decides. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- The TV companion listens only while the person switched it on in the Phone screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/banner"
+        android:theme="@style/Theme.TvHome"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:excludeFromRecents="true"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- PC second-monitor receiver: started only by the PC over adb with a
+             one-session token. DUMP keeps every app but the shell out. It never
+             listens and never starts on its own. -->
+        <activity
+            android:name=".stream.StreamActivity"
+            android:label="@string/app_name"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:process=":stream"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode"
+            android:excludeFromRecents="true" />
+
+        <!-- Catches the Home key: BRAVIA routes it to the stock launcher otherwise. -->
+        <service
+            android:name=".HomeKeyService"
+            android:label="@string/app_name"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/tvhome_accessibility" />
+        </service>
+
+        <!-- After a reboot or an update, puts the Home button service back if Android dropped it. -->
+        <receiver
+            android:name=".HomeButtonReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- MCP preview_sound over adb; DUMP keeps every app but the shell and system out. -->
+        <receiver
+            android:name=".design.SoundPreviewReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <!-- Screensaver; the TV starts whichever dream secure screensaver_components names. -->
+        <service
+            android:name=".TvHomeDream"
+            android:label="@string/dream_label"
+            android:exported="true"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <!-- Remotif panel: search apps/actions and see what this TV is set to. Internal only. -->
+        <activity
+            android:name=".panel.PanelActivity"
+            android:label="@string/app_name"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:banner="@drawable/banner"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="stateHidden|adjustNothing"
+            android:excludeFromRecents="true">
+            <!-- The Remotif tile in the TV's app list opens this panel: setup, search and status. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Phone companion: a LAN API and the phone app, owned by the launcher. -->
+        <activity
+            android:name=".TemplatePickerActivity"
+            android:exported="false"
+            android:label="Templates"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:screenOrientation="landscape"
+            android:excludeFromRecents="true" />
+
+        <activity
+            android:name=".WeatherLocationActivity"
+            android:exported="false"
+            android:label="Weather location"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustResize"
+            android:excludeFromRecents="true" />
+
+        <activity
+            android:name=".companion.CompanionActivity"
+            android:label="@string/phone_companion"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode"
+            android:excludeFromRecents="true" />
+
+        <service
+            android:name=".companion.CompanionService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="LAN companion server for the paired Remotif phone app" />
+        </service>
+    </application>
+</manifest>

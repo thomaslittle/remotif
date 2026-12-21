@@ -1,0 +1,37 @@
+{
+  "type": "quakes",
+  "title": "Earthquakes",
+  "minSize": {
+    "w": 480,
+    "h": 60
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "minMagnitude",
+      "kind": "double",
+      "default": 2.5
+    },
+    {
+      "name": "count",
+      "kind": "int",
+      "default": 6
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "list",
+        "ticker"
+      ],
+      "default": "list"
+    },
+    {
+      "name": "label",
+      "kind": "str",
+      "default": ""
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "entries": [
+    {
+      "reason": "Sony promotional recommendations",
+      "risk": "low",
+      "package": "com.sony.dtv.promos",
+      "source": "https://github.com/Gathin23/tv-vibehack (user BRAVIA working-copy restore-bravia.ps1, 2026-10-17; see SOURCES.md)",
+      "category": "manufacturer_content",
+      "vendor": "Sony"
+    },
+    {
+      "reason": "Optional Sony recommendations and store",
+      "risk": "low",
+      "package": "com.sony.dtv.sonyselect",
+      "source": "https://github.com/Gathin23/tv-vibehack (user BRAVIA working-copy restore-bravia.ps1, 2026-10-17; see SOURCES.md)",
+      "category": "manufacturer_content",
+      "vendor": "Sony"
+    },
+    {
+      "reason": "Optional fitness promotion",
+      "risk": "low",
+      "package": "com.sony.dtv.livingfit",
+      "source": "https://github.com/Gathin23/tv-vibehack (user BRAVIA working-copy restore-bravia.ps1, 2026-10-17; see SOURCES.md)",
+      "category": "manufacturer_content",
+      "vendor": "Sony"
+    },
+    {
+      "reason": "Sony showroom demonstration",
+      "risk": "low",
+      "package": "com.sony.dtv.multiscreendemo",
+      "source": "https://github.com/Gathin23/tv-vibehack (user BRAVIA working-copy restore-bravia.ps1, 2026-10-17; see SOURCES.md)",
+      "category": "manufacturer_content",
+      "vendor": "Sony"
+    },
+    {
+      "reason": "Sony showroom demo support",
+      "risk": "low",
+      "package": "com.sony.dtv.demosupport",
+      "source": "https://github.com/Gathin23/tv-vibehack (user BRAVIA working-copy restore-bravia.ps1, 2026-10-17; see SOURCES.md)",
+      "category": "manufacturer_content",
+      "vendor": "Sony"
+    },
+    {
+      "reason": "Sony showroom demo support",
+      "risk": "low",
+      "package": "com.sony.dtv.demosystemsupport",
+      "source": "https://github.com/Gathin23/tv-vibehack (user BRAVIA working-copy restore-bravia.ps1, 2026-10-17; see SOURCES.md)",
+      "category": "manufacturer_content",
+      "vendor": "Sony"
+    },
+    {
+      "package": "com.miui.tv.analytics",
+      "reason": "telemetry",
+      "category": "telemetry",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.xiaomi.statistic",
+      "reason": "telemetry",
+      "category": "telemetry",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.mitv.tvhome.atv",
+      "reason": "manufacturer content",
+      "category": "manufacturer_content",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.mitv.tvhome.michannel",
+      "reason": "manufacturer content",
+      "category": "manufacturer_content",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.mitv.tvhome.mitvplus",
+      "reason": "manufacturer content",
+      "category": "manufacturer_content",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.xm.webcontent",
+      "reason": "manufacturer content",
+      "category": "manufacturer_content",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.xiaomi.floatingframe",
+      "reason": "manufacturer content",
+      "category": "manufacturer_content",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.xiaomi.mimusic2",
+      "reason": "preloaded",
+      "category": "preloaded",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.google.android.feedback",
+      "reason": "preloaded",
+      "category": "preloaded",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.google.android.apps.tachyon",
+      "reason": "preloaded",
+      "category": "preloaded",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "fusion.android.tv.demo",
+      "reason": "preloaded",
+      "category": "preloaded",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "low"
+    },
+    {
+      "package": "com.google.android.tvlauncher",
+      "reason": "home",
+      "category": "home",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "medium"
+    },
+    {
+      "package": "com.google.android.tvrecommendations",
+      "reason": "home",
+      "category": "home",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "medium"
+    },
+    {
+      "package": "com.google.android.leanbacklauncher.recommendations",
+      "reason": "home",
+      "category": "home",
+      "vendor": "Xiaomi / Android TV",
+      "source": "https://github.com/Gathin23/tv-vibehack/blob/19f3c224fe68843cb2ff0df3157b81622bbe1266/examples/xiaomi-mi-tv-4a/debloat.txt",
+      "risk": "medium"
+    },
+    {
+      "package": "com.google.android.apps.tv.launcherx",
+      "reason": "Stock Google TV home-screen ads; disabled only after verified Home and safe fallback check",
+      "category": "home",
+      "vendor": "Google TV",
+      "source": "Observed Sony BRAVIA 4K VH2 installed Home, 2026-10-18; controller-baseline.json",
+      "risk": "high"
+    }
+  ],
+  "name": "Clean",
+  "enabled_categories": [
+    "home",
+    "telemetry",
+    "manufacturer_content",
+    "preloaded"
+  ]
+}

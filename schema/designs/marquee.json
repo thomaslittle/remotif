@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "marquee",
+    "name": "Marquee",
+    "designer": "Remotif",
+    "version": 2,
+    "inspiration": "Golden-age cinema marquees, Saul Bass title cards and the hush before a film",
+    "description": "Noir black and warm bulb-light: a towering clock, a poster wall of your apps, tonight's listings and the late wire."
+  },
+  "theme": {
+    "fonts": {
+      "bill": { "family": "Bebas Neue", "weight": 400, "size": 232, "lineHeight": 0.92, "tracking": 0.04 },
+      "title": { "family": "Oswald", "weight": 500, "size": 34, "lineHeight": 1.15, "tracking": 0.02 },
+      "body": { "family": "Outfit", "weight": 400, "size": 22, "lineHeight": 1.45 },
+      "label": { "family": "IBM Plex Mono", "weight": 500, "size": 14, "tracking": 0.2, "case": "upper" }
+    },
+    "colors": {
+      "night": "#0B0B0CFF",
+      "text": "#F5EFE1FF",
+      "muted": "#F5EFE1A6",
+      "faint": "#F5EFE133",
+      "gold": "#E0B45CFF",
+      "red": "#C23B2EFF",
+      "poster": "#141416FF"
+    },
+    "motion": {
+      "launch": {"type": "iris", "durationMs": 480, "mark": true},
+      "entrance": { "type": "flap", "durationMs": 760, "staggerMs": 65, "delayMs": 140 },
+      "focus": { "type": "glow", "color": "gold", "durationMs": 240 },
+      "ambient": { "type": "none", "overlay": "grain", "overlayIntensity": 0.24 }
+    }
+  },
+  "sources": [
+    { "id": "night", "type": "solid", "color": "#0B0B0CFF" }
+  ],
+  "focus": {
+    "initial": "posters",
+    "overrides": [
+      { "from": "posters", "dir": "up", "to": "system" },
+      { "from": "system", "dir": "down", "to": "posters" }
+    ]
+  },
+  "surfaces": {
+    "home": {
+      "background": { "source": "night", "vignette": 0.55 },
+      "widgets": [
+        {
+          "id": "house",
+          "type": "text",
+          "rect": { "x": 96, "y": 56, "w": 520, "h": 28 },
+          "z": 10,
+          "props": { "text": "Remotif Picture House" },
+          "style": { "font": "label", "color": "gold" }
+        },
+        {
+          "id": "tonight",
+          "type": "date",
+          "rect": { "x": 700, "y": 56, "w": 520, "h": 28 },
+          "z": 10,
+          "props": { "pattern": "EEEE · d MMMM" },
+          "style": { "font": "label", "color": "muted", "align": "center" }
+        },
+        {
+          "id": "system",
+          "type": "system",
+          "rect": { "x": 1400, "y": 56, "w": 424, "h": 28 },
+          "z": 10,
+          "props": { "items": ["inputs", "network", "settings"], "style": "text" },
+          "style": { "font": "label", "color": "text", "accent": "gold", "align": "end" },
+          "focusable": true,
+          "focusScope": true
+        },
+        {
+          "id": "rule-top",
+          "type": "divider",
+          "rect": { "x": 96, "y": 98, "w": 1728, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "faint" }
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "rect": { "x": 96, "y": 122, "w": 700, "h": 220 },
+          "z": 10,
+          "props": { "format": "12h", "face": "digital", "showMeridiem": false },
+          "style": { "font": "bill", "color": "text" }
+        },
+        {
+          "id": "now",
+          "type": "text",
+          "rect": { "x": 104, "y": 348, "w": 660, "h": 26 },
+          "z": 10,
+          "props": { "text": "now showing · {weekday} · {year}" },
+          "style": { "font": "label", "color": "gold" }
+        },
+        {
+          "id": "air",
+          "type": "weather",
+          "rect": { "x": 104, "y": 386, "w": 360, "h": 34 },
+          "z": 10,
+          "props": { "style": "line", "showHighLow": true, "showPlace": true },
+          "style": { "font": "body", "color": "text", "muted": "muted" }
+        },
+        {
+          "id": "sun",
+          "type": "sun",
+          "rect": { "x": 104, "y": 432, "w": 360, "h": 30 },
+          "z": 10,
+          "props": { "style": "line", "format": "12h" },
+          "style": { "font": "label", "color": "muted" }
+        },
+        {
+          "id": "luna",
+          "type": "moon",
+          "rect": { "x": 104, "y": 472, "w": 360, "h": 30 },
+          "z": 10,
+          "props": { "style": "line", "showName": true, "showIllumination": false },
+          "style": { "font": "label", "color": "muted" }
+        },
+        {
+          "id": "quote",
+          "type": "quote",
+          "rect": { "x": 104, "y": 552, "w": 640, "h": 190 },
+          "z": 10,
+          "props": {
+            "text": "The cinema is truth twenty-four times per second.",
+            "attribution": "Jean-Luc Godard"
+          },
+          "style": { "font": "title", "font2": "label", "color": "text", "muted": "muted", "accent": "gold" }
+        },
+        {
+          "id": "cal",
+          "type": "calendar",
+          "rect": { "x": 104, "y": 764, "w": 320, "h": 152 },
+          "z": 10,
+          "props": { "startOfWeek": "monday", "showWeekNumbers": false },
+          "style": { "font": "label", "color": "text", "muted": "muted", "accent": "red" }
+        },
+        {
+          "id": "poster-rule",
+          "type": "divider",
+          "rect": { "x": 800, "y": 122, "w": 1, "h": 736 },
+          "z": 10,
+          "props": { "orientation": "vertical", "thickness": 1 },
+          "style": { "color": "faint" }
+        },
+        {
+          "id": "posters-label",
+          "type": "text",
+          "rect": { "x": 840, "y": 122, "w": 984, "h": 26 },
+          "z": 10,
+          "props": { "text": "tonight · your apps" },
+          "style": { "font": "label", "color": "gold" }
+        },
+        {
+          "id": "posters",
+          "type": "dock",
+          "rect": { "x": 840, "y": 162, "w": 984, "h": 470 },
+          "z": 20,
+          "props": { "apps": [], "tileStyle": "poster", "columns": 4, "spacing": 22, "showLabels": true },
+          "style": { "font": "title", "font2": "label", "color": "text", "muted": "muted", "accent": "gold" },
+          "focusable": true,
+          "focusScope": true
+        },
+        {
+          "id": "listings-rule",
+          "type": "divider",
+          "rect": { "x": 840, "y": 662, "w": 984, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "faint" }
+        },
+        {
+          "id": "wire",
+          "type": "headlines",
+          "rect": { "x": 840, "y": 684, "w": 984, "h": 228 },
+          "z": 10,
+          "props": { "source": "hackernews", "count": 4, "rotateSeconds": 0, "style": "list", "label": "late listings" },
+          "style": { "font": "body", "font2": "label", "color": "text", "muted": "muted", "accent": "gold" }
+        },
+        {
+          "id": "rule-bottom",
+          "type": "divider",
+          "rect": { "x": 96, "y": 930, "w": 1728, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "faint" }
+        },
+        {
+          "id": "footer",
+          "type": "text",
+          "rect": { "x": 96, "y": 948, "w": 1728, "h": 26 },
+          "z": 10,
+          "props": { "text": "admit one · {place} · doors open all day" },
+          "style": { "font": "label", "color": "gold", "align": "center" }
+        }
+      ]
+    },
+    "screensaver": {
+      "background": { "source": "night", "vignette": 0.6 },
+      "motion": {
+        "entrance": { "type": "flap", "durationMs": 2200 },
+        "ambient": { "type": "none", "overlay": "grain", "overlayIntensity": 0.2 }
+      },
+      "widgets": [
+        {
+          "id": "ss-clock",
+          "type": "clock",
+          "rect": { "x": 360, "y": 330, "w": 1200, "h": 300 },
+          "z": 10,
+          "props": { "format": "12h", "face": "digital", "showMeridiem": false },
+          "style": { "font": "bill", "size": 280, "color": "#F5EFE1E6", "align": "center" }
+        },
+        {
+          "id": "ss-date",
+          "type": "date",
+          "rect": { "x": 360, "y": 660, "w": 1200, "h": 30 },
+          "z": 10,
+          "props": { "pattern": "EEEE, d MMMM" },
+          "style": { "font": "label", "color": "#F5EFE180", "align": "center" }
+        },
+        {
+          "id": "ss-rule",
+          "type": "divider",
+          "rect": { "x": 760, "y": 720, "w": 400, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "#E0B45C8C" }
+        },
+        {
+          "id": "ss-words",
+          "type": "quote",
+          "rect": { "x": 420, "y": 750, "w": 1080, "h": 150 },
+          "z": 10,
+          "props": {
+            "text": "The show is over. Go home.",
+            "attribution": "The Picture House"
+          },
+          "style": { "font": "title", "font2": "label", "color": "#F5EFE1CC", "muted": "#F5EFE180", "accent": "#E0B45CFF", "align": "center" }
+        }
+      ]
+    }
+  }
+}

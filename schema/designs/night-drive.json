@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "night-drive",
+    "name": "Night Drive",
+    "designer": "Remotif",
+    "inspiration": "Neon cities through a rain-streaked windscreen and late-night synth album covers",
+    "description": "A neon city far out of focus behind live weather: when it rains, drops bead and run down the glass. Bold geometric time over cyan and magenta light, your apps lit like signs.",
+    "version": 2
+  },
+  "shader": {
+    "name": "atmos",
+    "speed": 1.0,
+    "softness": 0.35,
+    "deformation": 0.6,
+    "intensity": 0.6,
+    "motes": 0.3,
+    "seasonal": false,
+    "backdrop": "neon",
+    "reducedMotion": false,
+    "colors": [
+      "#2A3550",
+      "#5A4A6A",
+      "#05060C",
+      "#120B1C",
+      "#FF4FA3"
+    ],
+    "background": [
+      "#0C0A16",
+      "#05050A"
+    ],
+    "shade": {
+      "x": 400,
+      "y": 680
+    }
+  },
+  "theme": {
+    "fonts": {
+      "display": {
+        "family": "Unbounded",
+        "weight": 600,
+        "size": 176,
+        "tracking": -0.04,
+        "lineHeight": 0.9
+      },
+      "headline": {
+        "family": "Unbounded",
+        "weight": 400,
+        "size": 36,
+        "tracking": 0.0
+      },
+      "kicker": {
+        "family": "JetBrains Mono",
+        "weight": 600,
+        "size": 22,
+        "tracking": 0.22,
+        "case": "upper"
+      },
+      "data": {
+        "family": "Space Grotesk",
+        "weight": 500,
+        "size": 30
+      },
+      "temp": {
+        "family": "Unbounded",
+        "weight": 500,
+        "size": 96,
+        "tracking": -0.04,
+        "lineHeight": 0.9
+      },
+      "label": {
+        "family": "JetBrains Mono",
+        "weight": 500,
+        "size": 19,
+        "tracking": 0.12,
+        "case": "upper"
+      },
+      "tile": {
+        "family": "Space Grotesk",
+        "weight": 600,
+        "size": 24
+      }
+    },
+    "colors": {
+      "text": "#F2F4FFFF",
+      "soft": "#C9CCE8FF",
+      "muted": "#8E92B8FF",
+      "accent": "#5CE1E6FF",
+      "hot": "#FF4FA3FF",
+      "glow": "#5CE1E6FF",
+      "panel": "#0B0A18D9",
+      "edge": "#5CE1E640",
+      "shade": "#00000099"
+    },
+    "radii": {
+      "tile": 14,
+      "panel": 20
+    },
+    "motion": {
+      "entrance": {
+        "type": "wipe",
+        "durationMs": 560,
+        "staggerMs": 60,
+        "delayMs": 150
+      },
+      "focus": {
+        "type": "glow",
+        "scale": 1.07,
+        "color": "glow",
+        "durationMs": 200
+      },
+      "ambient": {
+        "type": "none"
+      },
+      "launch": {
+        "type": "iris",
+        "durationMs": 420,
+        "color": "hot"
+      }
+    }
+  },
+  "focus": {
+    "initial": "dock",
+    "overrides": [
+      {
+        "from": "dock",
+        "dir": "up",
+        "to": "system"
+      },
+      {
+        "from": "system",
+        "dir": "down",
+        "to": "dock"
+      },
+      {
+        "from": "dock",
+        "dir": "down",
+        "to": "dock"
+      },
+      {
+        "from": "system",
+        "dir": "up",
+        "to": "system"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ground",
+      "type": "gradient",
+      "colors": [
+        "#120B1CFF",
+        "#05050AFF"
+      ],
+      "angle": 170
+    }
+  ],
+  "surfaces": {
+    "home": {
+      "background": {
+        "source": "ground",
+        "scrim": 0.18,
+        "scrimColor": "#000000FF"
+      },
+      "widgets": [
+        {
+          "id": "kicker",
+          "type": "text",
+          "rect": {
+            "x": 120,
+            "y": 92,
+            "w": 800,
+            "h": 30
+          },
+          "z": 2,
+          "style": {
+            "color": "hot",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "kicker"
+          },
+          "props": {
+            "text": "Night drive  //  {place}"
+          }
+        },
+        {
+          "id": "system",
+          "type": "system",
+          "rect": {
+            "x": 1380,
+            "y": 80,
+            "w": 420,
+            "h": 60
+          },
+          "z": 2,
+          "style": {
+            "color": "soft",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "label",
+            "align": "end"
+          },
+          "props": {
+            "items": [
+              "search",
+              "inputs",
+              "network",
+              "settings"
+            ],
+            "facts": [],
+            "style": "icon"
+          },
+          "focusable": true,
+          "focusScope": true,
+          "axis": "horizontal"
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "rect": {
+            "x": 108,
+            "y": 560,
+            "w": 980,
+            "h": 180
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "display",
+            "shadow": "shade"
+          },
+          "props": {
+            "format": "12h",
+            "face": "digital",
+            "showSeconds": false,
+            "showMeridiem": false
+          },
+          "motion": {
+            "entrance": "blur"
+          }
+        },
+        {
+          "id": "date",
+          "type": "date",
+          "rect": {
+            "x": 124,
+            "y": 748,
+            "w": 800,
+            "h": 48
+          },
+          "z": 2,
+          "style": {
+            "color": "soft",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "headline"
+          },
+          "props": {
+            "pattern": "EEEE d MMMM"
+          }
+        },
+        {
+          "id": "panel",
+          "type": "text",
+          "rect": {
+            "x": 1212,
+            "y": 546,
+            "w": 616,
+            "h": 282
+          },
+          "z": 1,
+          "props": {
+            "text": ""
+          },
+          "style": {
+            "background": "panel",
+            "border": "edge",
+            "borderWidth": 1,
+            "radius": "panel"
+          }
+        },
+        {
+          "id": "weather",
+          "type": "weather",
+          "rect": {
+            "x": 1240,
+            "y": 560,
+            "w": 560,
+            "h": 180
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "temp",
+            "font2": "label",
+            "align": "end",
+            "shadow": "shade"
+          },
+          "props": {
+            "style": "glyph",
+            "showHighLow": true,
+            "showPlace": false,
+            "icons": "meteocons-line"
+          }
+        },
+        {
+          "id": "rule",
+          "type": "divider",
+          "rect": {
+            "x": 1240,
+            "y": 756,
+            "w": 560,
+            "h": 1
+          },
+          "z": 2,
+          "style": {
+            "color": "edge"
+          },
+          "props": {
+            "orientation": "horizontal",
+            "thickness": 1
+          }
+        },
+        {
+          "id": "days",
+          "type": "forecast",
+          "rect": {
+            "x": 1240,
+            "y": 770,
+            "w": 560,
+            "h": 40
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "label",
+            "font2": "label"
+          },
+          "props": {
+            "days": 4,
+            "style": "columns",
+            "icons": "meteocons-line"
+          }
+        },
+        {
+          "id": "dock",
+          "type": "dock",
+          "rect": {
+            "x": 120,
+            "y": 860,
+            "w": 1680,
+            "h": 150
+          },
+          "z": 3,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "tile",
+            "radius": "tile"
+          },
+          "props": {
+            "apps": [],
+            "tileStyle": "banner",
+            "columns": 0,
+            "spacing": 28,
+            "showLabels": false
+          },
+          "focusable": true,
+          "focusScope": true,
+          "axis": "horizontal"
+        }
+      ]
+    },
+    "screensaver": {
+      "background": {
+        "source": "ground",
+        "scrim": 0.1,
+        "scrimColor": "#000000FF"
+      },
+      "widgets": [
+        {
+          "id": "ss-clock",
+          "type": "clock",
+          "rect": {
+            "x": 108,
+            "y": 720,
+            "w": 980,
+            "h": 180
+          },
+          "z": 2,
+          "style": {
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "display"
+          },
+          "props": {
+            "format": "12h",
+            "face": "digital",
+            "showSeconds": false,
+            "showMeridiem": false
+          }
+        },
+        {
+          "id": "ss-date",
+          "type": "date",
+          "rect": {
+            "x": 124,
+            "y": 906,
+            "w": 800,
+            "h": 48
+          },
+          "z": 2,
+          "style": {
+            "color": "soft",
+            "muted": "muted",
+            "accent": "accent",
+            "font": "headline"
+          },
+          "props": {
+            "pattern": "EEEE d MMMM"
+          }
+        }
+      ],
+      "motion": {
+        "entrance": {
+          "type": "fade",
+          "durationMs": 1200,
+          "staggerMs": 150,
+          "delayMs": 300
+        }
+      }
+    }
+  }
+}

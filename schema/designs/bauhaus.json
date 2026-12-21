@@ -1,0 +1,423 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "bauhaus",
+  "name": "Bauhaus",
+  "designer": "Remotif",
+  "version": 2,
+  "inspiration": "Herbert Bayer's Bauhaus posters and Josef Albers's interaction of colour",
+  "description": "Primary geometry that slowly shifts behind a word clock. Apps become bold colour blocks set in heavy type, and a calendar sits inside the sun."
+ },
+ "theme": {
+  "fonts": {
+   "words": {
+    "family": "Syne",
+    "weight": 800,
+    "size": 88,
+    "tracking": -0.02,
+    "lineHeight": 0.98,
+    "case": "upper"
+   },
+   "block": {
+    "family": "Syne",
+    "weight": 700,
+    "size": 40,
+    "tracking": -0.01
+   },
+   "body": {
+    "family": "Bricolage Grotesque",
+    "weight": 500,
+    "size": 26,
+    "axes": {
+     "wdth": 90,
+     "opsz": 24
+    }
+   },
+   "label": {
+    "family": "Syne",
+    "weight": 700,
+    "size": 15,
+    "tracking": 0.16,
+    "case": "upper"
+   },
+   "cal": {
+    "family": "Bricolage Grotesque",
+    "weight": 600,
+    "size": 22,
+    "axes": {
+     "wdth": 85,
+     "opsz": 12
+    }
+   }
+  },
+  "colors": {
+   "ground": "#211F1BFF",
+   "text": "#F1E9DAFF",
+   "muted": "#F1E9DA2E",
+   "accent": "#D94F30FF",
+   "red": "#D94F30FF",
+   "yellow": "#F2B33DFF",
+   "blue": "#2F5DA8FF",
+   "cream": "#F1E9DAFF",
+   "ink": "#211F1BFF",
+   "ink2": "#211F1B99",
+   "dim": "#F1E9DA99"
+  },
+  "radii": {
+   "none": 0
+  },
+  "motion": {
+   "launch": {"type": "zoom", "durationMs": 380},
+   "entrance": {
+    "type": "drop",
+    "durationMs": 900,
+    "staggerMs": 80,
+    "delayMs": 60
+   },
+   "focus": {
+    "type": "tilt",
+    "scale": 1.06,
+    "durationMs": 260
+   },
+   "ambient": {
+    "type": "shapes",
+    "speed": 0.5,
+    "intensity": 0.6,
+    "overlay": "grain",
+    "overlayIntensity": 0.12
+   }
+  }
+ },
+ "sources": [
+  {
+   "id": "ground",
+   "type": "solid",
+   "color": "#211F1BFF"
+  }
+ ],
+ "focus": {
+  "initial": "blocks",
+  "overrides": [
+   {
+    "from": "blocks",
+    "dir": "up",
+    "to": "tools"
+   },
+   {
+    "from": "tools",
+    "dir": "down",
+    "to": "blocks"
+   }
+  ]
+ },
+ "surfaces": {
+  "home": {
+   "background": {
+    "source": "ground"
+   },
+   "widgets": [
+    {
+     "id": "sun-disc",
+     "type": "shape",
+     "rect": {
+      "x": 1220,
+      "y": -150,
+      "w": 760,
+      "h": 760
+     },
+     "z": 1,
+     "props": {
+      "kind": "circle",
+      "fill": "yellow"
+     }
+    },
+    {
+     "id": "red-half",
+     "type": "shape",
+     "rect": {
+      "x": 1050,
+      "y": 560,
+      "w": 460,
+      "h": 230
+     },
+     "z": 2,
+     "props": {
+      "kind": "semicircle",
+      "fill": "red"
+     }
+    },
+    {
+     "id": "blue-square",
+     "type": "shape",
+     "rect": {
+      "x": 1560,
+      "y": 600,
+      "w": 230,
+      "h": 230
+     },
+     "z": 2,
+     "props": {
+      "kind": "square",
+      "fill": "blue",
+      "rotation": 14
+     }
+    },
+    {
+     "id": "cream-ring",
+     "type": "shape",
+     "rect": {
+      "x": 1030,
+      "y": 430,
+      "w": 150,
+      "h": 150
+     },
+     "z": 2,
+     "props": {
+      "kind": "ring",
+      "fill": "cream"
+     }
+    },
+    {
+     "id": "bar",
+     "type": "shape",
+     "rect": {
+      "x": 96,
+      "y": 620,
+      "w": 560,
+      "h": 10
+     },
+     "z": 2,
+     "props": {
+      "kind": "line",
+      "fill": "cream"
+     }
+    },
+    {
+     "id": "wordclock",
+     "type": "clock",
+     "rect": {
+      "x": 96,
+      "y": 96,
+      "w": 900,
+      "h": 500
+     },
+     "z": 10,
+     "props": {
+      "face": "words",
+      "format": "12h"
+     },
+     "style": {
+      "font": "words",
+      "color": "text",
+      "muted": "muted"
+     }
+    },
+    {
+     "id": "month",
+     "type": "calendar",
+     "rect": {
+      "x": 1380,
+      "y": 150,
+      "w": 420,
+      "h": 330
+     },
+     "z": 10,
+     "props": {
+      "startOfWeek": "monday"
+     },
+     "style": {
+      "font": "cal",
+      "font2": "label",
+      "color": "ink",
+      "muted": "ink2",
+      "accent": "red"
+     }
+    },
+    {
+     "id": "year",
+     "type": "progress",
+     "rect": {
+      "x": 96,
+      "y": 648,
+      "w": 560,
+      "h": 40
+     },
+     "z": 10,
+     "props": {
+      "kind": "year",
+      "style": "dots",
+      "label": "{year}"
+     },
+     "style": {
+      "font": "label",
+      "color": "text",
+      "muted": "muted",
+      "accent": "yellow"
+     }
+    },
+    {
+     "id": "weather",
+     "type": "weather",
+     "rect": {
+      "x": 690,
+      "y": 616,
+      "w": 330,
+      "h": 130
+     },
+     "z": 10,
+     "props": {
+      "style": "glyph",
+      "showHighLow": true,
+      "showPlace": false
+     },
+     "style": {
+      "font": "block",
+      "font2": "label",
+      "color": "text",
+      "muted": "dim",
+      "accent": "yellow"
+     }
+    },
+    {
+     "id": "tools",
+     "type": "system",
+     "rect": {
+      "x": 96,
+      "y": 40,
+      "w": 520,
+      "h": 40
+     },
+     "z": 12,
+     "props": {
+      "items": [
+       "inputs",
+       "network",
+       "settings"
+      ],
+      "style": "text"
+     },
+     "style": {
+      "font": "label",
+      "color": "dim",
+      "accent": "yellow"
+     },
+     "focusable": true,
+     "focusScope": true
+    },
+    {
+     "id": "blocks",
+     "type": "dock",
+     "rect": {
+      "x": 96,
+      "y": 790,
+      "w": 1728,
+      "h": 240
+     },
+     "z": 20,
+     "props": {
+      "apps": [],
+      "tileStyle": "swatch",
+      "columns": 4,
+      "spacing": 24,
+      "showLabels": true,
+      "palette": [
+       "red",
+       "yellow",
+       "blue",
+       "cream"
+      ]
+     },
+     "style": {
+      "font": "block",
+      "font2": "label",
+      "color": "ink",
+      "radius": "none"
+     },
+     "focusable": true,
+     "focusScope": true
+    }
+   ]
+  },
+  "screensaver": {
+   "background": {
+    "source": "ground"
+   },
+   "motion": {
+    "ambient": {
+     "type": "shapes",
+     "speed": 0.35,
+     "intensity": 0.9
+    }
+   },
+   "widgets": [
+    {
+     "id": "ss-sun",
+     "type": "shape",
+     "rect": {
+      "x": 1180,
+      "y": 120,
+      "w": 640,
+      "h": 640
+     },
+     "z": 1,
+     "props": {
+      "kind": "circle",
+      "fill": "yellow"
+     }
+    },
+    {
+     "id": "ss-red",
+     "type": "shape",
+     "rect": {
+      "x": 120,
+      "y": 640,
+      "w": 520,
+      "h": 260
+     },
+     "z": 1,
+     "props": {
+      "kind": "semicircle",
+      "fill": "red"
+     }
+    },
+    {
+     "id": "ss-blue",
+     "type": "shape",
+     "rect": {
+      "x": 820,
+      "y": 720,
+      "w": 220,
+      "h": 220
+     },
+     "z": 1,
+     "props": {
+      "kind": "square",
+      "fill": "blue",
+      "rotation": 20
+     }
+    },
+    {
+     "id": "ss-words",
+     "type": "clock",
+     "rect": {
+      "x": 120,
+      "y": 120,
+      "w": 1000,
+      "h": 480
+     },
+     "z": 10,
+     "props": {
+      "face": "words",
+      "format": "12h"
+     },
+     "style": {
+      "font": "words",
+      "size": 92,
+      "color": "text",
+      "muted": "muted"
+     }
+    }
+   ]
+  }
+ }
+}

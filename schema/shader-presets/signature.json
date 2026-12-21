@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "description": "Tuned native shader looks from the Remotif Signature work. Each value is a complete design-v1 root `shader` object; copy it into a design and keep a surfaces.*.background gradient as the fallback. Verified on a Sony BRAVIA 4K VH2 (Mali-G52) at 60 fps.",
+  "presets": [
+    {
+      "id": "signature-silk",
+      "name": "Signature silk",
+      "note": "Folded gold satin on the right two thirds; the Remotif Signature default.",
+      "shader": {
+        "name": "silk",
+        "speed": 0.1,
+        "softness": 0.06,
+        "deformation": 0.58,
+        "intensity": 0.72,
+        "reducedMotion": false,
+        "colors": [
+          "#ECAA5C",
+          "#55300F",
+          "#2A170A",
+          "#160D06",
+          "#FFF2D6"
+        ],
+        "background": [
+          "#17130E",
+          "#0B0907"
+        ]
+      }
+    },
+    {
+      "id": "molten-gold-blob",
+      "name": "Molten gold blob",
+      "note": "Bright saturated gold blob; bold, very warm, softer edge.",
+      "shader": {
+        "name": "blob",
+        "speed": 0.3,
+        "softness": 0.08,
+        "deformation": 0.72,
+        "intensity": 0.78,
+        "reducedMotion": false,
+        "colors": [
+          "#FFA82E",
+          "#2A1404",
+          "#1E1209",
+          "#0F0A06",
+          "#FFD99A"
+        ],
+        "background": [
+          "#17130E",
+          "#0B0907"
+        ]
+      }
+    },
+    {
+      "id": "bronze-pebble-blob",
+      "name": "Bronze pebble blob",
+      "note": "Calm rounded bronze form with a warm halo behind left-side text.",
+      "shader": {
+        "name": "blob",
+        "speed": 0.1,
+        "softness": 0.06,
+        "deformation": 0.42,
+        "intensity": 0.42,
+        "reducedMotion": false,
+        "colors": [
+          "#E8982A",
+          "#3A1C05",
+          "#3A2210",
+          "#1C1009",
+          "#FFD58A"
+        ],
+        "background": [
+          "#17130E",
+          "#0B0907"
+        ]
+      }
+    },
+    {
+      "id": "amber-haze-blob",
+      "name": "Amber haze blob",
+      "note": "Very soft amber light field; ambient and quiet.",
+      "shader": {
+        "name": "blob",
+        "speed": 0.38,
+        "softness": 0.55,
+        "deformation": 0.62,
+        "intensity": 0.85,
+        "reducedMotion": false,
+        "colors": [
+          "#F0B45C",
+          "#6E4114",
+          "#3A2410",
+          "#1E140B",
+          "#FFF1D6"
+        ],
+        "background": [
+          "#17130E",
+          "#0B0907"
+        ]
+      }
+    }
+  ]
+}

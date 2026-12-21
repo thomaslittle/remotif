@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "surfaces": { "home": { "widgets": [
+    { "id": "t", "type": "text" },
+    { "id": "c", "type": "clock" }
+  ] } }
+}

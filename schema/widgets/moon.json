@@ -1,0 +1,43 @@
+{
+  "type": "moon",
+  "title": "Moon phase",
+  "minSize": {
+    "w": 120,
+    "h": 40
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "disc",
+        "line"
+      ],
+      "default": "disc"
+    },
+    {
+      "name": "showName",
+      "kind": "bool",
+      "default": true
+    },
+    {
+      "name": "showIllumination",
+      "kind": "bool",
+      "default": true
+    },
+    {
+      "name": "artwork",
+      "kind": "enum",
+      "values": [
+        "flat",
+        "nasa_nearside",
+        "nasa_hourly"
+      ],
+      "default": "flat",
+      "description": "nasa_nearside uses a bundled NASA LRO-derived near-side image, clipped by the live phase; requires launcher versionCode 20+. nasa_hourly uses NASA SVS Dial-A-Moon model frames and needs launcher 22+; fixed validated NASA source, with bundled fallback"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "display_name": "Remotif",
+  "short_id": "remotif",
+  "data_folder": "Remotif",
+  "android_application_id": "dev.remotif.launcher",
+  "legacy_android_application_ids": [
+    "dev.tvstudio.launcher",
+    "com.gathin.tvhome"
+  ],
+  "hook": "Remove the ads from your TV in 2 minutes. No root. Undo anytime.",
+  "export_headline": "No more ads on my TV",
+  "selected_changes_headline": "My TV, my choices",
+  "selected_changes_hook": "Selected changes applied. No root. Undo anytime."
+}

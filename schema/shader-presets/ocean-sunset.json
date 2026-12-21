@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "description": "Live TV-profile environment scenes. Each value is a complete design-v1 root `shader` object; copy it into a design and keep a surfaces.*.background gradient as the fallback. Ocean is a reduced-profile adaptation inspired by Humpalumps/Ultra-Water (MIT); it is not the upstream FFT pipeline.",
+  "presets": [
+    {
+      "id": "ocean-sunset",
+      "name": "Open ocean sunset",
+      "note": "Low sun, broken glitter path, crest foam and warm haze. 640x360 TV profile; measure with read_shader_diagnostics before promising a frame rate.",
+      "shader": {
+        "name": "ocean",
+        "speed": 0.35,
+        "softness": 0.55,
+        "deformation": 0.5,
+        "intensity": 0.8,
+        "reducedMotion": false,
+        "colors": [
+          "#061A2B",
+          "#FF7A3D",
+          "#0E5A6E",
+          "#141B3D",
+          "#FFD9A0"
+        ],
+        "background": [
+          "#0A1026",
+          "#F2793F"
+        ],
+        "params": [9, 0.55, -0.36, 4.3, 0.5, 0.55, 1.0, 0.6],
+        "size": [640, 360],
+        "adaptive": true
+      }
+    }
+  ]
+}

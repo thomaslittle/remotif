@@ -1,0 +1,404 @@
+{
+  "type": "dock",
+  "title": "Dock",
+  "minSize": {
+    "w": 720,
+    "h": 96
+  },
+  "focusable": true,
+  "focusScope": true,
+  "axis": "horizontal",
+  "properties": [
+    {
+      "name": "apps",
+      "kind": "idList",
+      "default": []
+    },
+    {
+      "name": "showAll",
+      "kind": "bool",
+      "default": false
+    },
+    {
+      "name": "limit",
+      "kind": "int",
+      "default": 0
+    },
+    {
+      "name": "columns",
+      "kind": "int",
+      "default": 0
+    },
+    {
+      "name": "tileStyle",
+      "kind": "enum",
+      "values": [
+        "banner",
+        "icon",
+        "circle",
+        "text",
+        "index",
+        "row",
+        "swatch",
+        "poster",
+        "shard"
+      ],
+      "default": "banner"
+    },
+    {
+      "name": "spacing",
+      "kind": "int",
+      "default": 28
+    },
+    {
+      "name": "palette",
+      "kind": "strList",
+      "default": []
+    },
+    {
+      "name": "bodyOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 1.0,
+      "description": "App-card body opacity. 1 keeps the current opaque card; lower values reveal the shared backdrop while titles, icons and art stay opaque."
+    },
+    {
+      "name": "backdropBlur",
+      "kind": "double",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 32.0,
+      "description": "Genuine per-card backdrop blur radius in canvas pixels (0 off). One shared low-resolution background snapshot feeds every card; API 31+ only."
+    },
+    {
+      "name": "showIcon",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the app's icon on the tile (art fallback, foot logo, or icon tile). Off removes the icon only."
+    },
+    {
+      "name": "showTitle",
+      "kind": "bool",
+      "default": true,
+      "description": "Show the app title. When omitted, each tile style keeps its historical title/label behaviour; once set, this is the single title visibility control for every style."
+    },
+    {
+      "name": "tileCaption",
+      "kind": "str",
+      "default": "",
+      "description": "Shard-only caption under the title; {n} is the two-digit index."
+    },
+    {
+      "name": "showIndexBadge",
+      "kind": "bool",
+      "default": true,
+      "description": "Hide only the decorative index badge (the shard tile's accent triangle and numeral). The app, caption, icon and focus are unchanged."
+    },
+    {
+      "name": "iconSize",
+      "kind": "int",
+      "default": 64
+    },
+    {
+      "name": "titleSize",
+      "kind": "int",
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "description": "Title size in canvas pixels, 0 = automatic (the style font)."
+    },
+    {
+      "name": "captionSize",
+      "kind": "int",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "description": "Caption size in canvas pixels, 0 = automatic (font2)."
+    },
+    {
+      "name": "iconOffsetX",
+      "kind": "int",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "description": "Horizontal icon offset in canvas pixels."
+    },
+    {
+      "name": "iconOffsetY",
+      "kind": "int",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "description": "Vertical icon offset in canvas pixels."
+    },
+    {
+      "name": "titleOffsetX",
+      "kind": "int",
+      "default": 0,
+      "min": -200,
+      "max": 200,
+      "description": "Horizontal title offset in canvas pixels."
+    },
+    {
+      "name": "titleOffsetY",
+      "kind": "int",
+      "default": 0,
+      "min": -200,
+      "max": 200,
+      "description": "Vertical title offset in canvas pixels."
+    },
+    {
+      "name": "captionOffsetX",
+      "kind": "int",
+      "default": 0,
+      "min": -200,
+      "max": 200,
+      "description": "Horizontal caption offset in canvas pixels."
+    },
+    {
+      "name": "captionOffsetY",
+      "kind": "int",
+      "default": 0,
+      "min": -200,
+      "max": 200,
+      "description": "Vertical caption offset in canvas pixels."
+    },
+    {
+      "name": "titleMaxLines",
+      "kind": "int",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "description": "Maximum title lines, 0 = the tile style's default (2 on shard/swatch, 1 elsewhere)."
+    },
+    {
+      "name": "titleLineSpacing",
+      "kind": "double",
+      "default": -1,
+      "min": -1,
+      "max": 2,
+      "description": "Title line-spacing multiplier, -1 = the tile style's default."
+    },
+    {
+      "name": "footerRuleInset",
+      "kind": "int",
+      "default": -1,
+      "min": 0,
+      "max": 200,
+      "description": "Right inset in canvas pixels (the 1920-wide design units used by spacing and iconSize) for the shard card's footer rule. -1 (default) is auto: reserve the badge width only when the index badge is drawn, otherwise reach the card's right edge. 0-200 sets an explicit inset from that same endpoint."
+    },
+    {
+      "name": "footerRuleThickness",
+      "kind": "double",
+      "default": 1.5,
+      "min": 0,
+      "max": 12,
+      "description": "Shard footer-rule thickness in canvas pixels; 0 hides it."
+    },
+    {
+      "name": "footerRuleColor",
+      "kind": "colorToken",
+      "default": "",
+      "description": "Shard footer-rule colour token or literal; empty uses the style colour."
+    },
+    {
+      "name": "footerRuleOpacity",
+      "kind": "double",
+      "default": 0.227,
+      "min": 0,
+      "max": 1,
+      "description": "Shard footer-rule opacity, 0-1."
+    },
+    {
+      "name": "sideShade",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the shard card's left-edge side shading. Pure decoration; off removes the shading and leaves the rest of the card unchanged."
+    },
+    {
+      "name": "sideShadeOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Peak opacity of the shard card's side shading, 0-1, default 1."
+    },
+    {
+      "name": "sideShadeExtent",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 1,
+      "description": "Fraction of the shard card width the side shading fades across, 0.2-1, default 1. The gradient always reaches transparent at that edge, so there is no hard cutoff; 1 fades across the full card."
+    },
+    {
+      "name": "reflection",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the shard card's floor reflection. Off removes the reflection and keeps the card where it is."
+    },
+    {
+      "name": "reflectionHeight",
+      "kind": "double",
+      "default": -1,
+      "min": -1,
+      "max": 0.5,
+      "description": "Reflection height as a fraction of tile height, -1 = fill the space below the card and gap."
+    },
+    {
+      "name": "reflectionGap",
+      "kind": "int",
+      "default": -1,
+      "min": -1,
+      "max": 100,
+      "description": "Gap above the shard reflection in canvas pixels, -1 = automatic."
+    },
+    {
+      "name": "reflectionOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Shard reflection opacity, 0-1."
+    },
+    {
+      "name": "rim",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the shard card's top and leading rim light."
+    },
+    {
+      "name": "rimOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Shard rim-light opacity, 0-1."
+    },
+    {
+      "name": "watermark",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the shard card's tilted name watermark."
+    },
+    {
+      "name": "watermarkOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Watermark opacity relative to its faint default, 0-1."
+    },
+    {
+      "name": "watermarkAngle",
+      "kind": "double",
+      "default": -14,
+      "min": -180,
+      "max": 180,
+      "description": "Watermark rotation in degrees."
+    },
+    {
+      "name": "watermarkSize",
+      "kind": "double",
+      "default": 0.34,
+      "min": 0.05,
+      "max": 1,
+      "description": "Watermark text size as a fraction of card height."
+    },
+    {
+      "name": "watermarkX",
+      "kind": "double",
+      "default": 0.12,
+      "min": -0.5,
+      "max": 1.5,
+      "description": "Watermark x position as a fraction of card width."
+    },
+    {
+      "name": "watermarkY",
+      "kind": "double",
+      "default": 0.72,
+      "min": -0.5,
+      "max": 1.5,
+      "description": "Watermark y position as a fraction of card height."
+    },
+    {
+      "name": "hexOrnament",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the shard card's hexagon ornament."
+    },
+    {
+      "name": "hexOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Hexagon ornament opacity relative to its faint default, 0-1."
+    },
+    {
+      "name": "hexColor",
+      "kind": "colorToken",
+      "default": "",
+      "description": "Hexagon ornament colour token or literal; empty uses the style colour."
+    },
+    {
+      "name": "hexSize",
+      "kind": "double",
+      "default": 0.085,
+      "min": 0.02,
+      "max": 0.3,
+      "description": "Hexagon radius as a fraction of card height."
+    },
+    {
+      "name": "art",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the shard card's key art (banner, or the icon fallback)."
+    },
+    {
+      "name": "artHeight",
+      "kind": "double",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "description": "Key-art height as a fraction of card height."
+    },
+    {
+      "name": "artOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Key-art opacity, 0-1."
+    },
+    {
+      "name": "artDissolve",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "How strongly key art dissolves into the card body, 0 = none, 1 = full."
+    },
+    {
+      "name": "titleShadow",
+      "kind": "bool",
+      "default": true,
+      "description": "Draw the shard title's drop shadow."
+    },
+    {
+      "name": "titleShadowOpacity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Shard title-shadow opacity, 0-1."
+    },
+    {
+      "name": "iconFrame",
+      "kind": "bool",
+      "default": false,
+      "description": "Shard-only keyline frame around the app's foot icon."
+    }
+  ]
+}

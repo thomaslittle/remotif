@@ -1,0 +1,37 @@
+{
+  "type": "onthisday",
+  "title": "On this day",
+  "minSize": {
+    "w": 480,
+    "h": 120
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "count",
+      "kind": "int",
+      "default": 5
+    },
+    {
+      "name": "rotateSeconds",
+      "kind": "int",
+      "default": 20
+    },
+    {
+      "name": "showYear",
+      "kind": "bool",
+      "default": true
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "lead",
+        "list"
+      ],
+      "default": "lead"
+    }
+  ]
+}

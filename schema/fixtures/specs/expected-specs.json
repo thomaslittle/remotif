@@ -1,0 +1,1466 @@
+{
+  "applist": {
+    "minSize": {
+      "w": 960,
+      "h": 540
+    },
+    "focusable": true,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "exclude",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "pinned",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "limit",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "columns",
+        "kind": "int",
+        "default": 5
+      },
+      {
+        "name": "rows",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "tileStyle",
+        "kind": "enum",
+        "default": "banner"
+      },
+      {
+        "name": "spacing",
+        "kind": "int",
+        "default": 24
+      },
+      {
+        "name": "endPadding",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "orientation",
+        "kind": "enum",
+        "default": "vertical"
+      },
+      {
+        "name": "palette",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "bodyOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "backdropBlur",
+        "kind": "double",
+        "default": 0.0
+      },
+      {
+        "name": "showIcon",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "showTitle",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "tileCaption",
+        "kind": "str",
+        "default": ""
+      },
+      {
+        "name": "showIndexBadge",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "iconSize",
+        "kind": "int",
+        "default": 72
+      },
+      {
+        "name": "titleSize",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "captionSize",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "iconOffsetX",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "iconOffsetY",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleOffsetX",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleOffsetY",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "captionOffsetX",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "captionOffsetY",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleMaxLines",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleLineSpacing",
+        "kind": "double",
+        "default": -1
+      },
+      {
+        "name": "footerRuleInset",
+        "kind": "int",
+        "default": -1
+      },
+      {
+        "name": "footerRuleThickness",
+        "kind": "double",
+        "default": 1.5
+      },
+      {
+        "name": "footerRuleColor",
+        "kind": "colorToken",
+        "default": ""
+      },
+      {
+        "name": "footerRuleOpacity",
+        "kind": "double",
+        "default": 0.227
+      },
+      {
+        "name": "sideShade",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "sideShadeOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "sideShadeExtent",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "reflection",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "reflectionHeight",
+        "kind": "double",
+        "default": -1
+      },
+      {
+        "name": "reflectionGap",
+        "kind": "int",
+        "default": -1
+      },
+      {
+        "name": "reflectionOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "rim",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "rimOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "watermark",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "watermarkOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "watermarkAngle",
+        "kind": "double",
+        "default": -14
+      },
+      {
+        "name": "watermarkSize",
+        "kind": "double",
+        "default": 0.34
+      },
+      {
+        "name": "watermarkX",
+        "kind": "double",
+        "default": 0.12
+      },
+      {
+        "name": "watermarkY",
+        "kind": "double",
+        "default": 0.72
+      },
+      {
+        "name": "hexOrnament",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "hexOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "hexColor",
+        "kind": "colorToken",
+        "default": ""
+      },
+      {
+        "name": "hexSize",
+        "kind": "double",
+        "default": 0.085
+      },
+      {
+        "name": "art",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "artHeight",
+        "kind": "double",
+        "default": 0.6
+      },
+      {
+        "name": "artOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "artDissolve",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "titleShadow",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "titleShadowOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "iconFrame",
+        "kind": "bool",
+        "default": false
+      }
+    ]
+  },
+  "calendar": {
+    "minSize": {
+      "w": 280,
+      "h": 240
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "startOfWeek",
+        "kind": "enum",
+        "default": "monday"
+      },
+      {
+        "name": "showWeekNumbers",
+        "kind": "bool",
+        "default": false
+      }
+    ]
+  },
+  "canvas": {
+    "minSize": {
+      "w": 40,
+      "h": 40
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "fps",
+        "kind": "int",
+        "default": 30
+      },
+      {
+        "name": "audio",
+        "kind": "bool",
+        "default": false
+      },
+      {
+        "name": "backdrop",
+        "kind": "bool",
+        "default": false
+      }
+    ]
+  },
+  "caption": {
+    "minSize": {
+      "w": 240,
+      "h": 40
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "source",
+        "kind": "str",
+        "default": ""
+      },
+      {
+        "name": "showCredit",
+        "kind": "bool",
+        "default": true
+      }
+    ]
+  },
+  "clock": {
+    "minSize": {
+      "w": 320,
+      "h": 120
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "format",
+        "kind": "enum",
+        "default": "24h"
+      },
+      {
+        "name": "showSeconds",
+        "kind": "bool",
+        "default": false
+      },
+      {
+        "name": "showDate",
+        "kind": "bool",
+        "default": false
+      },
+      {
+        "name": "face",
+        "kind": "enum",
+        "default": "digital"
+      },
+      {
+        "name": "showMeridiem",
+        "kind": "bool",
+        "default": true
+      }
+    ]
+  },
+  "date": {
+    "minSize": {
+      "w": 200,
+      "h": 40
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "pattern",
+        "kind": "str",
+        "default": "EEEE d MMMM"
+      }
+    ]
+  },
+  "divider": {
+    "minSize": {
+      "w": 64,
+      "h": 8
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "orientation",
+        "kind": "enum",
+        "default": "horizontal"
+      },
+      {
+        "name": "color",
+        "kind": "colorToken",
+        "default": "text.dim"
+      },
+      {
+        "name": "thickness",
+        "kind": "int",
+        "default": 2
+      }
+    ]
+  },
+  "dock": {
+    "minSize": {
+      "w": 720,
+      "h": 96
+    },
+    "focusable": true,
+    "focusScope": true,
+    "axis": "horizontal",
+    "properties": [
+      {
+        "name": "apps",
+        "kind": "idList",
+        "default": []
+      },
+      {
+        "name": "showAll",
+        "kind": "bool",
+        "default": false
+      },
+      {
+        "name": "limit",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "columns",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "tileStyle",
+        "kind": "enum",
+        "default": "banner"
+      },
+      {
+        "name": "spacing",
+        "kind": "int",
+        "default": 28
+      },
+      {
+        "name": "palette",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "bodyOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "backdropBlur",
+        "kind": "double",
+        "default": 0.0
+      },
+      {
+        "name": "showIcon",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "showTitle",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "tileCaption",
+        "kind": "str",
+        "default": ""
+      },
+      {
+        "name": "showIndexBadge",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "iconSize",
+        "kind": "int",
+        "default": 64
+      },
+      {
+        "name": "titleSize",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "captionSize",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "iconOffsetX",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "iconOffsetY",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleOffsetX",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleOffsetY",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "captionOffsetX",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "captionOffsetY",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleMaxLines",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "name": "titleLineSpacing",
+        "kind": "double",
+        "default": -1
+      },
+      {
+        "name": "footerRuleInset",
+        "kind": "int",
+        "default": -1
+      },
+      {
+        "name": "footerRuleThickness",
+        "kind": "double",
+        "default": 1.5
+      },
+      {
+        "name": "footerRuleColor",
+        "kind": "colorToken",
+        "default": ""
+      },
+      {
+        "name": "footerRuleOpacity",
+        "kind": "double",
+        "default": 0.227
+      },
+      {
+        "name": "sideShade",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "sideShadeOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "sideShadeExtent",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "reflection",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "reflectionHeight",
+        "kind": "double",
+        "default": -1
+      },
+      {
+        "name": "reflectionGap",
+        "kind": "int",
+        "default": -1
+      },
+      {
+        "name": "reflectionOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "rim",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "rimOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "watermark",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "watermarkOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "watermarkAngle",
+        "kind": "double",
+        "default": -14
+      },
+      {
+        "name": "watermarkSize",
+        "kind": "double",
+        "default": 0.34
+      },
+      {
+        "name": "watermarkX",
+        "kind": "double",
+        "default": 0.12
+      },
+      {
+        "name": "watermarkY",
+        "kind": "double",
+        "default": 0.72
+      },
+      {
+        "name": "hexOrnament",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "hexOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "hexColor",
+        "kind": "colorToken",
+        "default": ""
+      },
+      {
+        "name": "hexSize",
+        "kind": "double",
+        "default": 0.085
+      },
+      {
+        "name": "art",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "artHeight",
+        "kind": "double",
+        "default": 0.6
+      },
+      {
+        "name": "artOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "artDissolve",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "titleShadow",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "titleShadowOpacity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "iconFrame",
+        "kind": "bool",
+        "default": false
+      }
+    ]
+  },
+  "forecast": {
+    "minSize": {
+      "w": 320,
+      "h": 120
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "days",
+        "kind": "int",
+        "default": 5
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "columns"
+      },
+      {
+        "name": "icons",
+        "kind": "enum",
+        "default": "glyph"
+      }
+    ]
+  },
+  "greeting": {
+    "minSize": {
+      "w": 200,
+      "h": 40
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "morning",
+        "kind": "str",
+        "default": "Good morning"
+      },
+      {
+        "name": "afternoon",
+        "kind": "str",
+        "default": "Good afternoon"
+      },
+      {
+        "name": "evening",
+        "kind": "str",
+        "default": "Good evening"
+      },
+      {
+        "name": "night",
+        "kind": "str",
+        "default": "Good night"
+      },
+      {
+        "name": "name",
+        "kind": "str",
+        "default": ""
+      }
+    ]
+  },
+  "hardware": {
+    "minSize": {
+      "w": 360,
+      "h": 104
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "metrics",
+        "kind": "strList",
+        "default": [
+          "cpu_temp",
+          "gpu_temp",
+          "cpu_util",
+          "gpu_util",
+          "ram_usage"
+        ]
+      },
+      {
+        "name": "hidden",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "labels",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "colors",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "units",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "warnings",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "criticals",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "chartStyle",
+        "kind": "enum",
+        "default": "filled"
+      },
+      {
+        "name": "grouping",
+        "kind": "enum",
+        "default": "pairs"
+      },
+      {
+        "name": "temperatureScale",
+        "kind": "enum",
+        "default": "standard"
+      },
+      {
+        "name": "showGrid",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "animationMs",
+        "kind": "int",
+        "default": 450
+      },
+      {
+        "name": "refreshSeconds",
+        "kind": "int",
+        "default": 1
+      },
+      {
+        "name": "historySeconds",
+        "kind": "int",
+        "default": 60
+      }
+    ]
+  },
+  "headlines": {
+    "minSize": {
+      "w": 480,
+      "h": 120
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "source",
+        "kind": "enum",
+        "default": "hackernews"
+      },
+      {
+        "name": "url",
+        "kind": "str",
+        "default": ""
+      },
+      {
+        "name": "list",
+        "kind": "enum",
+        "default": "top"
+      },
+      {
+        "name": "count",
+        "kind": "int",
+        "default": 5
+      },
+      {
+        "name": "rotateSeconds",
+        "kind": "int",
+        "default": 12
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "list"
+      },
+      {
+        "name": "label",
+        "kind": "str",
+        "default": ""
+      },
+      {
+        "name": "labelSlant",
+        "kind": "double",
+        "default": 0.0
+      }
+    ]
+  },
+  "image": {
+    "minSize": {
+      "w": 320,
+      "h": 180
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "src",
+        "kind": "str",
+        "default": ""
+      },
+      {
+        "name": "fit",
+        "kind": "enum",
+        "default": "cover"
+      },
+      {
+        "name": "scrim",
+        "kind": "double",
+        "default": 0.0
+      },
+      {
+        "name": "duotone",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "grayscale",
+        "kind": "bool",
+        "default": false
+      }
+    ]
+  },
+  "iss": {
+    "minSize": {
+      "w": 320,
+      "h": 120
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "map"
+      },
+      {
+        "name": "trail",
+        "kind": "int",
+        "default": 45
+      }
+    ]
+  },
+  "moon": {
+    "minSize": {
+      "w": 120,
+      "h": 40
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "disc"
+      },
+      {
+        "name": "showName",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "showIllumination",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "artwork",
+        "kind": "enum",
+        "default": "flat"
+      }
+    ]
+  },
+  "nowPlaying": {
+    "minSize": {
+      "w": 640,
+      "h": 180
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "sources",
+        "kind": "strList",
+        "default": []
+      },
+      {
+        "name": "artworkSize",
+        "kind": "int",
+        "default": 180
+      },
+      {
+        "name": "showArtist",
+        "kind": "bool",
+        "default": true
+      }
+    ]
+  },
+  "onthisday": {
+    "minSize": {
+      "w": 480,
+      "h": 120
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "count",
+        "kind": "int",
+        "default": 5
+      },
+      {
+        "name": "rotateSeconds",
+        "kind": "int",
+        "default": 20
+      },
+      {
+        "name": "showYear",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "lead"
+      }
+    ]
+  },
+  "progress": {
+    "minSize": {
+      "w": 120,
+      "h": 24
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "kind",
+        "kind": "enum",
+        "default": "day"
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "bar"
+      },
+      {
+        "name": "label",
+        "kind": "str",
+        "default": ""
+      }
+    ]
+  },
+  "quakes": {
+    "minSize": {
+      "w": 480,
+      "h": 60
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "minMagnitude",
+        "kind": "double",
+        "default": 2.5
+      },
+      {
+        "name": "count",
+        "kind": "int",
+        "default": 6
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "list"
+      },
+      {
+        "name": "label",
+        "kind": "str",
+        "default": ""
+      }
+    ]
+  },
+  "quote": {
+    "minSize": {
+      "w": 320,
+      "h": 120
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "text",
+        "kind": "str",
+        "default": "Your quote goes here."
+      },
+      {
+        "name": "attribution",
+        "kind": "str",
+        "default": ""
+      }
+    ]
+  },
+  "radar": {
+    "minSize": {
+      "w": 240,
+      "h": 160
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "mode",
+        "kind": "enum",
+        "default": "reflectivity"
+      },
+      {
+        "name": "overlays",
+        "kind": "strList",
+        "default": [
+          "cells",
+          "lightning"
+        ]
+      },
+      {
+        "name": "basemap",
+        "kind": "enum",
+        "default": "dark"
+      },
+      {
+        "name": "timelineSeconds",
+        "kind": "int",
+        "default": 1
+      },
+      {
+        "name": "fullBleed",
+        "kind": "bool",
+        "default": false
+      },
+      {
+        "name": "showHeader",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "showLegend",
+        "kind": "bool",
+        "default": true
+      }
+    ]
+  },
+  "shape": {
+    "minSize": {
+      "w": 8,
+      "h": 8
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "kind",
+        "kind": "enum",
+        "default": "circle"
+      },
+      {
+        "name": "rotation",
+        "kind": "double",
+        "default": 0.0
+      },
+      {
+        "name": "fill",
+        "kind": "colorToken",
+        "default": "accent"
+      }
+    ]
+  },
+  "spectrum": {
+    "minSize": {
+      "w": 240,
+      "h": 80
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "enabled",
+        "kind": "bool",
+        "default": false
+      },
+      {
+        "name": "bands",
+        "kind": "int",
+        "default": 16
+      },
+      {
+        "name": "sensitivity",
+        "kind": "double",
+        "default": 1.0
+      },
+      {
+        "name": "smoothing",
+        "kind": "double",
+        "default": 0.65
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "bars"
+      },
+      {
+        "name": "colors",
+        "kind": "strList",
+        "default": [
+          "accent"
+        ]
+      },
+      {
+        "name": "glow",
+        "kind": "double",
+        "default": 0.2
+      },
+      {
+        "name": "showState",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "animate",
+        "kind": "bool",
+        "default": true
+      }
+    ]
+  },
+  "sun": {
+    "minSize": {
+      "w": 240,
+      "h": 40
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "arc"
+      },
+      {
+        "name": "format",
+        "kind": "enum",
+        "default": "24h"
+      },
+      {
+        "name": "progressStart",
+        "kind": "colorToken",
+        "default": ""
+      },
+      {
+        "name": "progressEnd",
+        "kind": "colorToken",
+        "default": ""
+      }
+    ]
+  },
+  "system": {
+    "minSize": {
+      "w": 320,
+      "h": 140
+    },
+    "focusable": true,
+    "focusScope": true,
+    "axis": "horizontal",
+    "properties": [
+      {
+        "name": "facts",
+        "kind": "strList",
+        "default": [
+          "ssid",
+          "ip",
+          "volume"
+        ]
+      },
+      {
+        "name": "items",
+        "kind": "strList",
+        "default": [
+          "inputs",
+          "network",
+          "settings"
+        ]
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "pill"
+      }
+    ]
+  },
+  "text": {
+    "minSize": {
+      "w": 160,
+      "h": 64
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "text",
+        "kind": "str",
+        "default": ""
+      },
+      {
+        "name": "font",
+        "kind": "fontToken",
+        "default": "body"
+      },
+      {
+        "name": "align",
+        "kind": "enum",
+        "default": "start"
+      },
+      {
+        "name": "maxLines",
+        "kind": "int",
+        "default": 0
+      }
+    ]
+  },
+  "usage": {
+    "minSize": {
+      "w": 480,
+      "h": 200
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "providers",
+        "kind": "strList",
+        "default": [
+          "anthropic",
+          "openai"
+        ]
+      },
+      {
+        "name": "showCosts",
+        "kind": "bool",
+        "default": true
+      }
+    ]
+  },
+  "weather": {
+    "minSize": {
+      "w": 480,
+      "h": 200
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "large"
+      },
+      {
+        "name": "showHighLow",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "showPlace",
+        "kind": "bool",
+        "default": true
+      },
+      {
+        "name": "icons",
+        "kind": "enum",
+        "default": "glyph"
+      },
+      {
+        "name": "animateIcons",
+        "kind": "bool",
+        "default": false
+      }
+    ]
+  },
+  "worldclock": {
+    "minSize": {
+      "w": 320,
+      "h": 60
+    },
+    "focusable": false,
+    "focusScope": false,
+    "axis": null,
+    "properties": [
+      {
+        "name": "zones",
+        "kind": "strList",
+        "default": [
+          "London=Europe/London",
+          "Tokyo=Asia/Tokyo"
+        ]
+      },
+      {
+        "name": "style",
+        "kind": "enum",
+        "default": "row"
+      },
+      {
+        "name": "format",
+        "kind": "enum",
+        "default": "24h"
+      }
+    ]
+  }
+}

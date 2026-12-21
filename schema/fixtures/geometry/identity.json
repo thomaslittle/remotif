@@ -1,0 +1,15 @@
+{
+  "name": "identity",
+  "device": { "width": 1920, "height": 1080 },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": { "home": { "widgets": [
+      { "id": "w-clock", "type": "clock", "rect": { "x": 96, "y": 380, "w": 900, "h": 300 } },
+      { "id": "w-dock", "type": "dock", "rect": { "x": 96, "y": 890, "w": 1728, "h": 120 } }
+    ] } }
+  },
+  "expected": [
+    { "id": "w-clock", "left": 96, "top": 380, "width": 900, "height": 300 },
+    { "id": "w-dock", "left": 96, "top": 890, "width": 1728, "height": 120 }
+  ]
+}

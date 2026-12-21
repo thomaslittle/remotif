@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "neon-glass",
+    "name": "Neon Glass",
+    "designer": "Remotif",
+    "version": 3,
+    "inspiration": "An aurora of light behind smoked glass: deep night, a soft living blob and precise instrument panels",
+    "description": "A reusable dashboard template over a real-time shader backdrop. A soft animated blob is rendered by the launcher in OpenGL ES behind smoked-glass panels; every few seconds the background tears through a short glitch burst with a chromatic split, then settles. The clock, weather, forecast and apps stay crisp above it. Other renderers show the midnight gradient."
+  },
+  "theme": {
+    "fonts": {
+      "display": { "family": "Space Grotesk", "weight": 300, "size": 170, "lineHeight": 0.94, "tracking": -0.045 },
+      "title": { "family": "Space Grotesk", "weight": 500, "size": 28, "lineHeight": 1.15, "tracking": -0.01 },
+      "meta": { "family": "Space Grotesk", "weight": 400, "size": 21, "lineHeight": 1.3, "tracking": 0.005 },
+      "dock": { "family": "Space Grotesk", "weight": 500, "size": 23, "lineHeight": 1.1, "tracking": 0.01 },
+      "label": { "family": "JetBrains Mono", "weight": 500, "size": 13, "tracking": 0.2, "case": "upper" },
+      "mono": { "family": "JetBrains Mono", "weight": 400, "size": 17, "lineHeight": 1.3, "tracking": 0.02 }
+    },
+    "colors": {
+      "bg": "#05070CFF",
+      "panel": "#071019B8",
+      "panelDeep": "#0A1420C4",
+      "edge": "#35E8F34D",
+      "edgeSoft": "#35E8F326",
+      "line": "#8FB6C72E",
+      "text": "#EAF6FFFF",
+      "muted": "#9FB6C9CC",
+      "faint": "#9FB6C966",
+      "accent": "#35E8F3FF",
+      "magenta": "#F52A8AFF",
+      "amber": "#FFB86BFF",
+      "acid": "#EBCB38FF"
+    },
+    "radii": {
+      "panel": 20,
+      "pill": 40
+    },
+    "motion": {
+      "launch": {"type": "iris", "durationMs": 440},
+      "entrance": { "type": "rise", "durationMs": 760, "staggerMs": 65, "delayMs": 120 },
+      "focus": { "type": "glow", "scale": 1.055, "color": "#35E8F3CC", "durationMs": 200 },
+      "ambient": { "type": "none" }
+    }
+  },
+  "sources": [
+    { "id": "night", "type": "gradient", "colors": ["#05070CFF", "#0B1020FF", "#1A2236FF"], "angle": 180 }
+  ],
+  "shader": {
+    "name": "glitch",
+    "speed": 0.55,
+    "softness": 0.42,
+    "deformation": 0.55,
+    "intensity": 0.9,
+    "reducedMotion": false,
+    "colors": ["#0D3A4A", "#2C96A4", "#34102E", "#8E2A58", "#BFF8FF"],
+    "glitch": {
+      "enabled": true,
+      "intensity": 0.55,
+      "intervalMs": 9000,
+      "burstMs": 180,
+      "rgbShift": 16,
+      "blockDensity": 12,
+      "mirror": 0.3,
+      "colorBars": 0.4,
+      "scanlines": 0.35
+    }
+  },
+  "focus": {
+    "initial": "dock",
+    "overrides": [
+      { "from": "dock", "dir": "up", "to": "apps" },
+      { "from": "dock", "dir": "right", "to": "system" },
+      { "from": "system", "dir": "left", "to": "dock" },
+      { "from": "system", "dir": "up", "to": "apps" },
+      { "from": "apps", "dir": "down", "to": "dock" },
+      { "from": "apps", "dir": "right", "to": "system" }
+    ]
+  },
+  "surfaces": {
+    "home": {
+      "background": { "source": "night", "scrim": 0.12, "vignette": 0.35 },
+      "widgets": [
+        {
+          "id": "panel-left",
+          "type": "text",
+          "rect": { "x": 72, "y": 104, "w": 620, "h": 576 },
+          "z": 1,
+          "props": { "text": "" },
+          "style": {
+            "background": "panel",
+            "border": "edge",
+            "borderWidth": 1,
+            "radius": "panel",
+            "shadow": "edgeSoft"
+          }
+        },
+        {
+          "id": "edge-left",
+          "type": "divider",
+          "rect": { "x": 100, "y": 105, "w": 564, "h": 1 },
+          "z": 2,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "accent", "opacity": 0.42 }
+        },
+        {
+          "id": "kicker",
+          "type": "text",
+          "rect": { "x": 100, "y": 137, "w": 564, "h": 24 },
+          "z": 10,
+          "props": { "text": "Sector 07  //  rooftop  //  {place}" },
+          "style": { "font": "label", "color": "accent" }
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "rect": { "x": 96, "y": 166, "w": 574, "h": 202 },
+          "z": 10,
+          "props": { "format": "24h", "face": "digital", "showSeconds": false },
+          "style": { "font": "display", "color": "text", "align": "start" }
+        },
+        {
+          "id": "stamp",
+          "type": "date",
+          "rect": { "x": 100, "y": 374, "w": 564, "h": 32 },
+          "z": 10,
+          "props": { "pattern": "EEEE d MMMM" },
+          "style": { "font": "meta", "color": "muted" }
+        },
+        {
+          "id": "rule-1",
+          "type": "divider",
+          "rect": { "x": 100, "y": 420, "w": 564, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "line" }
+        },
+        {
+          "id": "weather",
+          "type": "weather",
+          "rect": { "x": 100, "y": 438, "w": 564, "h": 96 },
+          "z": 10,
+          "props": { "icons": "meteocons-line", "style": "compact", "showHighLow": true, "showPlace": true },
+          "style": { "font": "title", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" }
+        },
+        {
+          "id": "shift",
+          "type": "progress",
+          "rect": { "x": 100, "y": 548, "w": 564, "h": 54 },
+          "z": 10,
+          "props": { "kind": "day", "style": "bar", "label": "night shift" },
+          "style": { "font": "label", "color": "muted", "accent": "accent" }
+        },
+        {
+          "id": "luna",
+          "type": "moon",
+          "rect": { "x": 100, "y": 616, "w": 564, "h": 32 },
+          "z": 10,
+          "props": { "style": "line", "showName": true, "showIllumination": true },
+          "style": { "font": "mono", "color": "muted", "accent": "accent" }
+        },
+        {
+          "id": "panel-right",
+          "type": "text",
+          "rect": { "x": 1428, "y": 580, "w": 420, "h": 324 },
+          "z": 1,
+          "props": { "text": "" },
+          "style": {
+            "background": "panel",
+            "border": "edge",
+            "borderWidth": 1,
+            "radius": "panel",
+            "shadow": "edgeSoft"
+          }
+        },
+        {
+          "id": "edge-right",
+          "type": "divider",
+          "rect": { "x": 1456, "y": 581, "w": 364, "h": 1 },
+          "z": 2,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "magenta", "opacity": 0.5 }
+        },
+        {
+          "id": "right-kicker",
+          "type": "text",
+          "rect": { "x": 1456, "y": 606, "w": 364, "h": 24 },
+          "z": 10,
+          "props": { "text": "Tonight  //  four nights out" },
+          "style": { "font": "label", "color": "magenta" }
+        },
+        {
+          "id": "forecast",
+          "type": "forecast",
+          "rect": { "x": 1456, "y": 634, "w": 364, "h": 190 },
+          "z": 10,
+          "props": { "icons": "meteocons-line", "days": 4, "style": "bars" },
+          "style": { "font": "meta", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" }
+        },
+        {
+          "id": "rule-2",
+          "type": "divider",
+          "rect": { "x": 1456, "y": 826, "w": 364, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "line" }
+        },
+        {
+          "id": "zones",
+          "type": "worldclock",
+          "rect": { "x": 1456, "y": 840, "w": 364, "h": 46 },
+          "z": 10,
+          "props": { "zones": ["London=Europe/London", "Tokyo=Asia/Tokyo"], "style": "row", "format": "HH:mm" },
+          "style": { "font": "mono", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" }
+        },
+        {
+          "id": "apps",
+          "type": "applist",
+          "rect": { "x": 72, "y": 708, "w": 620, "h": 196 },
+          "z": 2,
+          "props": { "tileStyle": "row", "columns": 1, "rows": 3, "spacing": 10, "showLabels": true },
+          "style": {
+            "font": "dock",
+            "font2": "label",
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "background": "panelDeep",
+            "border": "edge",
+            "borderWidth": 1,
+            "radius": "panel",
+            "padding": 18,
+            "shadow": "edgeSoft"
+          },
+          "focusable": true,
+          "focusScope": true
+        },
+        {
+          "id": "edge-apps",
+          "type": "divider",
+          "rect": { "x": 96, "y": 709, "w": 572, "h": 1 },
+          "z": 3,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "amber", "opacity": 0.38 }
+        },
+        {
+          "id": "dock",
+          "type": "dock",
+          "rect": { "x": 72, "y": 928, "w": 1120, "h": 88 },
+          "z": 2,
+          "props": { "apps": [], "tileStyle": "text", "columns": 0, "spacing": 52, "showLabels": true },
+          "style": {
+            "font": "dock",
+            "font2": "label",
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "background": "panel",
+            "border": "edge",
+            "borderWidth": 1,
+            "radius": "panel",
+            "padding": 16,
+            "shadow": "edgeSoft"
+          },
+          "focusable": true,
+          "focusScope": true,
+          "axis": "horizontal"
+        },
+        {
+          "id": "system",
+          "type": "system",
+          "rect": { "x": 1224, "y": 928, "w": 624, "h": 88 },
+          "z": 2,
+          "props": { "items": ["inputs", "network", "settings"], "style": "pill" },
+          "style": {
+            "font": "mono",
+            "font2": "label",
+            "color": "text",
+            "muted": "muted",
+            "accent": "accent",
+            "background": "panel",
+            "border": "edge",
+            "borderWidth": 1,
+            "radius": "panel",
+            "padding": 12,
+            "shadow": "edgeSoft"
+          },
+          "focusable": true,
+          "focusScope": true,
+          "axis": "horizontal"
+        }
+      ]
+    },
+    "screensaver": {
+      "background": { "source": "night", "scrim": 0.12, "vignette": 0.42 },
+      "motion": {
+        "entrance": { "type": "fade", "durationMs": 1600, "staggerMs": 120, "delayMs": 200 },
+        "ambient": { "type": "none" }
+      },
+      "widgets": [
+        {
+          "id": "ss-edge",
+          "type": "divider",
+          "rect": { "x": 96, "y": 120, "w": 120, "h": 2 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 2 },
+          "style": { "color": "accent", "opacity": 0.7 }
+        },
+        {
+          "id": "ss-kicker",
+          "type": "text",
+          "rect": { "x": 96, "y": 140, "w": 820, "h": 24 },
+          "z": 10,
+          "props": { "text": "Remotif  //  night window  //  {place}" },
+          "style": { "font": "label", "color": "muted" }
+        },
+        {
+          "id": "ss-date",
+          "type": "date",
+          "rect": { "x": 96, "y": 704, "w": 900, "h": 34 },
+          "z": 10,
+          "props": { "pattern": "EEEE d MMMM" },
+          "style": { "font": "label", "color": "muted" }
+        },
+        {
+          "id": "ss-clock",
+          "type": "clock",
+          "rect": { "x": 92, "y": 744, "w": 900, "h": 218 },
+          "z": 10,
+          "props": { "format": "24h", "face": "digital", "showSeconds": false },
+          "style": { "font": "display", "size": 196, "color": "text", "align": "start" }
+        },
+        {
+          "id": "ss-weather",
+          "type": "weather",
+          "rect": { "x": 96, "y": 980, "w": 820, "h": 40 },
+          "z": 10,
+          "props": { "icons": "meteocons-line", "style": "line", "showHighLow": true, "showPlace": true },
+          "style": { "font": "meta", "color": "muted", "muted": "faint", "accent": "accent" }
+        }
+      ]
+    }
+  }
+}
+
+
+
+
+
+
+
+

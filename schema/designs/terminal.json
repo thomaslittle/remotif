@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "id": "terminal",
+    "name": "Terminal",
+    "designer": "Remotif",
+    "version": 2,
+    "inspiration": "Phosphor CRT terminals, Bloomberg desks and the calm of a system that is working",
+    "description": "Your Home as a live console: a phosphor clock, the wire and the day's log in monospace, and your apps as a command line along the bottom."
+  },
+  "theme": {
+    "fonts": {
+      "big": { "family": "JetBrains Mono", "weight": 700, "size": 210, "lineHeight": 1.0, "tracking": -0.03 },
+      "body": { "family": "JetBrains Mono", "weight": 400, "size": 21, "lineHeight": 1.5 },
+      "log": { "family": "JetBrains Mono", "weight": 500, "size": 19, "lineHeight": 1.45 },
+      "label": { "family": "JetBrains Mono", "weight": 600, "size": 14, "tracking": 0.18, "case": "upper" }
+    },
+    "colors": {
+      "bg": "#040B07FF",
+      "text": "#B8FFC9FF",
+      "muted": "#B8FFC980",
+      "dim": "#B8FFC940",
+      "accent": "#FFB000FF",
+      "rule": "#B8FFC966"
+    },
+    "motion": {
+      "launch": {"type": "zoom", "durationMs": 320},
+      "entrance": { "type": "typewriter", "durationMs": 620, "staggerMs": 45, "delayMs": 120 },
+      "focus": { "type": "fill", "color": "accent", "durationMs": 180 },
+      "ambient": { "type": "none", "overlay": "scanlines", "overlayIntensity": 0.32 }
+    }
+  },
+  "sources": [
+    { "id": "bg", "type": "solid", "color": "#040B07FF" }
+  ],
+  "focus": {
+    "initial": "dock",
+    "overrides": [
+      { "from": "dock", "dir": "up", "to": "console" },
+      { "from": "console", "dir": "down", "to": "dock" }
+    ]
+  },
+  "surfaces": {
+    "home": {
+      "background": { "source": "bg" },
+      "widgets": [
+        {
+          "id": "title",
+          "type": "text",
+          "rect": { "x": 96, "y": 58, "w": 760, "h": 26 },
+          "z": 10,
+          "props": { "text": "remotif://living_room" },
+          "style": { "font": "label", "color": "accent" }
+        },
+        {
+          "id": "stamp",
+          "type": "date",
+          "rect": { "x": 880, "y": 58, "w": 480, "h": 26 },
+          "z": 10,
+          "props": { "pattern": "yyyy-MM-dd" },
+          "style": { "font": "label", "color": "muted" }
+        },
+        {
+          "id": "prompt",
+          "type": "system",
+          "rect": { "x": 1400, "y": 58, "w": 424, "h": 26 },
+          "z": 10,
+          "props": { "items": ["inputs", "network", "settings"], "style": "text" },
+          "style": { "font": "label", "color": "text", "accent": "accent", "align": "end" },
+          "focusable": true,
+          "focusScope": true
+        },
+        {
+          "id": "rule-top",
+          "type": "divider",
+          "rect": { "x": 96, "y": 98, "w": 1728, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "rule" }
+        },
+        {
+          "id": "clock",
+          "type": "clock",
+          "rect": { "x": 96, "y": 132, "w": 900, "h": 250 },
+          "z": 10,
+          "props": { "format": "24h", "face": "digital" },
+          "style": { "font": "big", "color": "text" }
+        },
+        {
+          "id": "status",
+          "type": "text",
+          "rect": { "x": 100, "y": 388, "w": 860, "h": 28 },
+          "z": 10,
+          "props": { "text": "system time  ·  synchronized  ·  {weekday} {year}-{dayOfYear}" },
+          "style": { "font": "label", "color": "muted" }
+        },
+        {
+          "id": "rule-mid",
+          "type": "divider",
+          "rect": { "x": 96, "y": 432, "w": 860, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "rule" }
+        },
+        {
+          "id": "air",
+          "type": "weather",
+          "rect": { "x": 96, "y": 456, "w": 420, "h": 34 },
+          "z": 10,
+          "props": { "style": "line", "showHighLow": true, "showPlace": true },
+          "style": { "font": "log", "color": "text", "muted": "muted" }
+        },
+        {
+          "id": "daylight",
+          "type": "sun",
+          "rect": { "x": 96, "y": 506, "w": 420, "h": 30 },
+          "z": 10,
+          "props": { "style": "line", "format": "24h" },
+          "style": { "font": "log", "color": "muted" }
+        },
+        {
+          "id": "luna",
+          "type": "moon",
+          "rect": { "x": 96, "y": 548, "w": 420, "h": 30 },
+          "z": 10,
+          "props": { "style": "line", "showName": true, "showIllumination": true },
+          "style": { "font": "log", "color": "muted" }
+        },
+        {
+          "id": "progress",
+          "type": "progress",
+          "rect": { "x": 96, "y": 606, "w": 420, "h": 64 },
+          "z": 10,
+          "props": { "kind": "day", "style": "bar", "label": "uptime" },
+          "style": { "font": "label", "color": "muted", "accent": "accent" }
+        },
+        {
+          "id": "rule-col",
+          "type": "divider",
+          "rect": { "x": 1104, "y": 132, "w": 1, "h": 700 },
+          "z": 10,
+          "props": { "orientation": "vertical", "thickness": 1 },
+          "style": { "color": "rule" }
+        },
+        {
+          "id": "wire",
+          "type": "headlines",
+          "rect": { "x": 1140, "y": 132, "w": 684, "h": 400 },
+          "z": 10,
+          "props": { "source": "hackernews", "count": 6, "rotateSeconds": 0, "style": "list", "label": "wire // top stories" },
+          "style": { "font": "log", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" }
+        },
+        {
+          "id": "rule-log",
+          "type": "divider",
+          "rect": { "x": 1140, "y": 552, "w": 684, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "rule" }
+        },
+        {
+          "id": "log",
+          "type": "onthisday",
+          "rect": { "x": 1140, "y": 574, "w": 684, "h": 244 },
+          "z": 10,
+          "props": { "count": 5, "rotateSeconds": 26, "showYear": true },
+          "style": { "font": "log", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" }
+        },
+        {
+          "id": "rule-dock",
+          "type": "divider",
+          "rect": { "x": 96, "y": 884, "w": 1728, "h": 1 },
+          "z": 10,
+          "props": { "orientation": "horizontal", "thickness": 1 },
+          "style": { "color": "rule" }
+        },
+        {
+          "id": "console",
+          "type": "text",
+          "rect": { "x": 96, "y": 906, "w": 260, "h": 26 },
+          "z": 10,
+          "props": { "text": "> run" },
+          "style": { "font": "label", "color": "accent" }
+        },
+        {
+          "id": "dock",
+          "type": "dock",
+          "rect": { "x": 340, "y": 896, "w": 1484, "h": 96 },
+          "z": 20,
+          "props": { "apps": [], "tileStyle": "text", "columns": 0, "spacing": 44, "showLabels": true },
+          "style": { "font": "log", "font2": "label", "color": "text", "muted": "muted", "accent": "accent" },
+          "focusable": true,
+          "focusScope": true
+        }
+      ]
+    },
+    "screensaver": {
+      "background": { "source": "bg" },
+      "motion": {
+        "entrance": { "type": "typewriter", "durationMs": 2200 },
+        "ambient": { "type": "none", "overlay": "scanlines", "overlayIntensity": 0.28 }
+      },
+      "widgets": [
+        {
+          "id": "ss-title",
+          "type": "text",
+          "rect": { "x": 200, "y": 120, "w": 1520, "h": 30 },
+          "z": 10,
+          "props": { "text": "remotif://standby" },
+          "style": { "font": "label", "color": "#B8FFC980", "align": "center" }
+        },
+        {
+          "id": "ss-clock",
+          "type": "clock",
+          "rect": { "x": 300, "y": 330, "w": 1320, "h": 300 },
+          "z": 10,
+          "props": { "format": "24h", "face": "digital" },
+          "style": { "font": "big", "size": 260, "color": "#B8FFC9E6", "align": "center" }
+        },
+        {
+          "id": "ss-date",
+          "type": "date",
+          "rect": { "x": 300, "y": 680, "w": 1320, "h": 30 },
+          "z": 10,
+          "props": { "pattern": "EEEE, d MMMM yyyy" },
+          "style": { "font": "label", "color": "#B8FFC980", "align": "center" }
+        },
+        {
+          "id": "ss-wire",
+          "type": "headlines",
+          "rect": { "x": 420, "y": 780, "w": 1080, "h": 120 },
+          "z": 10,
+          "props": { "source": "hackernews", "count": 3, "rotateSeconds": 18, "style": "ticker" },
+          "style": { "font": "log", "font2": "label", "color": "#B8FFC9B3", "muted": "#B8FFC966", "accent": "#FFB000FF", "align": "center" }
+        }
+      ]
+    }
+  }
+}

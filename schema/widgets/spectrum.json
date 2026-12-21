@@ -1,0 +1,73 @@
+{
+  "type": "spectrum",
+  "title": "Audio spectrum",
+  "minSize": { "w": 240, "h": 80 },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "enabled",
+      "kind": "bool",
+      "default": false,
+      "description": "Opt this widget into the shared output-mix audio source. Off by default; the person must separately grant RECORD_AUDIO in Remotif settings. No microphone or recording is used."
+    },
+    {
+      "name": "bands",
+      "kind": "int",
+      "default": 16,
+      "min": 4,
+      "max": 32,
+      "description": "Number of spectrum bars or radial spokes."
+    },
+    {
+      "name": "sensitivity",
+      "kind": "double",
+      "default": 1.0,
+      "min": 0.25,
+      "max": 4.0,
+      "description": "Gain applied to the normalized output-mix bands and level."
+    },
+    {
+      "name": "smoothing",
+      "kind": "double",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 0.95,
+      "description": "Time-based easing between real FFT samples; 0 is instant, 0.95 is slow."
+    },
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": ["bars", "mirror", "radial"],
+      "default": "bars",
+      "description": "Restrained bar spectrum, centered mirror bars, or a radial ring."
+    },
+    {
+      "name": "colors",
+      "kind": "strList",
+      "default": ["accent"],
+      "description": "One to four colour tokens or literals used as a bottom-to-top gradient (the first colour is the radial ink)."
+    },
+    {
+      "name": "glow",
+      "kind": "double",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Restrained halo strength behind the ink; reduced motion and animate=false disable it."
+    },
+    {
+      "name": "showState",
+      "kind": "bool",
+      "default": true,
+      "description": "Show honest off, permission, unavailable, waiting and quiet/paused text instead of faking motion."
+    },
+    {
+      "name": "animate",
+      "kind": "bool",
+      "default": true,
+      "description": "Smooth between real samples. Off draws the latest genuine sample directly; reduced-motion settings also disable smoothing and glow."
+    }
+  ]
+}

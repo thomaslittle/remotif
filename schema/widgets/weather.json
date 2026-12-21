@@ -1,0 +1,49 @@
+{
+  "type": "weather",
+  "title": "Weather",
+  "minSize": {
+    "w": 480,
+    "h": 200
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "style",
+      "kind": "enum",
+      "values": [
+        "large",
+        "compact",
+        "line",
+        "glyph"
+      ],
+      "default": "large"
+    },
+    {
+      "name": "showHighLow",
+      "kind": "bool",
+      "default": true
+    },
+    {
+      "name": "showPlace",
+      "kind": "bool",
+      "default": true
+    },
+    {
+      "name": "icons",
+      "kind": "enum",
+      "values": [
+        "glyph",
+        "meteocons-fill",
+        "meteocons-line"
+      ],
+      "default": "glyph"
+    },
+    {
+      "name": "animateIcons",
+      "kind": "bool",
+      "default": false
+    }
+  ]
+}

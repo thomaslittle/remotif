@@ -1,0 +1,188 @@
+plugins {
+    id 'com.android.application'
+}
+def brand = new groovy.json.JsonSlurper().parse(rootProject.file('../brand.json'))
+
+// The desktop build reads this same file. Keep the font source in one place;
+// Android's resource copy and its accompanying notices are generated build output.
+def repositoryRoot = rootProject.file('..')
+def themeFile = new File(repositoryRoot, 'schema/ui-theme.properties')
+def sharedTheme = new Properties()
+themeFile.withInputStream { sharedTheme.load(it) }
+def themeFont = new File(repositoryRoot, sharedTheme.getProperty('font.asset'))
+def themeFontLicense = new File(repositoryRoot, sharedTheme.getProperty('font.license'))
+def generatedTheme = layout.buildDirectory.dir('generated/sharedTheme')
+def generatedThemeRes = generatedTheme.map { it.dir('res') }
+def generatedThemeAssets = generatedTheme.map { it.dir('assets') }
+// Design typefaces (docs/designs.md "Fonts"): file stems are already valid resource names.
+def designFonts = new File(repositoryRoot, 'brand/fonts/designs')
+def geistFont = new File(repositoryRoot, 'editor/vendor/bezel-ui/assets/fonts/Geist.ttf')
+def geistLicense = new File(repositoryRoot, 'editor/vendor/bezel-ui/assets/fonts/OFL.txt')
+// Built-in designs, bundled into debug builds only for the design preview harness.
+def designDocuments = new File(repositoryRoot, 'schema/designs')
+def generatedDesignPreview = layout.buildDirectory.dir('generated/designPreview')
+// The phone app is served by the TV companion; the dist is built by `npm run build` in web/.
+def webDist = new File(repositoryRoot, 'web/dist')
+def generatedWeb = layout.buildDirectory.dir('generated/webApp')
+
+def generateSharedTheme = tasks.register('generateSharedTheme') {
+    inputs.files(themeFile, themeFont, themeFontLicense)
+    inputs.dir(designFonts)
+    inputs.files(geistFont, geistLicense)
+    outputs.dir(generatedTheme)
+    doLast {
+        def res = generatedThemeRes.get().asFile
+        def licenses = new File(generatedThemeAssets.get().asFile, 'licenses')
+        // Remove only obsolete generated files when the shared font changes.
+        delete new File(res, 'font/google_sans_flex.ttf'), new File(res, 'font/shared_ui.ttf'),
+                new File(licenses, 'GoogleSansFlex-OFL.txt'), new File(licenses, 'FONT-LICENSE-OFL.txt')
+        def values = new File(res, 'values/shared_theme.xml')
+        values.parentFile.mkdirs()
+        def xml = new StringBuilder('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n')
+        sharedTheme.stringPropertyNames().sort().each { key ->
+            if (key.startsWith('color.') || key.startsWith('glass.')) {
+                def value = sharedTheme.getProperty(key)
+                if (!(value ==~ /[0-9A-Fa-f]{8}/)) throw new GradleException("Invalid shared color: ${key}")
+                xml.append("    <color name=\"theme_${key.replace('.', '_')}\">#${value}</color>\n")
+            }
+        }
+        ['radius.tile', 'radius.panel', 'radius.pill', 'focus.width', 'type.clock_size'].each { key ->
+            def value = sharedTheme.getProperty(key)
+            if (!(value ==~ /[0-9]+(\.[0-9]+)?/)) throw new GradleException("Invalid shared dimension: ${key}")
+            def unit = key == 'type.clock_size' ? 'sp' : 'dp'
+            xml.append("    <dimen name=\"theme_${key.replace('.', '_')}\">${value}${unit}</dimen>\n")
+        }
+        sharedTheme.stringPropertyNames().sort().each { key ->
+            if (key.startsWith('type.') && key.endsWith('_weight')) {
+                def value = sharedTheme.getProperty(key)
+                if (!(value ==~ /[0-9]+/)) throw new GradleException("Invalid shared weight: ${key}")
+                xml.append("    <string name=\"theme_${key.replace('.', '_')}\" translatable=\"false\">\\'wght\\' ${value}</string>\n")
+            } else if (key.startsWith('type.') && (key.endsWith('_tracking') || key.endsWith('_opacity'))) {
+                def value = sharedTheme.getProperty(key)
+                if (!(value ==~ /-?[0-9]+(\.[0-9]+)?/)) throw new GradleException("Invalid shared type value: ${key}")
+                xml.append("    <item name=\"theme_${key.replace('.', '_')}\" type=\"dimen\" format=\"float\">${value}</item>\n")
+            }
+        }
+        def labelAlpha = Math.round(Float.parseFloat(sharedTheme.getProperty('type.label_opacity')) * 255)
+        def labelColor = String.format('%02X', labelAlpha) + sharedTheme.getProperty('color.focus').substring(2)
+        xml.append("    <color name=\"theme_type_label\">#${labelColor}</color>\n")
+        // Reuse the existing resource when it is the canonical shared source.
+        if (themeFont.canonicalFile.parentFile == file('src/main/res/font').canonicalFile) {
+            def resourceName = themeFont.name.replaceFirst(/\.[^.]+$/, '')
+            xml.append("    <item name=\"shared_ui\" type=\"font\">@font/${resourceName}</item>\n")
+        } else {
+            copy {
+                from themeFont
+                into new File(res, 'font')
+                rename { 'shared_ui.ttf' }
+            }
+        }
+        xml.append('</resources>\n')
+        values.setText(xml.toString(), 'UTF-8')
+        copy {
+            from themeFontLicense
+            into licenses
+            rename { 'Shared-Font-OFL.txt' }
+        }
+        copy {
+            from(designFonts) { include '**/*.ttf' }
+            into new File(res, 'font')
+            eachFile { path = name }
+        }
+        copy {
+            from geistFont
+            into new File(res, 'font')
+            rename { 'geist.ttf' }
+        }
+        copy {
+            from(designFonts) { include '**/OFL.txt', '**/*-OFL.txt' }
+            into licenses
+            eachFile { details ->
+                if (details.name == 'OFL.txt') details.path = "${details.relativePath.segments[-2]}-OFL.txt"
+            }
+        }
+        copy {
+            from geistLicense
+            into licenses
+            rename { 'Geist-OFL.txt' }
+        }
+    }
+}
+
+def generateDesignPreview = tasks.register('generateDesignPreview', Sync) {
+    from(designDocuments) { include '*.json' }
+    into generatedDesignPreview.map { it.dir('assets/designs') }
+}
+
+// Bundles the built phone app so the TV can serve it. Missing web/dist is not an error: the
+// companion still answers its API and says the app is not bundled.
+def syncWebApp = tasks.register('syncWebApp', Sync) {
+    onlyIf { webDist.isDirectory() }
+    from webDist
+    into generatedWeb.map { it.dir('web') }
+}
+
+android {
+    // Scene source artwork (schema/scene-pipeline/source-art) is a development input: scene documents
+    // can only address packaged files under assets/ or imported ones by hash, so it never ships.
+    androidResources {
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!source-art'
+    }
+    namespace 'com.gathin.tvhome'
+    compileSdk 34
+
+    sourceSets.main.res.srcDir(generatedThemeRes)
+    sourceSets.main.assets.srcDir(generatedThemeAssets)
+    sourceSets.main.assets.srcDir(generatedDesignPreview.map { it.dir('assets') })
+    sourceSets.main.assets.srcDir(generatedWeb)
+
+    defaultConfig {
+        applicationId brand.android_application_id
+        resValue 'string', 'app_name', brand.display_name
+        minSdk 26
+        targetSdk 34
+        versionCode 50
+        versionName '5.41'
+        // Public builds stay universal. A local deployment may pass
+        // -PremotifAbi=armeabi-v7a to trim this TV's artifact without
+        // restricting what other devices can install.
+        if (project.hasProperty('remotifAbi')) {
+            ndk { abiFilters project.property('remotifAbi') }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+tasks.named('preBuild').configure { dependsOn(generateSharedTheme, generateDesignPreview, syncWebApp) }
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.2'
+    implementation project(':core')
+    implementation 'com.google.code.gson:gson:2.11.0'
+    // Pure Java HDF5 reader for public NOAA GLM lightning observations (MIT).
+    implementation 'io.jhdf:jhdf:0.13.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.dynamicanimation:dynamicanimation:1.0.0'
+    // Native OpenGL map for the radar detail and compact card (BSD-2-Clause).
+    implementation 'org.maplibre.gl:android-sdk:11.11.0'
+    // Animated weather icons (Meteocons, MIT, assets/weather-icons) for design weather widgets.
+    implementation 'com.airbnb.android:lottie:6.6.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+repositories { google(); mavenCentral() }

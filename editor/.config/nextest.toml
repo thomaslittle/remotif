@@ -1,0 +1,18 @@
+# cargo-nextest configuration for the desktop workspace.
+#
+# Run from `editor/`:
+#   cargo nextest run --workspace
+#   cargo nextest run --workspace --profile ci
+#
+# The in-process GPUI view tests are normally fast. A test that sits in one
+# state for a minute is a hang or a missed `run_until_parked`, not a slow test;
+# fail it instead of letting the job hold a runner for the full CI timeout.
+
+[profile.default]
+fail-fast = false
+slow-timeout = { period = "60s", terminate-after = 3 }
+
+[profile.ci]
+fail-fast = false
+retries = 0
+slow-timeout = { period = "120s", terminate-after = 2 }

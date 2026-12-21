@@ -1,0 +1,49 @@
+{
+  "type": "clock",
+  "title": "Clock",
+  "minSize": {
+    "w": 320,
+    "h": 120
+  },
+  "focusable": false,
+  "focusScope": false,
+  "axis": null,
+  "properties": [
+    {
+      "name": "format",
+      "kind": "enum",
+      "values": [
+        "12h",
+        "24h"
+      ],
+      "default": "24h"
+    },
+    {
+      "name": "showSeconds",
+      "kind": "bool",
+      "default": false
+    },
+    {
+      "name": "showDate",
+      "kind": "bool",
+      "default": false
+    },
+    {
+      "name": "face",
+      "kind": "enum",
+      "values": [
+        "digital",
+        "flip",
+        "analog",
+        "words",
+        "stacked"
+      ],
+      "default": "digital"
+    },
+    {
+      "name": "showMeridiem",
+      "kind": "bool",
+      "default": true
+    }
+  ]
+}

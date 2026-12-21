@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "provider": "twitch",
+  "account_id": "synthetic-account",
+  "source_id": "follower_count",
+  "revision": 1,
+  "observed_at": 1793232000000,
+  "fetched_at": 1793232000000,
+  "stale_after": 1793232060000,
+  "status": "ready",
+  "data": {
+    "count": 0
+  }
+}

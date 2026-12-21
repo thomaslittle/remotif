@@ -1,0 +1,238 @@
+{
+  "name": "overrides",
+  "device": {
+    "width": 1920,
+    "height": 1080
+  },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": {
+      "home": {
+        "widgets": [
+          {
+            "id": "a",
+            "type": "text",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "b",
+            "type": "text",
+            "rect": {
+              "x": 660,
+              "y": 0,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "c",
+            "type": "text",
+            "rect": {
+              "x": 1320,
+              "y": 0,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "d",
+            "type": "text",
+            "rect": {
+              "x": 0,
+              "y": 410,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "e",
+            "type": "text",
+            "rect": {
+              "x": 660,
+              "y": 410,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "f",
+            "type": "text",
+            "rect": {
+              "x": 1320,
+              "y": 410,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "g",
+            "type": "text",
+            "rect": {
+              "x": 0,
+              "y": 820,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "h",
+            "type": "text",
+            "rect": {
+              "x": 660,
+              "y": 820,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          },
+          {
+            "id": "i",
+            "type": "text",
+            "rect": {
+              "x": 1320,
+              "y": 820,
+              "w": 260,
+              "h": 260
+            },
+            "focusable": true
+          }
+        ]
+      }
+    },
+    "focus": {
+      "overrides": [
+        {
+          "from": "e",
+          "dir": "up",
+          "to": "c"
+        }
+      ]
+    }
+  },
+  "expected": [
+    {
+      "from": "e",
+      "dir": "up",
+      "to": "c"
+    },
+    {
+      "from": "e",
+      "dir": "down",
+      "to": "h"
+    }
+  ],
+  "expectedInitial": "a",
+  "cases": {
+    "named-initial": {
+      "document": {
+        "schemaVersion": 1,
+        "surfaces": {
+          "home": {
+            "widgets": [
+              {
+                "id": "w-a",
+                "type": "text",
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 260,
+                  "h": 260
+                },
+                "focusable": true
+              },
+              {
+                "id": "w-b",
+                "type": "text",
+                "rect": {
+                  "x": 660,
+                  "y": 0,
+                  "w": 260,
+                  "h": 260
+                },
+                "focusable": true
+              }
+            ]
+          }
+        },
+        "focus": {
+          "initial": "w-b"
+        }
+      },
+      "expected": {
+        "initial": "w-b"
+      }
+    },
+    "horizontal-scope": {
+      "document": {
+        "schemaVersion": 1,
+        "surfaces": {
+          "home": {
+            "widgets": [
+              {
+                "id": "dock",
+                "type": "dock",
+                "rect": {
+                  "x": 0,
+                  "y": 410,
+                  "w": 720,
+                  "h": 260
+                },
+                "focusable": true,
+                "focusScope": true,
+                "axis": "horizontal"
+              },
+              {
+                "id": "right",
+                "type": "text",
+                "rect": {
+                  "x": 1000,
+                  "y": 410,
+                  "w": 260,
+                  "h": 260
+                },
+                "focusable": true
+              },
+              {
+                "id": "above",
+                "type": "text",
+                "rect": {
+                  "x": 230,
+                  "y": 0,
+                  "w": 260,
+                  "h": 260
+                },
+                "focusable": true
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "targets": [
+          {
+            "from": "dock",
+            "dir": "right",
+            "to": null
+          },
+          {
+            "from": "dock",
+            "dir": "up",
+            "to": "above"
+          }
+        ]
+      }
+    }
+  }
+}

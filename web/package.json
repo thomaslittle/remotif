@@ -1,0 +1,51 @@
+{
+  "name": "remotif-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Remotif phone remote for the selected TV",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "landing:dev": "vite --config landing/vite.config.ts",
+    "landing:build": "tsc --noEmit -p landing/tsconfig.json && vite build --config landing/vite.config.ts",
+    "landing:preview": "vite preview --config landing/vite.config.ts"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.3.5",
+    "@hugeicons/react": "^1.1.10",
+    "@radix-ui/react-checkbox": "^1.4.1",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-label": "^2.1.17",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-separator": "^1.2.0",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-switch": "^1.4.1",
+    "@radix-ui/react-tabs": "^1.2.1",
+    "@radix-ui/react-toggle-group": "^1.2.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@e2e-dev/web": "^0.15.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "@webgpu/types": "^0.1.74",
+    "ai": "^7.0.0",
+    "e2e": "^0.21.2",
+    "puppeteer-core": "^24.43.1",
+    "typescript": "~5.9.0",
+    "vite": "^7.0.0",
+    "zod": "^4.1.8"
+  }
+}

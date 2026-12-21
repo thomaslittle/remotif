@@ -1,0 +1,25 @@
+{
+  "name": "defaults-rect",
+  "device": { "width": 1920, "height": 1080 },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": { "home": { "widgets": [
+      { "id": "t", "type": "text" },
+      { "id": "c", "type": "clock" }
+    ] } }
+  },
+  "expected": [
+    { "id": "t", "left": 0, "top": 0, "width": 160, "height": 64 },
+    { "id": "c", "left": 0, "top": 0, "width": 320, "height": 120 }
+  ],
+  "cases": {
+    "unknown-type": {
+      "device": { "width": 1920, "height": 1080 },
+      "documentFixture": "documents/unknown-type.json",
+      "expected": [
+        { "id": "x", "left": 100, "top": 200, "width": 300, "height": 300 },
+        { "id": "y", "left": 0, "top": 0, "width": 1, "height": 1 }
+      ]
+    }
+  }
+}

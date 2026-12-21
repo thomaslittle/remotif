@@ -1,0 +1,15 @@
+{
+  "name": "half-away",
+  "device": { "width": 960, "height": 540 },
+  "document": {
+    "schemaVersion": 1,
+    "surfaces": { "home": { "widgets": [
+      { "id": "x", "type": "text", "rect": { "x": 5, "y": 5, "w": 1010, "h": 1010 } },
+      { "id": "y", "type": "text", "rect": { "x": -105, "y": 100, "w": 400, "h": 300 } }
+    ] } }
+  },
+  "expected": [
+    { "id": "x", "left": 3, "top": 3, "width": 505, "height": 505 },
+    { "id": "y", "left": -53, "top": 50, "width": 201, "height": 150 }
+  ]
+}
