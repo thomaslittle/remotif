@@ -1472,7 +1472,7 @@ fn content(scene: &Scene, w: &Value, st: &St, iw: f32, ih: f32, motion: &Value) 
         .when(!prop_str(w, "attribution", "").is_empty(), |d| {
             d.child(line(
                 scene,
-                &format!("— {}", prop_str(w, "attribution", "")),
+                prop_str(w, "attribution", ""),
                 &st.font2,
                 st.font2.size,
                 st.muted,

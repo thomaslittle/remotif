@@ -284,7 +284,7 @@ export function MotifDock({
     : activeMeta
       ? `Editing: ${activeName}`
       : supported
-        ? 'No design — classic Home'
+        ? 'Classic Home'
         : 'Remotif Home 5 is not installed';
 
   return (
@@ -510,7 +510,7 @@ export function MotifDock({
                 </div>
                 <div>
                   <dt>Fonts</dt>
-                  <dd>{(result.summary.fonts ?? []).slice(0, 3).join(', ') || '—'}</dd>
+                  <dd>{(result.summary.fonts ?? []).slice(0, 3).join(', ') || 'None'}</dd>
                 </div>
                 <div>
                   <dt>Motion</dt>

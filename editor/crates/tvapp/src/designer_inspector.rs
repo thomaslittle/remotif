@@ -1879,7 +1879,7 @@ impl TvApp {
             } else if let Some((place, _, _, _, true)) = tv.clone() {
                 format!("this TV's weather ({place})")
             } else {
-                "not set — this widget hides".to_string()
+                "Hidden until you set a value".to_string()
             };
             let id_clear = id.clone();
             let id_copy = id.clone();
@@ -1917,7 +1917,7 @@ impl TvApp {
         opts.extend(
             m::ENTRANCES
                 .iter()
-                .map(|(v, d)| (v.to_string(), format!("{v} — {d}"))),
+                .map(|(v, d)| (v.to_string(), format!("{v} ({d})"))),
         );
         let a = id.clone();
         let entrance_el = self.designer_choice(
@@ -2584,7 +2584,7 @@ impl TvApp {
         }
         let add_opts: Vec<(String, String)> = m::SOURCE_TYPES
             .iter()
-            .map(|(t, d)| (t.to_string(), format!("{t} — {d}")))
+            .map(|(t, d)| (t.to_string(), format!("{t} ({d})")))
             .collect();
         let add = self.designer_choice(
             "add-source",
@@ -2644,7 +2644,7 @@ impl TvApp {
         );
         let opts = m::SOURCE_TYPES
             .iter()
-            .map(|(t, d)| (t.to_string(), format!("{t} — {d}")))
+            .map(|(t, d)| (t.to_string(), format!("{t} ({d})")))
             .collect();
         card = card.child(label_row(
             "Type",
@@ -2802,7 +2802,7 @@ impl TvApp {
                 .unwrap_or("");
             let opts = types
                 .iter()
-                .map(|(v, d)| (v.to_string(), format!("{v} — {d}")))
+                .map(|(v, d)| (v.to_string(), format!("{v} ({d})")))
                 .collect();
             let mut sec = section(title)
                 .child(self.designer_choice(
@@ -3097,7 +3097,7 @@ impl TvApp {
             );
             loc = loc.child(actions).child(ui::meta(if enabled {
                 format!(
-                    "Copied from the live Home weather ({:.4}, {:.4} · {}) — a snapshot of this TV's setting, not a forecast.",
+                    "Weather location copied from your TV ({:.4}, {:.4} · {}).",
                     tv_lat, tv_lon, tv_units
                 )
             } else {

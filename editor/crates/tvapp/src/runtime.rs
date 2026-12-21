@@ -426,7 +426,7 @@ impl Runtime {
                 Phase::Applying => "Demo: applying your choices",
                 Phase::Restoring => "Demo: restoring original settings",
                 Phase::Done => "Demo complete",
-                _ => "Demo — no TV changes",
+                _ => "Demo. Your TV won't change.",
             }
             .into();
             s.detail = "Demo fixture only. No TV is connected or changed.".into();
@@ -511,7 +511,7 @@ impl Runtime {
                 s.demo = enabled;
                 s.phase = Phase::Setup;
                 s.status = if enabled {
-                    "Demo — no TV changes"
+                    "Demo. Your TV won't change."
                 } else {
                     "Let's find your TV"
                 }
@@ -650,7 +650,7 @@ impl Runtime {
                     s.selected_device = Some(0);
                     s.phase = Phase::Found;
                     s.status = "Demo TV found".into();
-                    s.detail = "Demo — no real TV is connected.".into();
+                    s.detail = "Demo. No TV connected.".into();
                     demo_inventory(s);
                 });
             } else {
@@ -1206,7 +1206,7 @@ impl Runtime {
             self.edit(|s| {
                 s.phase = Phase::Done;
                 s.status = "Demo TV restored".into();
-                s.detail = "Demo only — no real TV was changed.".into();
+                s.detail = "Demo. Nothing changed on your TV.".into();
                 s.snapshot_available = false;
             });
             return;
@@ -1621,7 +1621,7 @@ impl Runtime {
                 s.busy = false;
                 s.phase = Phase::Done;
                 s.status = "Demo complete".into();
-                s.detail = "Simulated walkthrough — no TV was connected or changed.".into();
+                s.detail = "Demo finished. No TV was connected.".into();
                 s.snapshot_available = true;
                 s.changed_count = 10;
                 s.elapsed_seconds = 12;
@@ -1648,7 +1648,7 @@ impl Runtime {
             state.changed_count,
             state.elapsed_seconds,
             if state.demo {
-                "DEMO — no real TV changes."
+                "Demo. Nothing changed on your TV."
             } else {
                 "Actual before and after from my TV."
             }

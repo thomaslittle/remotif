@@ -18,7 +18,7 @@ def generatedThemeAssets = generatedTheme.map { it.dir('assets') }
 def designFonts = new File(repositoryRoot, 'brand/fonts/designs')
 def geistFont = new File(repositoryRoot, 'editor/vendor/bezel-ui/assets/fonts/Geist.ttf')
 def geistLicense = new File(repositoryRoot, 'editor/vendor/bezel-ui/assets/fonts/OFL.txt')
-// Built-in designs, bundled into debug builds only for the design preview harness.
+// The TV picker shares its layout list with the desktop and phone apps.
 def designDocuments = new File(repositoryRoot, 'schema/designs')
 def generatedDesignPreview = layout.buildDirectory.dir('generated/designPreview')
 // The phone app is served by the TV companion; the dist is built by `npm run build` in web/.
@@ -111,6 +111,7 @@ def generateSharedTheme = tasks.register('generateSharedTheme') {
 
 def generateDesignPreview = tasks.register('generateDesignPreview', Sync) {
     from(designDocuments) { include '*.json' }
+    from(new File(repositoryRoot, 'web/src/home-templates.txt'))
     into generatedDesignPreview.map { it.dir('assets/designs') }
 }
 

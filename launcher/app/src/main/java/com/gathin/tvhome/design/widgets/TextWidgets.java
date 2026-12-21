@@ -67,7 +67,7 @@ final class TextWidgets {
         runs.add(new TextBlockView.Run(style.font.apply(text), Ink.paint(style.font, style.color),
                 style.font.lineHeight, 0, 0));
         if (!attribution.isEmpty()) {
-            String credit = style.font2.apply("— " + attribution);
+            String credit = style.font2.apply(attribution);
             runs.add(new TextBlockView.Run(credit, Ink.paint(style.font2, style.muted), style.font2.lineHeight,
                     2, Math.max(style.font.sizePx * 0.55f, style.font2.sizePx)));
         }

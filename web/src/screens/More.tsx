@@ -23,7 +23,7 @@ export function MoreScreen({ onNavigate }: { onNavigate: (screen: Screen) => voi
     {
       screen: 'home-layout',
       title: 'Live Home layout',
-      body: 'Clock, colors, quote and backdrop under a design — or as the classic Home.',
+      body: 'Change the clock, colors and background for Classic Home.',
       icon: 'layers',
       ready: Boolean(caps?.home),
     },

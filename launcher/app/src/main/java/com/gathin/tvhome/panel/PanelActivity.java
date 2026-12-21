@@ -382,8 +382,8 @@ public class PanelActivity extends Activity {
         card.addView(alertOptionRow("Quiet until", HALF_HOURS,
                 () -> halfHourIndex(quietHours(alerts().preferences().toJson()), "end"),
                 i -> saveAlerts(o -> setQuietTime(o, "end", i))));
-        TextView note = text("Banners appear only over Remotif Home, the screensaver and this panel — never over "
-                + "another app, and never as a system notification. Sound is off in this build.", 13, MUTED, Typeface.NORMAL);
+        TextView note = text("Banners appear on Home, the screensaver and this panel. "
+                + "Other apps stay quiet. Banners have no sound.", 13, MUTED, Typeface.NORMAL);
         note.setPadding(dp(4), dp(8), dp(4), dp(4));
         card.addView(note);
         TextView test = button("Test alert");

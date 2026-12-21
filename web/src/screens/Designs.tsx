@@ -366,7 +366,7 @@ export function DesignsScreen({ onNavigate }: { onNavigate: (screen: Screen) => 
             )}
 
             <p className="aside-meta">
-              Remotif Home {design?.launcher_version ?? '—'} ·{' '}
+              Remotif Home {design?.launcher_version ?? 'None'} ·{' '}
               <button type="button" className="text-link" onClick={() => void load(true)} disabled={loading}>
                 {loading ? 'Reading…' : 'Read the TV again'}
               </button>
@@ -588,7 +588,7 @@ export function DesignsScreen({ onNavigate }: { onNavigate: (screen: Screen) => 
               </div>
               <div>
                 <dt>Fonts</dt>
-                <dd>{(preview.summary.fonts ?? []).slice(0, 3).join(', ') || '—'}</dd>
+                <dd>{(preview.summary.fonts ?? []).slice(0, 3).join(', ') || 'None'}</dd>
               </div>
               <div>
                 <dt>Motion</dt>

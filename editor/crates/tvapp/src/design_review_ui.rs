@@ -37,7 +37,7 @@ impl TvApp {
         let action = plan.map(|p| p.action);
         let edits = plan.and_then(|p| p.summary["edits"].as_array()).filter(|e| !e.is_empty());
         let title = match (pending.is_some(), action) {
-            (_, _) if expired.is_some() => "Review expired — refresh required",
+            (_, _) if expired.is_some() => "Refresh to review the latest changes.",
             (true, Some(crate::design_home::Action::Clear)) => "Review return to classic Home",
             (true, Some(crate::design_home::Action::Undo)) => "Review design undo",
             (true, _) if edits.is_some() => "Review requested edits",
@@ -197,7 +197,7 @@ impl TvApp {
             }
         }
         let title = if expired.is_some() {
-            "Review expired — refresh required"
+            "Refresh to review the latest changes."
         } else if pending.is_some() {
             "Review TV widget options"
         } else {

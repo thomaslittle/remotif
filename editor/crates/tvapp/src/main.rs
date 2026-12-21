@@ -2449,7 +2449,7 @@ impl TvApp {
             "already-clean" => {
                 state.changed_count = 0;
                 state.verified_home = true;
-                state.status = "Already clean — your Home screen is now yours".into();
+                state.status = "Home is already set up. Nothing changed.".into();
             }
             "restore-start" => {
                 state.status = "Getting your old TV ready…".into();
@@ -2882,7 +2882,7 @@ impl TvApp {
     fn done(&self, state: &State, _cx: &mut Context<Self>) -> impl IntoElement {
         let restored = !state.snapshot_available;
         let completion = if restored {
-            "Your original setup is restored. You can choose another scene."
+            "Your original setup is back."
         } else {
             "Your changes are saved. You can undo them at any time."
         };
@@ -2935,9 +2935,9 @@ impl TvApp {
                         "Original settings restored.".into()
                     } else if state.changed_count == 0 {
                         if state.verified_home {
-                            "Already clean — your Home screen is now yours".into()
+                            "Home is already set up. Nothing changed.".into()
                         } else {
-                            "Already clean — your chosen settings are ready".into()
+                            "These settings already match your TV.".into()
                         }
                     } else {
                         format!(
@@ -3598,9 +3598,9 @@ impl Render for TvApp {
                 if s.phase == Phase::Done {
                     this.acknowledged = true;
                     this.notice(if s.snapshot_available {
-                        "All done. Your TV is ready — undo anytime."
+                        "Changes saved. Open Backups to review them."
                     } else {
-                        "Your original setup is restored. You can choose another scene."
+                        "Your original setup is back."
                     }.into(), cx);
                 } else {
                     this.dismiss_mirror(window, cx);
@@ -4642,7 +4642,7 @@ fn main() {
                 WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(bounds)),
                     titlebar: Some(TitlebarOptions {
-                        title: Some(format!("{DISPLAY_NAME} — Make your TV yours").into()),
+                        title: Some(DISPLAY_NAME.into()),
                         appears_transparent: true,
                         ..Default::default()
                     }),

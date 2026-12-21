@@ -105,10 +105,10 @@ export function SettingsScreen() {
             label="Mode"
             value={
               companion
-                ? 'TV direct — paired with the launcher, no desktop'
+                ? 'Connected directly to your TV'
                 : demo
-                  ? 'Demo — simulated, no TV contacted'
-                  : 'Live — through the desktop bridge'
+                  ? 'Demo. No TV connected.'
+                  : 'Connected through your PC'
             }
           />
           <Row label="TV" value={tv ? `${tv.name}${tv.transport === 'adb' ? ' · ADB' : ''}` : 'Not selected'} />
@@ -317,11 +317,11 @@ export function SettingsScreen() {
           <span className="settings-meta">API v{status?.api_version ?? 1}</span>
         </div>
         <div className="settings-card">
-          <Row label="Bridge version" value={status?.server.version ?? '—'} mono />
-          <Row label="App version" value={status?.app.version ?? '—'} mono />
+          <Row label="Bridge version" value={status?.server.version ?? 'None'} mono />
+          <Row label="App version" value={status?.app.version ?? 'None'} mono />
           <Row
             label="Uptime"
-            value={status ? formatUptime(status.server.uptime_s) : '—'}
+            value={status ? formatUptime(status.server.uptime_s) : 'None'}
           />
           <div className="capability-grid">
             <Capability

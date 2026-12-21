@@ -103,9 +103,10 @@ public class TemplatePickerActivity extends Activity {
         new Thread(() -> {
             List<Template> found = new ArrayList<>();
             try {
-                String[] files = getAssets().list("designs");
-                for (String file : files == null ? new String[0] : files) {
-                    if (!file.endsWith(".json")) continue;
+                String catalog = read("designs/home-templates.txt");
+                if (catalog == null) throw new IllegalStateException("Missing Home layouts");
+                for (String id : catalog.trim().split("\n")) {
+                    String file = id + ".json";
                     String json = read("designs/" + file);
                     if (json == null) continue;
                     JsonObject meta = JsonParser.parseString(json).getAsJsonObject()

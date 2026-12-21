@@ -198,7 +198,7 @@ public class CompanionActivity extends Activity {
         boolean accessibility = com.gathin.tvhome.HomeKeyService.available();
         permissionsView.setText((writes ? "Writes Settings.Global" : "Stores designs on the TV")
                 + " · Back/Home/Recents "
-                + (accessibility ? "on" : "off — enable Remotif in Accessibility"));
+                + (accessibility ? "on" : "off. Turn on Remotif in Accessibility."));
 
         List<CompanionSessions.Session> sessions = CompanionSessions.list(this);
         if (sessions.isEmpty()) {

@@ -327,7 +327,7 @@ function CurrentDesignCard({ onNavigate }: { onNavigate: (screen: Screen) => voi
         ) : (
           <StateChip kind="muted">Reading the TV…</StateChip>
         )}
-        <h2 id="tv-design-title">{data ? active?.name ?? 'Classic Home' : error ? 'Open Designs to retry' : '—'}</h2>
+        <h2 id="tv-design-title">{data ? active?.name ?? 'Classic Home' : error ? 'Open Designs to retry' : 'None'}</h2>
         <p>
           {error
             ? error

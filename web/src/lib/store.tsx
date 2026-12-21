@@ -166,7 +166,7 @@ export function TvProvider({ children }: { children: ReactNode }) {
           incoming.companion
             ? `Paired with ${incoming.tv?.name ?? 'the TV'} · revision ${incoming.companion.revision}`
             : incoming.server.demo
-              ? 'Demo bridge connected — TV actions are simulated.'
+              ? 'Demo connected. Your TV stays as it is.'
               : incoming.tv?.connected
                 ? `Live: ${incoming.tv.name}`
                 : 'Bridge connected. No TV is selected yet.',

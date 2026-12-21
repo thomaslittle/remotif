@@ -245,7 +245,7 @@ export function diffDocuments(
   for (const key of Object.keys({ ...beforeColors, ...afterColors }).slice(0, 40)) {
     if (beforeColors[key] !== afterColors[key]) {
       notes.push(
-        `colour ${key}: ${String(beforeColors[key] ?? '—')} → ${String(afterColors[key] ?? '—')}`,
+        `colour ${key}: ${String(beforeColors[key] ?? 'None')} → ${String(afterColors[key] ?? 'None')}`,
       );
     }
   }
@@ -257,7 +257,7 @@ export function diffDocuments(
   const beforeFonts = families(beforeTheme);
   const afterFonts = families(afterTheme);
   if (beforeFonts.join('|') !== afterFonts.join('|')) {
-    notes.push(`fonts: ${beforeFonts.join(', ') || '—'} → ${afterFonts.join(', ') || '—'}`);
+    notes.push(`fonts: ${beforeFonts.join(', ') || 'None'} → ${afterFonts.join(', ') || 'None'}`);
   }
 
   const widgets = (doc: DesignDocument): Map<string, Record<string, unknown>> => {
@@ -297,7 +297,7 @@ export function diffDocuments(
       .join('|');
   };
   if (motion(beforeTheme) !== motion(afterTheme)) {
-    notes.push(`motion: ${motion(beforeTheme).replace(/\|/g, ' · ') || '—'} → ${motion(afterTheme).replace(/\|/g, ' · ')}`);
+    notes.push(`motion: ${motion(beforeTheme).replace(/\|/g, ' · ') || 'None'} → ${motion(afterTheme).replace(/\|/g, ' · ')}`);
   }
 
   const beforeBackground = JSON.stringify(object(object(before.surfaces).home).background);
