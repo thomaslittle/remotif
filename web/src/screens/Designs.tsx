@@ -253,6 +253,9 @@ export function DesignsScreen({ onNavigate }: { onNavigate: (screen: Screen) => 
   })();
 
   const selectedLocal = selected ? custom.find((item) => item.id === selected.id) ?? null : null;
+  const templates = (data?.catalog ?? [])
+    .filter(({ id }) => !['broadsheet', 'departures', 'night-drive'].includes(id))
+    .sort((a, b) => Number(b.id === 'window-seat') - Number(a.id === 'window-seat'));
   const selectedIsTemplate = Boolean(selected && data?.catalog.some((item) => item.id === selected.id));
 
   return (
@@ -461,9 +464,9 @@ export function DesignsScreen({ onNavigate }: { onNavigate: (screen: Screen) => 
                         <Icon name="pencil" size={15} />
                         Blank design
                       </Button>
-                      {data.catalog[0] && (
-                        <Button variant="secondary" size="sm" type="button" onClick={() => void customizeBuiltIn(data.catalog[0])}>
-                          Start from {data.catalog[0].meta.name ?? 'a template'}
+                      {templates[0] && (
+                        <Button variant="secondary" size="sm" type="button" onClick={() => void customizeBuiltIn(templates[0])}>
+                          Start from {templates[0].meta.name ?? 'a template'}
                         </Button>
                       )}
                     </div>
@@ -474,10 +477,10 @@ export function DesignsScreen({ onNavigate }: { onNavigate: (screen: Screen) => 
               <section aria-labelledby="templates-title">
                 <div className="section-head">
                   <h2 id="templates-title">Templates</h2>
-                  <span>{data.catalog.length} built in</span>
+                  <span>{templates.length} built in</span>
                 </div>
                 <div className="design-grid is-templates">
-                  {data.catalog.map((item) => {
+                  {templates.map((item) => {
                     const active = activeId === item.id;
                     return (
                       <button

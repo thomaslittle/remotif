@@ -34,7 +34,7 @@ impl TvApp {
         let step = self.onboarding_step(state);
         let width = f32::from(viewport.width);
         let height = f32::from(viewport.height);
-        let display = if height >= 860. { 72. } else { 56. };
+        let display = if height >= 860. { 56. } else { 44. };
         let column = width - 2. * 48. - 48. - 400.;
         let available = height - TITLEBAR - FOOTER - 40. - 40. - 32. - (display + 72.) - 24.;
         self.grid.preview_w = column.min(available.max(200.) * 16. / 9.).max(240.);
@@ -43,28 +43,28 @@ impl TvApp {
         let elapsed = self.phase_started.elapsed().as_secs();
         let (title, subtitle) = match step {
             0 if elapsed >= 45 => (
-                "Need a hand?",
-                "Pick your TV brand and we’ll walk through it together.",
+                "Still no TV?",
+                "Choose the brand below to find the connection settings on your TV.",
             ),
             0 if elapsed >= 15 => (
                 "Still looking…",
                 "Keep your TV awake and on the same Wi-Fi as this computer.",
             ),
             0 => (
-                "Connect your TV.",
-                "Then Home. Remotif looks for Google TV and Android TV on your Wi-Fi.",
+                "Let’s find your TV.",
+                "Turn on your Android TV or Google TV. Connect it to the same network as this computer.",
             ),
             1 => (
                 "Turn on developer mode.",
-                "A hidden switch on your TV lets this computer connect. No root needed.",
+                "Use your TV remote for this part. The steps below show where to find Developer options.",
             ),
             2 => (
                 "Allow this computer.",
-                "Your TV asks once. Choose Always allow, then OK.",
+                "Check the prompt on your TV. Only choose Allow if you recognize this computer.",
             ),
             _ => (
-                "Your TV is ready.",
-                "Remotif saves a backup before every change, so you can always go back.",
+                "Your TV is connected.",
+                "Save your current setup before you change the Home screen.",
             ),
         };
         // Manual connection lives in Settings > Connection, which replaces this view.
@@ -77,18 +77,15 @@ impl TvApp {
         } else {
             self.connect_panel(state, cx).into_any_element()
         };
-        let has_frame = state.demo
-            || self.live_image.is_some()
-            || self.previous_image.is_some()
-            || self.before_memory.is_some()
-            || self.after_memory.is_some()
-            || state.before.is_some()
-            || state.after.is_some()
-            || state.preview.is_some();
-        let illustration = if step == 3 && !has_frame {
-            self.tv_placeholder(state).into_any_element()
-        } else if step == 3 || (step == 0 && !self.setup_started) {
-            self.tv(state, cx).into_any_element()
+        let illustration = if step == 3 || (step == 0 && !self.setup_started && elapsed < 45) {
+            let example = crate::template_renders::image("window-seat").expect("bundled Window Seat capture");
+            div()
+                .flex()
+                .flex_col()
+                .gap(px(8.))
+                .child(img(example).w(px(self.grid.preview_w)).h(px(self.grid.row_h)).object_fit(ObjectFit::Contain))
+                .child(ui::meta("Example Home screen: Window Seat"))
+                .into_any_element()
         } else {
             let (_, labels) = setup_picture(self.brand, self.setup_step.min(3));
             tv_menu(
@@ -129,7 +126,7 @@ impl TvApp {
                                     .flex_col()
                                     .gap(px(8.))
                                     .child(ui::eyebrow(&format!("Step {} of 4", step + 1)))
-                                    .child(ui::display(title, display))
+                                    .child(ui::display(title, display).font_weight(FontWeight::MEDIUM))
                                     .child(ui::body(subtitle)),
                             )
                             .child(illustration),
@@ -167,47 +164,8 @@ impl TvApp {
     }
 
 
-    /// Step 4 with no screenshot yet: an illustrated TV, never an empty frame.
-    fn tv_placeholder(&self, state: &State) -> Div {
-        let connected = self.selected_tv(state).is_some_and(|tv| tv.state == "device");
-        div()
-            .debug_selector(|| "onboarding-tv-placeholder".into())
-            .w(px(self.grid.preview_w))
-            .h(px(self.grid.row_h))
-            .flex_shrink_0()
-            .rounded(px(RADIUS_MEDIA))
-            .border(px(hairline()))
-            .border_color(rgb(pal().border))
-            .bg(rgb(pal().preview))
-            .flex()
-            .flex_col()
-            .items_center()
-            .justify_center()
-            .gap(px(12.))
-            .child(
-                div()
-                    .size(px(56.))
-                    .rounded(px(RADIUS))
-                    .bg(crate::window_effects::surface(pal().surface_2))
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .child(ui::icon(glyph::Tv).size(px(28.)).text_color(rgb(pal().text_2))),
-            )
-            .child(ui::title("Your TV"))
-            .child(
-                ui::meta(if connected {
-                    "Connected. A screenshot of your Home screen appears here once Remotif has one."
-                } else {
-                    "A screenshot of your Home screen appears here once your TV is connected."
-                })
-                .max_w(px(320.))
-                .text_center(),
-            )
-    }
-
     /// The first-run card: brand picker, then the settings path as breadcrumb
-    /// text. The page title already says "Need a hand?", so the card names the
+    /// text. The page title already says "Still no TV?", so the card names the
     /// brand and step instead of repeating it.
     fn connect_panel(&self, state: &State, _cx: &mut Context<Self>) -> impl IntoElement {
         let guide = setup::guide(self.brand);
@@ -229,9 +187,9 @@ impl TvApp {
         let status = if guide.verified {
             "Setup checked for this TV."
         } else if self.brand == 0 {
-            "Tested Bravia connection. Setup switch still needs checking."
+            "On some BRAVIA models, look under Device Preferences."
         } else {
-            "Not tested yet. These steps may differ on your TV."
+            "Menu names vary by TV model."
         };
         let source = guide.source;
         div()
@@ -248,7 +206,7 @@ impl TvApp {
                 },
             )
             .when(!guiding, |d| {
-                d.child(muted("Keep your TV awake and on the same Wi-Fi.")).child(
+                d.child(
                     div().flex().flex_col().gap(px(STACK_TIGHT)).children(
                         BRANDS.chunks(3).enumerate().map(|(row, labels)| {
                             div().flex().gap(px(STACK_TIGHT)).children(
@@ -292,7 +250,7 @@ impl TvApp {
                     } else {
                         "Show setup steps"
                     },
-                    Kind::Secondary,
+                    Kind::Primary,
                     true,
                 )
                 .w_full()
@@ -322,21 +280,13 @@ impl TvApp {
                     .line_height(px(16.))
                     .text_color(rgb(pal().text_2))
                     .underline()
-                    .child(format!("About these steps · {}", guide.checked_on))
+                    .child(format!("{} setup guide", guide.label))
                     .on_click(move |_, _, cx| cx.open_url(source)),
             )
-            // While guiding, the preview already says it is looking for the TV.
-            .when(!guiding, |d| {
-                d.child(ui::meta(if state.phase == Phase::Searching {
-                    "Looking for your TV while you read…"
-                } else {
-                    "Choose your TV brand to begin."
-                }))
-            })
     }
 
     /// Step 4: read the TV's current setup and save it on this computer before
-    /// the app opens. Only a verified backup enables Open Remotif.
+    /// the app opens. A successful save opens Overview.
     fn backup_step(&self, state: &State, cx: &mut Context<Self>) -> impl IntoElement {
         use crate::runtime::FirstBackup;
         let backed_up = self.has_backup(state);
@@ -382,7 +332,7 @@ impl TvApp {
             } else if saving {
                 "Reading your TV’s apps, Home screen and settings. Nothing on the TV is changed."
             } else {
-                "Before Remotif opens, it reads your TV’s apps, Home screen and settings and saves them on this computer. Nothing on the TV is changed."
+                "Save the app list, Home screen and settings on this computer. Your TV stays as it is."
             }))
             .when(state.demo, |d| {
                 d.child(ui::meta("Demo TV: the backup is simulated and nothing is saved."))
@@ -405,9 +355,7 @@ impl TvApp {
                         .flex()
                         .flex_col()
                         .gap(px(8.))
-                        .child(check_line("Backup saved and read back"))
-                        .child(check_line("Preview and confirm each change"))
-                        .child(check_line("One-click undo")),
+                        .child(check_line("Backup verified")),
                 )
             })
             .when(!backed_up, |d| {
@@ -417,7 +365,7 @@ impl TvApp {
                         if saving {
                             "Saving backup…"
                         } else if state.first_backup == FirstBackup::Idle {
-                            "Save first backup"
+                            "Save backup"
                         } else {
                             "Try again"
                         },
@@ -434,28 +382,11 @@ impl TvApp {
                     })),
                 )
             })
-            .child(
-                c::action(
-                    "finish-onboarding",
-                    "Go to Home",
-                    if backed_up { Kind::Primary } else { Kind::Secondary },
-                    backed_up,
-                    FinishOnboarding,
-                )
-                .debug_selector(|| "finish-onboarding".into())
-                .w_full(),
-            )
-            .when(!backed_up, |d| {
-                d.child(
-                    ui::meta(if saving {
-                        "Available when the backup is saved."
-                    } else {
-                        "Save the first backup to continue."
-                    })
-                    .debug_selector(|| "finish-onboarding-reason".into())
-                    .text_center(),
-                )
-            })
+            .when(backed_up, |d| d.child(
+                c::action("finish-onboarding", "Open Remotif", Kind::Primary, true, FinishOnboarding)
+                    .debug_selector(|| "finish-onboarding".into())
+                    .w_full(),
+            ))
     }
 }
 

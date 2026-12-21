@@ -3027,7 +3027,7 @@ impl TvApp {
         } else if detail.contains("refused") {
             (
                 "Your TV is not ready yet.",
-                "Its connection switch may be off. Let’s check together.",
+                "Open Developer options on the TV and check that network debugging is on.",
                 "Show setup steps",
                 Box::new(SetupNext),
             )

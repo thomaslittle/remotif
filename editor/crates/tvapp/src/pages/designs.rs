@@ -269,13 +269,6 @@ impl TvApp {
             .self_center()
             .child(thumb)
             .tooltip(move |_, cx| crate::chrome::Tooltip::view(tooltip.clone(), None, cx));
-        let chip = if card.template {
-            "Template"
-        } else if matches!(&newest.source, Source::Draft(_)) {
-            "Draft · edited"
-        } else {
-            "Your design"
-        };
         let count = card.versions.len();
         let (identity, name, doc) = (newest.identity.clone(), card.name.clone(), newest.doc.clone());
         let button = gpui_base::Button::new((prefix, index))
@@ -303,25 +296,11 @@ impl TvApp {
             .when(keyboard_mode(), |d| d.focus(focus_ring))
             .when(!can_select, |d| d.opacity(0.6))
             .child(thumb)
-            .child(ui::title(card.name.clone()))
             .child(
-                div()
-                    .h(px(32.))
-                    .text_size(px(12.))
-                    .line_height(px(16.))
-                    .text_color(rgb(pal().text_2))
-                    .line_clamp(2)
-                    .child(card.description.clone()),
-            )
-            .child(
-                div()
-                    .h(px(28.))
-                    .pr(px(32.))
-                    .flex()
-                    .items_center()
-                    .gap(px(6.))
-                    .child(components::chip(chip, false))
-                    .when(count > 1, |d| d.child(components::chip(format!("{count} versions"), false))),
+                div().min_h(px(28.)).pr(px(32.)).flex().items_center().gap(px(8.))
+                    .child(ui::title(card.name.clone()))
+                    .when(count > 1, |d| d.child(ui::meta(format!("{count} versions"))))
+                    .when(matches!(&newest.source, Source::Draft(_)), |d| d.child(ui::meta("Draft"))),
             )
             .on_click(cx.listener(move |this, _, _, cx| {
                 if can_select {
@@ -385,7 +364,6 @@ impl TvApp {
         div()
             .relative()
             .w_full()
-            .max_w(px(340.))
             .min_w_0()
             .child(button)
             .child(
@@ -414,12 +392,9 @@ impl TvApp {
     }
 
     fn designs_library(&mut self, frame: Frame, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
-        // Auto-fill: 260-340 px cards beside Motif or full width.
         let avail = (frame.work - 48.).max(200.);
-        let min_cols = (((avail + 12.) / 352.).ceil() as usize).max(1);
-        let max_cols = (((avail + 12.) / 272.).floor() as usize).max(1);
-        let columns = min_cols.min(max_cols);
-        let card_w = ((avail - (columns - 1) as f32 * 12.) / columns as f32).min(340.);
+        let columns = (((avail + 12.) / 360.).floor() as usize).clamp(1, 3);
+        let card_w = (avail - (columns - 1) as f32 * 12.) / columns as f32;
         let thumb_w = (card_w - 26.).max(120.);
         let tick = (self.designer.sample(), self.designer.sky_hour());
         let menu = window.use_keyed_state("designs-card-menu", cx, |_, _| None::<String>);
@@ -435,32 +410,23 @@ impl TvApp {
         let wide = frame.work >= 760.;
         let image_w = if wide { 360. } else { (frame.work - 48. - 40.).clamp(160., 360.) };
         let image_h = image_w * 9. / 16.;
-        let picture = current.map(|c| {
+        let picture = current.and_then(|c| {
             let shot = c.screenshot.clone();
             let shown = match (&c.foreground, shot) {
                 (Foreground::Home, Some(shot)) => Some((shot, Provenance::TvScreenshot)),
                 (Foreground::Screensaver, Some(shot)) if show_saver_shot => Some((shot, Provenance::TvScreensaver)),
                 _ => None,
             };
-            let (element, caption) = if let Some((shot, kind)) = shown {
-                (
-                    div()
-                        .w(px(image_w))
-                        .h(px(image_h))
-                        .rounded(px(6.))
-                        .overflow_hidden()
-                        .bg(rgb(0x000000))
-                        .child(img(shot).w_full().h_full().object_fit(ObjectFit::Contain))
-                        .into_any_element(),
-                    ui::provenance(kind, c.captured.clone()),
-                )
-            } else {
-                (
-                    self.design_thumb(tick, format!("current-{}", c.identity), &c.name, &c.document, image_w, cx),
-                    ui::provenance(Provenance::LocalLayout, None),
-                )
-            };
-            div()
+            let (shot, kind) = shown?;
+            let element = div()
+                .w(px(image_w))
+                .h(px(image_h))
+                .rounded(px(6.))
+                .overflow_hidden()
+                .bg(rgb(0x000000))
+                .child(img(shot).w_full().h_full().object_fit(ObjectFit::Contain));
+            let caption = ui::provenance(kind, c.captured.clone());
+            Some(div()
                 .w(px(image_w))
                 .flex_shrink_0()
                 .flex()
@@ -468,7 +434,7 @@ impl TvApp {
                 .gap(px(6.))
                 .debug_selector(|| "designs-current-image".into())
                 .child(element)
-                .child(caption)
+                .child(caption))
         });
         let status = current.map(|c| match c.foreground {
             Foreground::Home => "Showing on your TV".to_owned(),
@@ -488,12 +454,13 @@ impl TvApp {
             .child(ui::heading(match current {
                 Some(c) => c.name.clone(),
                 None if demo_tv => "Demo TV".into(),
-                None => "Not read yet".into(),
+                None if self.designs.loading => "Checking your TV…".into(),
+                None => "No preview yet".into(),
             }))
             .when(!(demo_tv && current.is_none()), |d| d.child(ui::body(match (&status, current) {
                 (Some(text), _) => text.clone(),
                 (None, _) if self.designs.loading => "Reading your TV…".into(),
-                _ => "Read your TV to see what it is using.".into(),
+                _ => "Choose Read from TV to see your current layout.".into(),
             })))
             .when(current.is_none(), |d| {
                 d.when_some(unavailable, |d, kind| d.child(ui::notice(NoticeTone::Info, kind.message(), None)))
@@ -605,15 +572,16 @@ impl TvApp {
             modified: self.designs.modified(k),
         }));
         let yours = group_versions(versions);
-        let templates: Vec<LibraryCard> = crate::designer_canvas::built_in_documents()
+        let mut templates: Vec<LibraryCard> = crate::designer_canvas::built_in_documents()
             .iter()
+            .filter(|(id, _)| !matches!(id.as_str(), "broadsheet" | "departures" | "night-drive"))
             .map(|(id, doc)| LibraryCard {
                 name: design_display_name(doc),
-                description: design_library_description(doc),
                 template: true,
                 versions: vec![Version { identity: id.clone(), doc: doc.clone(), source: Source::Template, modified: None }],
             })
             .collect();
+        templates.sort_by_key(|card| card.versions[0].identity != "window-seat");
         let grid = |cards: &[LibraryCard], offset: usize, cx: &mut Context<Self>| {
             div().grid().grid_cols(columns as u16).gap(px(12.)).children(
                 cards
@@ -654,7 +622,7 @@ impl TvApp {
             .child(ui::page_header(
                 "Customize",
                 "Designs",
-                "Pick a design to edit. Nothing changes on your TV until you apply.",
+                "Open a layout to try it. Your TV only changes when you apply it.",
                 frame.display,
                 Some(
                     div()
@@ -682,20 +650,8 @@ impl TvApp {
             .child(
                 div().id("designs-library-scroll").overflow_y_scroll().flex_1().min_h_0().flex().flex_col().gap(px(SECTION_GAP))
                     .child(ui::section_block("Current TV design", None, current_card))
-                    .child(ui::section_block(
-                        "Your designs",
-                        None,
-                        div().flex().flex_col().gap(px(8.))
-                            .when(yours.is_empty(), |d| d.child(ui::meta("Saved designs appear here. Your existing files are kept unchanged.")))
-                            .child(your_grid),
-                    ))
-                    .child(ui::section_block(
-                        "Templates",
-                        None,
-                        div().flex().flex_col().gap(px(8.))
-                            .child(ui::meta("Template previews are captures from a TV running each template. Choosing a template creates an editable draft; nothing is applied."))
-                            .child(template_grid),
-                    )),
+                    .when(!yours.is_empty(), |d| d.child(ui::section_block("Your designs", None, your_grid)))
+                    .child(ui::section_block("Templates", None, template_grid)),
             )
             .into_any_element()
     }
@@ -720,7 +676,6 @@ struct Version {
 /// `versions` runs oldest to newest; the card opens the last.
 struct LibraryCard {
     name: String,
-    description: String,
     template: bool,
     versions: Vec<Version>,
 }
@@ -748,7 +703,6 @@ fn group_versions(items: Vec<Version>) -> Vec<LibraryCard> {
             let newest = versions.last().expect("group has a version");
             LibraryCard {
                 name: design_display_name(&newest.doc),
-                description: design_library_description(&newest.doc),
                 template: false,
                 versions,
             }
@@ -811,48 +765,4 @@ fn format_local(epoch: u64) -> String {
     let _ = era;
     const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     format!("{day} {} {:02}:{:02}", MONTHS[(month - 1) as usize], secs / 3600, secs % 3600 / 60)
-}
-
-// Visual card copy is presentation only; the complete saved/template document
-// and its original metadata remain unchanged in the selected adapter.
-fn design_library_description(document: &Value) -> String {
-    let visual = match document["meta"]["id"].as_str().unwrap_or_default() {
-        "remotif-signature" => Some("A real city outside your window: Düsseldorf by day, Shanghai by night, under the live weather."),
-        "almanac" => Some("Every useful thing about today over a live sky that rains and snows with the real weather."),
-        "night-drive" => Some("Shanghai's neon skyline at night, bold geometric time and apps lit like signs."),
-        "window-seat" => Some("A real city beyond a rainy window and a quiet serif clock."),
-        "northern" => Some("An open sky that follows the real day and moon, with the month and week ahead."),
-        "hyperlane" => Some("Real 3D hyperspace: an endless winding hexagonal gate with light packets and a camera you steer."),
-        "midnight-run" => Some("A ray-marched neon drive past wireframe mountains toward a slatted sunset."),
-        "mercury" => Some("Seven drops of liquid chrome that orbit, fuse and split beside a quiet serif clock."),
-        "orrery" => Some("A polished-brass armillary sphere: gimballed rings, engraved ticks and glowing beads around a burning core."),
-        "overview" => Some("A planet from orbit: turning continents, clouds, a sweeping night side with city lights and a passing moon."),
-        "shakedown" => Some("A rally-game career menu: slanted event cards gliding on a mirror floor, a shattering launch, graffiti trophy, stage timer and telemetry."),
-        "helios" => Some("A game-lobby menu over a baked 3D reactor hall: loadout list, operator card, live telemetry and a reactive HUD."),
-        "canvas-lab" => Some("Six widget types that do not exist as built-ins, defined entirely in JSON: gauge, seismograph, radar, binary clock, ISS telemetry, orrery."),
-        "neon-glass" => Some("Smoked glass, midnight colors and a luminous aurora."),
-        "broadsheet" => Some("Cream paper, bold headlines and an editorial layout."),
-        "departures" => Some("A crisp departure board with orderly rows and bright accents."),
-        "bauhaus" => Some("Playful geometry, primary colors and bold modern type."),
-        "ma" => Some("Quiet typography, open space and a restrained palette."),
-        "terminal" => Some("A dark console look with precise monospaced type."),
-        "sunroom" => Some("Warm daylight, soft colors and an airy arrangement."),
-        "marquee" => Some("A cinematic display with dramatic titles and rich contrast."),
-        _ => None,
-    };
-    if let Some(text) = visual {
-        return text.into();
-    }
-    let inspiration = document["meta"]["inspiration"].as_str().unwrap_or_default();
-    let technical = [
-        "opengl", "schema", "renderer", "protocol", "shader", "gles", "json",
-    ];
-    if !inspiration.trim().is_empty()
-        && !technical
-            .iter()
-            .any(|word| inspiration.to_lowercase().contains(word))
-    {
-        return inspiration.chars().take(160).collect();
-    }
-    "Your saved layout, colors, typography and artwork.".into()
 }

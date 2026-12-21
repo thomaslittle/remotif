@@ -1363,7 +1363,7 @@ impl TvApp {
         } else if connected {
             ("Connected", pal().success)
         } else if state.busy || state.phase == Phase::Searching {
-            ("Reconnecting", ACCENT)
+            ("Looking for your TV", ACCENT)
         } else {
             ("Offline", pal().text_3)
         };

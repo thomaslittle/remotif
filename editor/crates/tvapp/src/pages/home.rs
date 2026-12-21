@@ -21,7 +21,7 @@ impl TvApp {
         } else if state.demo {
             ("Demo TV · nothing is connected", pal().text_3)
         } else if connected {
-            ("Connected · every change is backed up first", GREEN)
+            ("Connected", GREEN)
         } else if state.busy {
             ("Connecting…", ACCENT)
         } else {
@@ -48,7 +48,7 @@ impl TvApp {
                         self.studio.value("home.wallpaper")
                     )
                 } else {
-                    "Edit the design on your TV, or start from a template".into()
+                    "Move your favorite apps to the front".into()
                 },
                 Page::Designer,
             ),
@@ -57,7 +57,7 @@ impl TvApp {
                 glyph::BrushCleaning,
                 "Clean up",
                 if count == 0 {
-                    "Debloat, ads and tracking, animation speed".into()
+                    "Turn off apps you don’t use".into()
                 } else {
                     format!(
                         "{count} {} ready to review · nothing changes yet",
@@ -70,13 +70,13 @@ impl TvApp {
                 "area-live",
                 glyph::MonitorPlay,
                 "Live",
-                "Live view, remote, screenshots and health".into(),
+                "See the TV screen and use the remote".into(),
                 Page::Mirror,
             ),
             (
                 "area-library",
                 glyph::ArchiveRestore,
-                "Library",
+                "Backups",
                 if summary.demo {
                     format!("Demo · {} · {}", summary.title, summary.detail)
                 } else if summary.saved {
@@ -98,7 +98,7 @@ impl TvApp {
                 .gap(px(6.))
                 .child(self.tv(state, cx))
                 .child(ui::meta(if self.still_preview {
-                    "Screenshot preview · not live video"
+                    "Last screenshot"
                 } else {
                     self.mirror.picture_status()
                 }))
@@ -218,31 +218,6 @@ impl TvApp {
                                         .debug_selector(|| "quick-remote".into()),
                                     ),
                             )
-                            .child(div().pt(px(8.)).child(ui::label("Latest backup")))
-                            .child({
-                                let card = ui::card().px(px(4.)).flex().flex_col().child(
-                                    ui::row(
-                                        "recent-backup",
-                                        Some(glyph::ArchiveRestore),
-                                        summary.title.clone(),
-                                        summary.detail.clone(),
-                                    )
-                                    .when(summary.saved && !summary.demo, |d| {
-                                        d.child(ui::badge("Saved", ui::Tone::Success))
-                                    })
-                                    .on_click(|_, window, cx| {
-                                        window.dispatch_action(
-                                            Box::new(Navigate { page: Page::Backups }),
-                                            cx,
-                                        )
-                                    }),
-                                );
-                                if summary.demo {
-                                    card.border_dashed().into_any_element()
-                                } else {
-                                    card.into_any_element()
-                                }
-                            })
                             .when(summary.demo, |d| {
                                 d.child(ui::provenance(ui::Provenance::DemoData, None))
                             }),
@@ -255,45 +230,13 @@ impl TvApp {
                             .flex()
                             .flex_col()
                             .gap(px(8.))
-                            .child(ui::label("Your TV, by area"))
+                            .child(ui::label("What would you like to do?"))
                             .child(div().flex().flex_col().gap(px(6.)).children(
                                 areas.into_iter().map(|(id, lead, title, detail, page)| {
                                     area_row(id, lead, title, detail, page)
                                 }),
                             )),
                     ),
-            )
-            .child(
-                div().flex_shrink_0().flex().gap(px(8.)).children(
-                    [
-                        ("quick-shot", glyph::Camera, "Screenshot", Page::Capture),
-                        ("quick-health", glyph::HeartPulse, "Health", Page::Health),
-                        ("quick-presets", glyph::Layers, "Designs", Page::Designer),
-                        ("quick-apps", glyph::LayoutGrid, "Apps", Page::Apps),
-                    ]
-                    .map(|(id, lead, label, page)| {
-                        div()
-                            .id(id)
-                            .debug_selector(move || id.into())
-                            .flex_1()
-                            .min_w_0()
-                            .h(px(44.))
-                            .px(px(12.))
-                            .flex()
-                            .items_center()
-                            .gap(px(10.))
-                            .rounded(px(RADIUS))
-                            .border(px(hairline()))
-                            .border_color(rgb(pal().border))
-                            .cursor_pointer()
-                            .hover(|s| s.bg(crate::window_effects::surface(pal().surface_1)))
-                            .child(ui::icon(lead))
-                            .child(ui::body(label).text_color(rgb(pal().text_1)).truncate())
-                            .on_click(move |_, window, cx| {
-                                window.dispatch_action(Box::new(Navigate { page }), cx)
-                            })
-                    }),
-                ),
             )
             .into_any_element()
     }

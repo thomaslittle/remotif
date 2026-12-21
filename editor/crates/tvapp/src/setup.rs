@@ -7,7 +7,6 @@ pub struct BrandGuide {
     pub verified: bool,
     pub pairing_note: &'static str,
     pub source: &'static str,
-    pub checked_on: &'static str,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -29,42 +28,36 @@ const GUIDES: [BrandGuide; 6] = [
         verified: false,
         pairing_note: "The tested Bravia's working connection does not establish a Wireless debugging menu. Do not assume USB debugging alone enables Wi-Fi. Other Sony models may differ.",
         source: GOOGLE_BUILD,
-        checked_on: "2026-10-18",
     },
     BrandGuide {
         label: "Google TV Streamer",
         verified: false,
         pairing_note: PAIRING,
         source: "https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi",
-        checked_on: "2026-10-18",
     },
     BrandGuide {
         label: "Chromecast with Google TV",
         verified: false,
         pairing_note: PAIRING,
         source: "https://developers.google.com/cast/codelabs/cast-videos-android",
-        checked_on: "2026-10-18",
     },
     BrandGuide {
         label: "TCL Google TV",
         verified: false,
         pairing_note: PAIRING,
         source: "https://support.tcl.com/en_US/us-googletv-common-questions/tcl-google-tv-walkthrough-settings",
-        checked_on: "2026-10-18",
     },
     BrandGuide {
         label: "Hisense Google TV",
         verified: false,
         pairing_note: PAIRING,
         source: "https://files.hisense-usa.com/download/f256706c996c667f",
-        checked_on: "2026-10-18",
     },
     BrandGuide {
         label: "onn. Google TV",
         verified: false,
         pairing_note: PAIRING,
         source: GOOGLE_BUILD,
-        checked_on: "2026-10-18",
     },
 ];
 

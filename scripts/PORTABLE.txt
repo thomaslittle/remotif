@@ -11,7 +11,10 @@ been checked. Production signing keys are not included or generated.
 
 Connect the TV and PC to the same trusted network. On Google TV, open Settings >
 System > About and press Android TV OS build seven times. Open Developer options
-and enable debugging. Choose your TV in Remotif and approve this PC on the TV.
+and turn on Wireless debugging if available. If your TV shows a pairing code,
+choose My TV shows a pairing code in Remotif. Enter the pairing address and
+code, then choose Pair. Connect using the address on the main Wireless debugging
+screen. Choose your TV in Remotif and approve this PC on the TV.
 Save the first backup before changing Home. Try Live view and the remote first.
 If discovery fails, use Look for my TV and follow the pairing instructions.
 
