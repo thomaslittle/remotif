@@ -7,7 +7,6 @@ import { MotifMark } from '@/components/MotifMark';
 import { cn } from '@/lib/utils';
 import { useCrossfade, useReveal, useScrolled, useWordReveal } from './lib/hooks';
 import { DESKTOP, DESKTOP_LIVE, LAYERS, MOTIF_TV, PHONE_LIVE, SKY, TV, TV_DESIGNS, type Shot } from './data/assets';
-import { HeroReel, MERIDIAN_REEL } from './HeroReel';
 import { CAPABILITY_GROUPS, PLATFORM_LABEL, type PlatformCode } from './data/features';
 
 /*
@@ -267,8 +266,7 @@ function Header({ scrolled }: { scrolled: boolean }) {
 }
 
 /* Signature's night and rain states live in the Live sky section; the hero shows distinct designs. */
-/* Meridian's motion demo leads; the stills follow. */
-const HERO_DESIGNS = [MERIDIAN_REEL, ...TV_DESIGNS.filter((item) => item.id !== 'signature-night' && item.id !== 'signature-rain')];
+const HERO_DESIGNS = TV_DESIGNS.filter((item) => item.id !== 'signature-night' && item.id !== 'signature-rain');
 const HERO_SIZES = '(max-width: 1280px) 100vw, 1240px';
 
 function Hero() {
@@ -311,22 +309,18 @@ function Hero() {
         <div className="relative mt-10 md:mt-12">
           <div className="ambient hero-ambient" style={{ backgroundImage: `url(${design.src})` }} aria-hidden="true" />
           <figure className="tv-settle">
-              <div className="shot hero-screen rounded-[22px] md:rounded-[28px]">
-                {design.id === MERIDIAN_REEL.id ? (
-                  <HeroReel />
-                ) : (
-                  <img
-                    src={design.src}
-                    srcSet={design.srcSet}
-                    sizes={HERO_SIZES}
-                    width={1600}
-                    height={900}
-                    alt={design.alt}
-                    fetchPriority="high"
-                    className="aspect-video w-full object-cover"
-                  />
-                )}
-              </div>
+            <div className="shot hero-screen rounded-[22px] md:rounded-[28px]">
+              <img
+                src={design.src}
+                srcSet={design.srcSet}
+                sizes={HERO_SIZES}
+                width={1920}
+                height={1080}
+                alt={design.alt}
+                fetchPriority="high"
+                className="aspect-video w-full object-cover"
+              />
+            </div>
             <figcaption className="sr-only">
               {design.name}, a real capture from a Sony BRAVIA 4K VH2.
             </figcaption>
