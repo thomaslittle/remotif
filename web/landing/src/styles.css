@@ -279,7 +279,6 @@
   from {
     opacity: 0;
     transform: translateY(26px);
-    filter: blur(10px);
   }
   to {
     opacity: 1;
@@ -291,23 +290,6 @@
 .rise {
   animation: rise 1000ms cubic-bezier(0.2, 0.7, 0, 1) both;
   animation-delay: var(--d, 0ms);
-}
-
-@keyframes power-on {
-  from {
-    opacity: 0;
-    transform: perspective(1800px) translateY(56px) rotateX(16deg) scale(0.93);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.tv-power {
-  animation: power-on 1400ms cubic-bezier(0.16, 0.84, 0.2, 1) both;
-  animation-delay: 260ms;
-  transform-origin: 50% 100%;
 }
 
 @keyframes glow-in {
@@ -561,7 +543,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rise,
-  .tv-power,
   .hero-ambient {
     animation: none;
   }

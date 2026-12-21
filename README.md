@@ -1,4 +1,9 @@
-<p align="center"><img src="web/landing/public/social.png" width="480" alt="Remotif"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/remotif-wordmark-dark.svg">
+    <img src="brand/remotif-wordmark-light.svg" width="340" alt="Remotif">
+  </picture>
+</p>
 
 **Design a Home screen for your Android TV or Google TV.** Put your favorite apps up front, turn off optional apps you never use and keep a backup for Undo. Control the TV from Windows or pair your phone as a remote.
 

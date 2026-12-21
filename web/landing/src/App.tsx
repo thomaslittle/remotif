@@ -281,15 +281,15 @@ function Hero() {
       <div className="site-container">
         <div className="mx-auto max-w-[960px] text-center">
           <p className="text-sm font-medium text-amber">For Android TV and Google TV</p>
-          <h1 className="rise display mt-7 text-[clamp(3rem,1rem+6vw,5.75rem)]" style={{ '--d': '90ms' } as Vars}>
+          <h1 className="display mt-7 text-[clamp(3rem,1rem+6vw,5.75rem)]">
             <span className="ink-text">Your TV,</span>
             <br />
             <span className="warm-text pr-[0.04em]">your Home screen.</span>
           </h1>
-          <p className="rise lede mx-auto mt-7 max-w-[600px]" style={{ '--d': '180ms' } as Vars}>
+          <p className="lede mx-auto mt-7 max-w-[600px]">
             Choose a layout, put your favorite apps first and control your TV from Windows. Save a backup before you change a thing.
           </p>
-          <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ '--d': '260ms' } as Vars}>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Button asChild variant="primary" size="lg" className="rounded-full px-7 text-base font-semibold">
               <a href="https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220.1/Remotif-0.1.0-preview.20261220.1-windows-x64.zip">
                 Download for Windows
@@ -303,7 +303,7 @@ function Hero() {
               </a>
             </Button>
           </div>
-          <p className="rise mt-5 text-sm text-ink-muted" style={{ '--d': '320ms' } as Vars}>
+          <p className="mt-5 text-sm text-ink-muted">
             Windows x64 · Unsigned portable preview · No root required
           </p>
         </div>
@@ -311,7 +311,6 @@ function Hero() {
         <div className="relative mt-10 md:mt-12">
           <div className="ambient hero-ambient" style={{ backgroundImage: `url(${design.src})` }} aria-hidden="true" />
           <figure className="tv-settle">
-            <div className="tv-power">
               <div className="shot hero-screen rounded-[22px] md:rounded-[28px]">
                 {design.id === MERIDIAN_REEL.id ? (
                   <HeroReel />
@@ -328,14 +327,13 @@ function Hero() {
                   />
                 )}
               </div>
-            </div>
             <figcaption className="sr-only">
               {design.name}, a real capture from a Sony BRAVIA 4K VH2.
             </figcaption>
           </figure>
         </div>
 
-        <div className="rise mt-10 grid gap-5" style={{ '--d': '900ms' } as Vars}>
+        <div className="mt-10 grid gap-5">
           <ToggleGroup
             type="single"
             value={selected}
@@ -376,7 +374,7 @@ const BENEFITS: Array<{ icon: IconName; title: string; body: string }> = [
   {
     icon: 'palette',
     title: 'A Home that looks like your room',
-    body: 'Twenty-one templates to start from, real cities under the live weather, 23 bundled font families and your apps in the dock. One document covers the Home and the screensaver.',
+    body: 'Twenty-one templates to start from, real cities under the live weather, 23 bundled font families and your apps in the dock. Save your Home screen and screensaver together.',
   },
   {
     icon: 'eye',
@@ -385,8 +383,8 @@ const BENEFITS: Array<{ icon: IconName; title: string; body: string }> = [
   },
   {
     icon: 'undo',
-    title: 'An exact way back',
-    body: 'Apply saves the previous design, its settings value and the screensaver. Undo writes them back and verifies them on the TV.',
+    title: 'Restore your last design',
+    body: 'Remotif saves your previous design and screensaver. Undo restores both and checks the result on your TV.',
   },
   {
     icon: 'shield',
@@ -672,7 +670,7 @@ const STEPS: Step[] = [
     id: 'apply',
     number: '3',
     title: 'Preview it for this TV, then apply',
-    body: 'Remotif checks the document against the selected TV and shows exactly what it replaces. Nothing is written until you confirm; then it applies and verifies on the TV.',
+    body: 'Compare your new layout with the one on your TV. Once you confirm, Remotif applies the design and checks the result.',
     stages: ['Preview', 'Apply'],
     figure: () => (
       <div className="grid gap-5 md:grid-cols-2">
@@ -700,7 +698,7 @@ const STEPS: Step[] = [
   {
     id: 'undo',
     number: '4',
-    title: 'Refine it, or step back exactly',
+    title: 'Keep editing or restore the previous design',
     body: 'Edit a copy and apply again whenever you like. Every apply keeps the exact previous design and screensaver, so Undo writes those back and checks them on the TV.',
     stages: ['Refine', 'Undo'],
     figure: () => (
@@ -749,7 +747,7 @@ function HowItWorks() {
         <SectionHead
           id="how-title"
           eyebrow="How it works"
-          title="Four steps, and an exact way back."
+          title="From a blank screen to your own layout."
           lede="The desktop app reads the TV before it touches anything, and every change it makes comes with its own way home."
         />
 
@@ -820,7 +818,7 @@ function DesignsSection() {
         <SectionHead
           id="designs-title"
           eyebrow="Designs"
-          title="The whole Home is one document you own."
+          title="Save a layout you can edit and share."
           lede="Remotif Home renders a complete design: type, colour, background, widgets, dock and screensaver. Save your own versions and switch between them."
         />
       </div>
@@ -1144,7 +1142,7 @@ function MotifSection() {
 const CLEAN: Array<{ icon: IconName; title: string; body: string }> = [
   { icon: 'shield', title: 'Clean up', body: 'Review optional apps, ad and tracking cleanup and Private DNS. App data and APKs stay on the TV.' },
   { icon: 'bolt', title: 'Snappier TV', body: 'Shorter animation scales with the previous values saved.' },
-  { icon: 'undo', title: 'Backups', body: 'Every reviewed change keeps its own exact restore point.' },
+  { icon: 'undo', title: 'Backups', body: 'Find the saved settings for your TV and review what a restore will change.' },
   { icon: 'tv', title: 'Live and remote', body: 'Watch the real screen and press keys from the desktop; the phone gets the same live picture over the bridge.' },
 ];
 
@@ -1155,7 +1153,7 @@ function CleanSection() {
         <div className="lg:col-span-5" data-reveal>
           <p className="eyebrow">Keep it quiet</p>
           <h2 id="clean-title" className="h2 mt-5 max-w-[480px]">
-            Turn off what you never open. Keep the record.
+            Disable unused apps. Bring them back with Undo.
           </h2>
           <ul className="mt-10 grid gap-6">
             {CLEAN.map((item) => (
