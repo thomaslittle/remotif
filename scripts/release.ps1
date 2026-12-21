@@ -171,6 +171,7 @@ foreach ($package in $metadata.packages) {
 }
 $inventory | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $destination 'licenses/dependencies.json') -Encoding UTF8
 $usedFallbacks | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $destination 'licenses/cargo-fallback-sources.json') -Encoding UTF8
+Copy-Item -LiteralPath (Join-Path $repo 'brand/icon.png') -Destination (Join-Path $destination 'Remotif.png')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PORTABLE.txt') -Destination (Join-Path $destination 'START-HERE.txt')
 $manifest = [ordered]@{
     product = $brand.display_name; packageVersion = $PackageVersion; architecture = 'windows-x64'; channel = 'unsigned-preview'

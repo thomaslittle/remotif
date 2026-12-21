@@ -12,4 +12,4 @@ Run `python -m pip install resvg-py Pillow`, then `python brand/generate.py` fro
 | TV banners, README header and 1280×640 social image | Centered `remotif-wordmark-dark.svg` on #141414 |
 | Legacy `icon.svg`, `icon-light.svg`, `wordmark.svg`, `wordmark-light.svg` | Exact byte aliases to approved icon, dark icon, dark wordmark and light wordmark respectively |
 
-Palette: amber #E8A31A, charcoal #1C1C1C, off-white #F4F1EA, background #141414. Flat fills only. Outfit is the only typeface. [favicon.ico](favicon.ico) is supplied for future web consumers; this repository has no website/favicon wiring.
+Palette: amber #E8A31A, charcoal #1C1C1C, off-white #F4F1EA, background #141414. Flat fills only. Outfit is the only typeface. [favicon.ico](favicon.ico) is also used by the landing page.

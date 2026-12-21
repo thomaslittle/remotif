@@ -1,8 +1,8 @@
-# Remotif
+<p align="center"><img src="web/landing/public/social.png" width="480" alt="Remotif"></p>
 
 **Design a Home screen for your Android TV or Google TV.** Put your favorite apps up front, turn off optional apps you never use and keep a backup for Undo. Control the TV from Windows or pair your phone as a remote.
 
-[**Download for Windows x64**](https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220/Remotif-0.1.0-preview.20261220-windows-x64.zip) · [See the designs](https://thomaslittle.github.io/remotif/) · [Release notes and SHA-256](https://github.com/thomaslittle/remotif/releases/tag/v0.1.0-preview.20261220)
+[**Download for Windows x64**](https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220.1/Remotif-0.1.0-preview.20261220.1-windows-x64.zip) · [See the designs](https://thomaslittle.github.io/remotif/) · [Release notes and SHA-256](https://github.com/thomaslittle/remotif/releases/tag/v0.1.0-preview.20261220.1)
 
 ![Remotif Signature at dusk with a large clock, weather and a row of favorite apps](web/landing/src/assets/tv/signature-dusk-1920.webp)
 

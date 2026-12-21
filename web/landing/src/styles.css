@@ -592,17 +592,6 @@
     linear-gradient(180deg, var(--bg), transparent 30%, transparent 70%, var(--bg));
 }
 
-.wordmark {
-  font-size: clamp(5rem, 22vw, 20rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 10%, transparent), transparent 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  user-select: none;
-}
 
 /* FAQ: a plus that turns into a minus. */
 .faq-sign {

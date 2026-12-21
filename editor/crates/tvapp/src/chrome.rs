@@ -300,6 +300,12 @@ pub fn render(
         .bg(crate::window_effects::surface(pal().surface_0))
         .pl(px(inset))
         .child(controls(CaptionSide::Left, window, cx))
+        .child(
+            div().h_full().flex().items_center().gap(px(7.)).mr(px(12.))
+                .child(mark())
+                .child(div().text_size(px(14.)).font_weight(FontWeight::SEMIBOLD)
+                    .text_color(rgb(pal().text_1)).child("Remotif")),
+        )
         .when(shell, |d| d.child(
             div().h_full().flex().items_center().gap(px(2.))
                 .child(crate::components::control("history-back", "", crate::components::ButtonKind::Ghost, nav.0)

@@ -37,8 +37,7 @@ type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 function Brand() {
   return (
     <a href="#top" className="inline-flex items-center gap-2 rounded-full" aria-label="Remotif, back to top">
-      <img src={import.meta.env.BASE_URL + "icons/mark.svg"} alt="" width={24} height={24} />
-      <span className="text-lg font-semibold tracking-tight text-ink">Remotif</span>
+      <img src={import.meta.env.BASE_URL + "remotif.svg"} alt="Remotif" width={126} height={37} />
     </a>
   );
 }
@@ -182,7 +181,6 @@ function Header({ scrolled }: { scrolled: boolean }) {
       >
         <div className="flex items-center gap-3">
           <Brand />
-          <span className="hidden rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-ink-muted sm:inline">Preview</span>
         </div>
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {NAV.map((item) => (
@@ -277,30 +275,23 @@ function Hero() {
   const { selected, shown: design, select } = useCrossfade(HERO_DESIGNS, HERO_SIZES);
 
   return (
-    <section id="top" className="relative isolate pt-32 md:pt-44">
+    <section id="top" className="relative isolate pt-28 md:pt-32">
       <div className="hero-light" aria-hidden="true" />
       <div className="hero-grid" aria-hidden="true" />
       <div className="site-container">
         <div className="mx-auto max-w-[960px] text-center">
-          <p
-            className="rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 py-1.5 pl-2.5 pr-3.5 text-sm text-ink-soft backdrop-blur"
-            style={{ '--d': '0ms' } as Vars}
-          >
-            <span className="size-1.5 rounded-full bg-amber shadow-[0_0_10px_var(--amber)]" aria-hidden="true" />
-            For Android TV and Google TV
-          </p>
-          <h1 className="rise display mt-7 text-[clamp(3rem,1rem+7.6vw,7.25rem)]" style={{ '--d': '90ms' } as Vars}>
-            <span className="ink-text">Your TV’s Home,</span>
+          <p className="text-sm font-medium text-amber">For Android TV and Google TV</p>
+          <h1 className="rise display mt-7 text-[clamp(3rem,1rem+6vw,5.75rem)]" style={{ '--d': '90ms' } as Vars}>
+            <span className="ink-text">Your TV,</span>
             <br />
-            <span className="warm-text pr-[0.04em]">designed by you.</span>
+            <span className="warm-text pr-[0.04em]">your Home screen.</span>
           </h1>
           <p className="rise lede mx-auto mt-7 max-w-[600px]" style={{ '--d': '180ms' } as Vars}>
-            Remotif swaps the stock Home screen for one you compose: your type, your colours, the apps you actually
-            open. Preview it for your TV, apply it, and undo it exactly.
+            Choose a layout, put your favorite apps first and control your TV from Windows. Save a backup before you change a thing.
           </p>
           <div className="rise mt-9 flex flex-wrap items-center justify-center gap-3" style={{ '--d': '260ms' } as Vars}>
             <Button asChild variant="primary" size="lg" className="rounded-full px-7 text-base font-semibold">
-              <a href="https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220/Remotif-0.1.0-preview.20261220-windows-x64.zip">
+              <a href="https://github.com/thomaslittle/remotif/releases/download/v0.1.0-preview.20261220.1/Remotif-0.1.0-preview.20261220.1-windows-x64.zip">
                 Download for Windows
                 <Icon name="chevron" size={18} className="rotate-90" />
               </a>
@@ -317,7 +308,7 @@ function Hero() {
           </p>
         </div>
 
-        <div className="relative mt-16 md:mt-24">
+        <div className="relative mt-10 md:mt-12">
           <div className="ambient hero-ambient" style={{ backgroundImage: `url(${design.src})` }} aria-hidden="true" />
           <figure className="tv-settle">
             <div className="tv-power">
@@ -1644,13 +1635,12 @@ function FinalCta() {
       <div className="site-container py-28 text-center md:py-44" data-reveal>
         <img src={import.meta.env.BASE_URL + "icons/mark.svg"} alt="" width={48} height={48} className="mx-auto drop-shadow-[0_0_30px_var(--amber)]" />
         <h2 id="cta-title" className="display mx-auto mt-10 max-w-[900px] text-[clamp(2.75rem,1rem+6vw,6rem)]">
-          <span className="ink-text">A TV that belongs</span>
+          <span className="ink-text">Ready to connect</span>
           <br />
-          <span className="warm-text pr-[0.04em]">to you.</span>
+          <span className="warm-text pr-[0.04em]">your TV?</span>
         </h2>
         <p className="lede mx-auto mt-7 max-w-[520px]">
-          Turn on developer access, connect Remotif and try one design. The Home you have now is saved first, and Undo
-          brings it back exactly.
+          Keep your TV and PC on the same network. The setup guide shows you how to pair them and save your first backup.
         </p>
         <div className="mt-10 flex justify-center">
           <Button asChild variant="primary" size="lg" className="rounded-full px-8 text-base font-semibold">
@@ -1712,9 +1702,7 @@ function Footer() {
           <span>Outfit and JetBrains Mono · SIL OFL</span>
         </div>
       </div>
-      <p className="wordmark mt-6 text-center" aria-hidden="true">
-        Remotif
-      </p>
+      <img className="mx-auto my-14 w-56" src={import.meta.env.BASE_URL + "remotif.svg"} alt="Remotif" />
     </footer>
   );
 }
