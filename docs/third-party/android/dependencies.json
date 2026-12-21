@@ -137,7 +137,7 @@
   "dependencyInputs": [
     {
       "path": "launcher/app/build.gradle",
-      "sha256": "90ab442933df30c4c7c2f79811b1835e682817ffab3dc50b0602573e0ecd0899"
+      "sha256": "08f5e9e4922138e0c397e11ad58380060a2f45b1b722a20e4e71c0214a5fd09a"
     },
     {
       "path": "launcher/core/build.gradle",
