@@ -19,13 +19,9 @@
 4. **Make one change.** Open Designs, preview a layout and review the changes. Installing the included development-signed launcher is optional for remote control. Keep the original Home installed. If you already use a different build of Remotif Home, check signing compatibility before replacing it.
 5. **Try Undo.** Restore the previous layout or re-enable a disabled app from its backup. Keep the records under `%APPDATA%\Remotif`. Setup recovery can restore a default app as explicitly enabled. Disable debugging when you finish using the connection.
 
-## Pick a starting point
+## Make your TV easier to use
 
-| Broadsheet | Departures |
-| --- | --- |
-| ![A newspaper layout with headlines and a clock](web/landing/src/assets/tv/broadsheet-1920.webp) | ![A departures board with apps in rows](web/landing/src/assets/tv/departures-1920.webp) |
-
-Choose from **21 designs** or edit your own. Change the clock, fonts, colors, app order and screensaver. For cleanup, start with one optional app, test the TV and keep the corresponding backup. Leave system services alone.
+Put the apps you open most often in the first row. Pick a clock you can read from the couch. If you share the TV, check that everyone can still find their favorites before you disable an app.
 
 **Check your model first.** Under **TVs → Community device notes**, search 552 reports by model, OS or firmware. [Gathin](https://github.com/Gathin23) created [CleanYourTV](https://cleanyour.tv/), the source of the launcher foundation and these [community reports](https://github.com/Gathin23/cleanyourtv/tree/2dddc26058c59f5b308a4064d20b17be1346b105/examples). Reports are read-only and never select apps to disable. [Contribute your own report upstream](https://github.com/Gathin23/cleanyourtv/blob/main/CONTRIBUTING.md#1-add-your-tv-model).
 
